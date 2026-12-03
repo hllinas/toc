@@ -1,0 +1,250 @@
+/* =========================================================
+   ESTILO GENERAL DEL DOCUMENTO
+   ========================================================= */
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #2c3e50;
+  background-color: #f7f9fb;
+}
+
+#quarto-content main.content {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 35px 45px;
+  background-color: white;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+}
+
+/* =========================================================
+   TÍTULOS
+   ========================================================= */
+
+#title-block-header .title {
+  color: #123b5d;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+#title-block-header .subtitle {
+  color: #4f6d7a;
+  text-align: center;
+  font-weight: 400;
+  margin-top: 0;
+}
+
+main.content h1 {
+  color: #123b5d;
+  border-bottom: 3px solid #2c7fb8;
+  padding-bottom: 8px;
+  margin-top: 45px;
+}
+
+main.content h2 {
+  color: #1b5e85;
+  border-left: 5px solid #2c7fb8;
+  padding-left: 12px;
+  margin-top: 32px;
+}
+
+main.content h3 {
+  color: #315f72;
+  margin-top: 25px;
+}
+
+/* =========================================================
+   TABLAS
+   ========================================================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+  margin-bottom: 25px;
+  font-size: 0.95em;
+}
+
+thead {
+  background-color: #1b5e85;
+  color: white;
+}
+
+th {
+  text-align: center !important;
+  vertical-align: middle !important;
+  padding: 10px !important;
+  border: 1px solid #d5dde2 !important;
+}
+
+td {
+  padding: 9px !important;
+  vertical-align: top !important;
+  border: 1px solid #d5dde2 !important;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f1f6f9;
+}
+
+tbody tr:hover {
+  background-color: #e5f1f7;
+}
+
+/* =========================================================
+   LISTAS
+   ========================================================= */
+
+ul, ol {
+  margin-bottom: 18px;
+}
+
+li {
+  margin-bottom: 7px;
+}
+
+/* =========================================================
+   CAJAS INFORMATIVAS
+   ========================================================= */
+
+.caja-info {
+  background-color: #eaf4fb;
+  border-left: 6px solid #2c7fb8;
+  padding: 16px 20px;
+  margin: 22px 0;
+  border-radius: 5px;
+}
+
+.caja-advertencia {
+  background-color: #fff4db;
+  border-left: 6px solid #f0ad4e;
+  padding: 16px 20px;
+  margin: 22px 0;
+  border-radius: 5px;
+}
+
+.caja-importante {
+  background-color: #fbe9e7;
+  border-left: 6px solid #c0392b;
+  padding: 16px 20px;
+  margin: 22px 0;
+  border-radius: 5px;
+}
+
+.caja-exito {
+  background-color: #e9f7ef;
+  border-left: 6px solid #27945b;
+  padding: 16px 20px;
+  margin: 22px 0;
+  border-radius: 5px;
+}
+
+.caja-ejemplo {
+  background-color: #f4f1fa;
+  border-left: 6px solid #7353a6;
+  padding: 16px 20px;
+  margin: 22px 0;
+  border-radius: 5px;
+}
+
+/* =========================================================
+   TEXTO Y ELEMENTOS ESPECIALES
+   ========================================================= */
+
+strong {
+  color: #19384d;
+}
+
+blockquote {
+  background-color: #f4f6f7;
+  border-left: 5px solid #7f8c8d;
+  padding: 14px 18px;
+  font-style: italic;
+  color: #34495e;
+}
+
+code {
+  color: #a93226;
+  background-color: #f4f4f4;
+}
+
+pre {
+  border-radius: 5px;
+}
+
+hr {
+  border-top: 1px solid #d9e2e8;
+  margin-top: 35px;
+  margin-bottom: 35px;
+}
+
+/* =========================================================
+   TABLA DE CONTENIDO
+   ========================================================= */
+
+#TOC {
+  background-color: #f3f7fa;
+  border: 1px solid #d3e0e8;
+  border-radius: 6px;
+  padding: 15px;
+}
+
+#TOC a {
+  color: #1b5e85;
+}
+
+#TOC a:hover {
+  color: #123b5d;
+  font-weight: 600;
+}
+
+/* =========================================================
+   PIE DEL DOCUMENTO
+   ========================================================= */
+
+.pie-documento {
+  margin-top: 50px;
+  padding-top: 18px;
+  border-top: 1px solid #cfd8dc;
+  text-align: center;
+  color: #687780;
+  font-size: 0.88em;
+}
+
+/* =========================================================
+   IMPRESIÓN
+   ========================================================= */
+
+@media print {
+
+  body {
+    background-color: white;
+  }
+
+  #quarto-content main.content {
+    box-shadow: none;
+    padding: 0;
+  }
+
+  #TOC {
+    display: none;
+  }
+
+  h1, h2, main.content h3 {
+    page-break-after: avoid;
+  }
+
+  table {
+    page-break-inside: avoid;
+  }
+}
+/* Compatibilidad con la maquetación de Quarto (solo lineamientos). */
+#quarto-content main.content {background: #fff; max-width: 1100px; padding: 1.5rem 2rem; box-shadow: 0 2px 12px rgba(0,0,0,.06); border-radius: 8px;}
+#title-block-header .title {text-align: center; color: #123b5d;}
+#title-block-header .subtitle {text-align: center; color: #4f6d7a;}
+main.content .caja-info, main.content .caja-advertencia, main.content .caja-importante, main.content .caja-exito, main.content .caja-ejemplo {display: flow-root;}
+@media(max-width:700px){#quarto-content main.content {padding: .9rem; box-shadow:none;}}

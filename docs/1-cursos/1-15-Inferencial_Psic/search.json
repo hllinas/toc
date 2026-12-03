@@ -1,0 +1,114 @@
+[
+  {
+    "objectID": "1.15.0.Lin_InfPsic.html",
+    "href": "1.15.0.Lin_InfPsic.html",
+    "title": "Lineamientos para los Proyectos de Análisis de Datos",
+    "section": "",
+    "text": "Propósito del documento. Estos lineamientos establecen las condiciones generales para el desarrollo, presentación y evaluación de los proyectos de análisis de datos del curso Estadística Inferencial."
+  },
+  {
+    "objectID": "1.15.0.Lin_InfPsic.html#declaración-sobre-el-uso-de-ia",
+    "href": "1.15.0.Lin_InfPsic.html#declaración-sobre-el-uso-de-ia",
+    "title": "Lineamientos para los Proyectos de Análisis de Datos",
+    "section": "5.1 Declaración sobre el uso de IA",
+    "text": "5.1 Declaración sobre el uso de IA\nLa declaración deberá indicar:\n\nsi se utilizaron herramientas de Inteligencia Artificial;\nla herramienta o las herramientas utilizadas;\nla finalidad para la cual fueron utilizadas;\nel porcentaje estimado de utilización de IA en la elaboración del trabajo.\n\n\nEjemplo de declaración\n\n\n\n\n\n\n\nAspecto\nInformación\n\n\n\n\nUso de IA\nSí\n\n\nHerramienta utilizada\nChatGPT\n\n\nUso realizado\nCorrección de estilo y redacción\n\n\nPorcentaje estimado de utilización\n15 %\n\n\n\n\nCuando no se haya utilizado Inteligencia Artificial, podrá incluirse la siguiente declaración:\n\nEste trabajo fue desarrollado completamente por los integrantes del grupo sin utilizar herramientas de Inteligencia Artificial.\n\n\nEl grupo es responsable de la veracidad, pertinencia y calidad de todo el contenido entregado, independientemente del uso de herramientas de Inteligencia Artificial."
+  },
+  {
+    "objectID": "1.15.0.Lin_InfPsic.html#portada-o-encabezado",
+    "href": "1.15.0.Lin_InfPsic.html#portada-o-encabezado",
+    "title": "Lineamientos para los Proyectos de Análisis de Datos",
+    "section": "6.1 Portada o encabezado",
+    "text": "6.1 Portada o encabezado\nLa portada o encabezado deberá incluir:\n\ntítulo del trabajo;\nnombre del curso;\nnúmero o nombre del proyecto;\nnombres de los integrantes;\nnombre del profesor;\nfecha de entrega."
+  },
+  {
+    "objectID": "1.15.0.Lin_InfPsic.html#resumen",
+    "href": "1.15.0.Lin_InfPsic.html#resumen",
+    "title": "Lineamientos para los Proyectos de Análisis de Datos",
+    "section": "6.2 Resumen",
+    "text": "6.2 Resumen\nEl resumen deberá tener una extensión máxima de 250 palabras.\nDebe describir de manera breve:\n\nel problema analizado;\nlos datos utilizados;\nla metodología aplicada;\nlos principales resultados;\nla conclusión principal."
+  },
+  {
+    "objectID": "1.15.0.Lin_InfPsic.html#palabras-clave",
+    "href": "1.15.0.Lin_InfPsic.html#palabras-clave",
+    "title": "Lineamientos para los Proyectos de Análisis de Datos",
+    "section": "6.3 Palabras clave",
+    "text": "6.3 Palabras clave\nDeberán incluirse entre tres y cinco palabras clave."
+  },
+  {
+    "objectID": "1.15.0.Lin_InfPsic.html#introducción",
+    "href": "1.15.0.Lin_InfPsic.html#introducción",
+    "title": "Lineamientos para los Proyectos de Análisis de Datos",
+    "section": "6.4 Introducción",
+    "text": "6.4 Introducción\nLa introducción deberá incluir:\n\ncontexto del problema, cuando corresponda;\nantecedentes del tema;\nimportancia del estudio;\nobjetivo general del trabajo.\n\nLos antecedentes deberán estar sustentados con al menos cinco referencias académicas.\nComo mínimo, tres de estas referencias deberán corresponder a:\n\nartículos científicos;\nlibros académicos;\ndocumentos técnicos."
+  },
+  {
+    "objectID": "1.15.0.Lin_InfPsic.html#marco-teórico",
+    "href": "1.15.0.Lin_InfPsic.html#marco-teórico",
+    "title": "Lineamientos para los Proyectos de Análisis de Datos",
+    "section": "6.5 Marco teórico",
+    "text": "6.5 Marco teórico\nEl marco teórico deberá presentar brevemente los conceptos estadísticos empleados en el análisis.\nNo deberá limitarse a copiar definiciones del libro de texto, de las diapositivas o de las notas de clase.\n\nSe espera que los conceptos sean explicados con las palabras del grupo y relacionados directamente con el análisis desarrollado."
+  },
+  {
+    "objectID": "1.15.0.Lin_InfPsic.html#metodología",
+    "href": "1.15.0.Lin_InfPsic.html#metodología",
+    "title": "Lineamientos para los Proyectos de Análisis de Datos",
+    "section": "6.6 Metodología",
+    "text": "6.6 Metodología\nLa metodología deberá describir claramente:\n\nel origen de los datos;\nlas variables analizadas;\nla población y la muestra, cuando corresponda;\nlos procedimientos estadísticos utilizados;\nel software empleado;\nlas técnicas de procesamiento o transformación de los datos;\nla justificación de las técnicas estadísticas seleccionadas, cuando corresponda."
+  },
+  {
+    "objectID": "1.15.0.Lin_InfPsic.html#resultados",
+    "href": "1.15.0.Lin_InfPsic.html#resultados",
+    "title": "Lineamientos para los Proyectos de Análisis de Datos",
+    "section": "6.7 Resultados",
+    "text": "6.7 Resultados\nLa sección de resultados deberá contener:\n\ntablas;\ngráficos;\nmedidas estadísticas;\ninterpretación;\ndiscusión de los resultados.\n\nNo será suficiente copiar las salidas generadas por el software.\nCada resultado deberá ser interpretado en el contexto del problema estudiado.\nTodas las tablas y figuras deberán:\n\nestar numeradas;\ntener un título informativo;\nser citadas dentro del texto;\ntener los ejes, categorías y unidades correctamente identificados;\nser legibles.\n\n\nToda afirmación estadística deberá estar respaldada por los resultados obtenidos. Por ejemplo, no basta con indicar que una media es “alta” o “baja”; esta afirmación debe justificarse mediante estadísticas descriptivas, comparaciones o resultados inferenciales.\n\nLas interpretaciones no deberán limitarse a describir mecánicamente la salida del software. Deberán explicar qué significan los resultados dentro del contexto del problema planteado."
+  },
+  {
+    "objectID": "1.15.0.Lin_InfPsic.html#conclusiones",
+    "href": "1.15.0.Lin_InfPsic.html#conclusiones",
+    "title": "Lineamientos para los Proyectos de Análisis de Datos",
+    "section": "6.8 Conclusiones",
+    "text": "6.8 Conclusiones\nLa sección deberá incluir entre tres y cinco conclusiones.\nLas conclusiones:\n\ndeberán responder al objetivo del análisis;\ndeberán derivarse de los resultados obtenidos;\nno deberán introducir resultados nuevos;\nno deberán repetir literalmente la sección de resultados."
+  },
+  {
+    "objectID": "1.15.0.Lin_InfPsic.html#bibliografía",
+    "href": "1.15.0.Lin_InfPsic.html#bibliografía",
+    "title": "Lineamientos para los Proyectos de Análisis de Datos",
+    "section": "6.9 Bibliografía",
+    "text": "6.9 Bibliografía\nLas referencias deberán presentarse siguiendo las normas APA, última edición.\nTodas las fuentes incluidas en la bibliografía deberán haber sido citadas dentro del documento."
+  },
+  {
+    "objectID": "1.15.0.Lin_InfPsic.html#declaración-sobre-el-uso-de-ia-1",
+    "href": "1.15.0.Lin_InfPsic.html#declaración-sobre-el-uso-de-ia-1",
+    "title": "Lineamientos para los Proyectos de Análisis de Datos",
+    "section": "6.10 Declaración sobre el uso de IA",
+    "text": "6.10 Declaración sobre el uso de IA\nAl final del informe deberá incluirse la declaración sobre el uso de herramientas de Inteligencia Artificial descrita anteriormente."
+  },
+  {
+    "objectID": "1.15.0.Lin_InfPsic.html#contenido-del-archivo-.zip",
+    "href": "1.15.0.Lin_InfPsic.html#contenido-del-archivo-.zip",
+    "title": "Lineamientos para los Proyectos de Análisis de Datos",
+    "section": "9.1 Contenido del archivo .zip",
+    "text": "9.1 Contenido del archivo .zip\nCada grupo deberá entregar los siguientes archivos:\n\ninforme en formato PDF;\ninforme en formato HTML;\narchivo fuente .Rmd;\narchivos de datos utilizados, cuando corresponda;\nfunciones auxiliares;\nscripts adicionales;\nimágenes utilizadas;\ncualquier otro archivo necesario para ejecutar correctamente el análisis.\n\nTodos los archivos deberán estar organizados dentro de una única carpeta comprimida en formato .zip.\nEl archivo comprimido deberá nombrarse siguiendo la estructura:\nProyecto_N_Grupo_XX.zip\ndonde N corresponde al número del proyecto y XX al número del grupo.\n\nPor ejemplo:\nPara el Proyecto 1 del Grupo 01, el archivo deberá nombrarse:\nProyecto_1_Grupo_01.zip"
+  },
+  {
+    "objectID": "1.15.0.Lin_InfPsic.html#envío",
+    "href": "1.15.0.Lin_InfPsic.html#envío",
+    "title": "Lineamientos para los Proyectos de Análisis de Datos",
+    "section": "9.2 Envío",
+    "text": "9.2 Envío\nCada grupo deberá enviar el proyecto como archivo .zip adjunto a través del correo institucional. La entrega se considerará realizada únicamente si el correo incluye el archivo adjunto.\nEl nombre del archivo deberá identificar el número del proyecto y del grupo. Por ejemplo, Proyecto_4_Grupo_01.zip corresponde al Proyecto 4 del Grupo 01.\nEn el asunto del correo, indique el número del grupo y el número del proyecto. En el cuerpo del mensaje, incluya los nombres completos de todos los estudiantes que participaron en la elaboración del proyecto.\nPara los proyectos 1, 2 y 3, basta con incluir los nombres completos. Para el Proyecto 4, incluya junto al nombre de cada estudiante el enlace a la grabación de su sustentación individual. Los enlaces deberán enviarse en el mismo correo que lleva el archivo .zip adjunto, el día de la entrega del proyecto grupal.\n\nEjemplo de correo para el Proyecto 4\nAsunto: Grupo 01 - Proyecto 4\nProfesor:\nAdjuntamos el archivo Proyecto_4_Grupo_01.zip, correspondiente al Proyecto 4 del Grupo 01.\nA continuación, incluimos los nombres de los integrantes y los enlaces a sus sustentaciones individuales.\n\nNombre completo del estudiante 1: enlace a la grabación\nNombre completo del estudiante 2: enlace a la grabación\nNombre completo del estudiante 3: enlace a la grabación\n\nSaludos cordiales,\nGrupo 01"
+  },
+  {
+    "objectID": "1.15.0.Lin_InfPsic.html#organización-sugerida",
+    "href": "1.15.0.Lin_InfPsic.html#organización-sugerida",
+    "title": "Lineamientos para los Proyectos de Análisis de Datos",
+    "section": "9.3 Organización sugerida",
+    "text": "9.3 Organización sugerida\nProyecto_1_Grupo_01/\n│\n├── Proyecto_1_Grupo_01.Rmd\n├── Proyecto_1_Grupo_01.html\n├── Proyecto_1_Grupo_01.pdf\n│\n├── datos/\n│   └── base_datos.csv\n│\n├── funciones/\n│   └── funciones_auxiliares.R\n│\n└── imagenes/\n    └── figura_externa.png\nLos nombres de las carpetas y los archivos deberán ser claros y descriptivos.\nNo deberán enviarse múltiples versiones ambiguas del mismo trabajo.\nEn caso de realizar una nueva entrega antes de la fecha límite, esta deberá reemplazar completamente la entrega anterior y quedar claramente identificada como la versión definitiva."
+  },
+  {
+    "objectID": "1.15.1.Toc_InfPsic.html",
+    "href": "1.15.1.Toc_InfPsic.html",
+    "title": "TABLA DE CONTENIDO",
+    "section": "",
+    "text": "Biographical sketch · Contact\nAbout this course. This course introduces statistical inference for students of Psychology, combining conceptual foundations, worked examples, practical exercises, and applications using R. The teaching materials cover exploratory data analysis, confidence intervals, hypothesis testing, and simple linear regression and correlation, with emphasis on interpreting statistical results in psychological research.\n\n\n\nPrefacio\n\nEstas notas ofrecen una guía de estudio para el curso de Estadística Inferencial dirigido a estudiantes de Psicología. El propósito es desarrollar criterios para seleccionar procedimientos estadísticos, interpretar sus resultados y comunicar conclusiones de manera clara, rigurosa y contextualizada.\nEl recorrido comprende el análisis exploratorio de datos, los intervalos de confianza, las pruebas de hipótesis y la regresión lineal simple con correlación. Cada tema incluye enlaces a materiales teóricos, aplicaciones computacionales y ejercicios que apoyan el aprendizaje autónomo.\nLos proyectos de análisis de datos se rigen por los lineamientos del curso, disponibles también en la sección de anexos. Las lecturas adicionales se encuentran al final de este índice.\n\n\n\nContenido\n\n\n1 Análisis exploratorio de datos\n1.0. Resumen de estadística descriptiva: Click derecho aquí.\n1.1. Análisis exploratorio con R: Click derecho aquí.\n1.2. Ejercicios del capítulo. Tener en cuenta las secciones de ejercicios que aparecen en:\n\nLos documentos anteriores.\nEl texto complementario No. 2, particularmente, en:\n\nLa Sección 1.1 (página 8).\nLa Sección 1.2 (página 29).\nLa Sección 1.3 (página 61).\nLa Sección 1.5 (página 77).\nLa Sección de Ejercicios Complementarios (página 93).\n\n\n\n\n\n\n2 Intervalos de confianza\n2.0. Corresponde al Capítulo 2 del texto guía (ver abajo).\n2.1. Notas de clase - Cap. 2: Click derecho aquí.\n2.2. Intervalos de confianza con R para un parámetro (media y proporción): Click derecho aquí.\n2.3. Intervalos de confianza con R (todos los parámetros): Click derecho aquí.\n2.4. Ejercicios del capítulo. Tener en cuenta la teoría correspondiente del capítulo y las secciones de ejercicios que aparecen en:\n\nAl final del capítulo 2 de las Notas de clase.\nEl texto guía (ver abajo):\n\nLa Sección 2.2 (página 107): Intervalos de confianza para la media.\nLa Sección 2.3 (página 111): Intervalos de confianza para la proporción.\nLa Sección 2.4 (página 115): Intervalos de confianza para la diferencia de dos proporciones.\nLa Sección 2.5 (página 124): Intervalos de confianza para la diferencia de medias.\nLa Sección 2.6 (página 130): Intervalos de confianza para la varianza y la razón de varianzas.\nLa Sección de Ejercicios Complementarios (página 143).\n\n\n\n\n\n\n3 Pruebas de hipótesis\n3.0. Corresponde al Capítulo 3 del texto guía (ver abajo).\n3.1. Notas de clase - Cap. 3: Click derecho aquí.\n3.2. Pruebas de hipótesis con R (media y proporción): Click derecho aquí.\n3.3. Pruebas de hipótesis con R (todos los parámetros): Click derecho aquí.\n3.4. Ejercicios del capítulo. Tener en cuenta la teoría correspondiente del capítulo y las secciones de ejercicios que aparecen en:\n\nAl final del capítulo 3 de las Notas de clase.\nEl texto guía (ver abajo):\n\nLa Sección 3.2 (página 164): Prueba para la media.\nLa Sección 3.3 (página 169): Prueba para la proporción.\nLa Sección 3.4 (página 174): Prueba para la diferencia de dos proporciones.\nLa Sección 3.5 (página 185): Prueba para la diferencia de medias.\nLa Sección 3.6 (página 195): Prueba para la varianza y la razón de varianzas.\nLa Sección 3.7 (página 201): P-valor (valor P).\nLa Sección de Ejercicios Complementarios (página 221).\n\n\n\n\n\n\n4 Regresión lineal y correlación\n4.0. Corresponde al Capítulo 6 del texto guía (ver abajo).\n4.1. Regresión lineal con R: Click derecho aquí.\n4.2. Ejercicios del capítulo. Tener en cuenta la teoría correspondiente del capítulo y las secciones de ejercicios que aparecen en:\n\nAl final del capítulo 6 de las Notas de clase.\nEl texto guía (ver abajo):\n\nLa Sección 6.1 (página 324): El modelo de regresión lineal simple.\nLa Sección 6.2 (página 339): Inferencia acerca de los parámetros del modelo.\nLa Sección 6.4 (página 359): Correlación.\nLa Sección de Ejercicios Complementarios (página 372).\n\n\n4.3. También, puede consultarse mis Notas de clase - Cap. 6: Click derecho aquí.\n\n\n\n\nAnexos\n\nRStudio, R Markdown y R (por lo menos, el capítulo 1): Click derecho aquí.\nLineamientos para los proyectos de análisis de datos: Click derecho aquí.\nTablas estadísticas: Click derecho aquí.\nTabla de supuestos: Click derecho aquí.\n\n\n\n\n\nTexto guía\n\nLLinás, H. (2006); Estadística inferencial. Barranquilla: Editorial Universidad del Norte.\n\n\n\n\n\nBibliografía complementaria\n\nLLinás, H., Rojas, C. (2005). Estadística descriptiva y distribuciones de probabilidad. Barranquilla: Editorial Universidad del Norte.\nConsultar mis notas de clase: Estadística inferencial\nConsultar el documento Enlaces y materiales de ayuda.\nAgresti, A., Franklin, C., & Klingenberg, B. (2018). Statistics: The Art and Science of Learning from Data, 4/E.\nPuede consultarse mis siguientes documentos:\n\nTérminos básicos.\nOrganización de datos.\nMedidas estadísticas.\n\n\n\n\nIf you found any errors or have suggestions, please write to hllinas@uninorte.edu.co. Thank you."
+  }
+]
