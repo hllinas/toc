@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Dr.&nbsp;rer. nat. Humberto Llinás Solano">
+<meta name="dcterms.date" content="2026-03-12">
+
+<title>ESTADÍSTICA DESCRIPTIVA (TEORÍA) – Humberto Llinás Solano | Teaching and Research</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-4055b843e89d92f89939b863a308fe4a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Humberto Llinás Solano | Teaching and Research</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://hllinas.github.io/toc/"> 
+<span class="menu-text">My Publications and Teaching Materials (toc)</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#tipos-de-medidas" id="toc-tipos-de-medidas" class="nav-link active" data-scroll-target="#tipos-de-medidas"><span class="header-section-number">1</span> Tipos de medidas</a>
+  <ul>
+  <li><a href="#clasificación" id="toc-clasificación" class="nav-link" data-scroll-target="#clasificación"><span class="header-section-number">1.0.1</span> Clasificación</a></li>
+  <li><a href="#interpretaciones" id="toc-interpretaciones" class="nav-link" data-scroll-target="#interpretaciones"><span class="header-section-number">1.0.2</span> Interpretaciones</a></li>
+  </ul></li>
+  <li><a href="#ejemplos-tendencia-y-dispersión" id="toc-ejemplos-tendencia-y-dispersión" class="nav-link" data-scroll-target="#ejemplos-tendencia-y-dispersión"><span class="header-section-number">2</span> Ejemplos (tendencia y dispersión)</a>
+  <ul>
+  <li><a href="#ejemplos-variados" id="toc-ejemplos-variados" class="nav-link" data-scroll-target="#ejemplos-variados"><span class="header-section-number">2.0.1</span> Ejemplos variados</a></li>
+  <li><a href="#ejemplo-4" id="toc-ejemplo-4" class="nav-link" data-scroll-target="#ejemplo-4"><span class="header-section-number">2.0.2</span> Ejemplo 4</a></li>
+  </ul></li>
+  <li><a href="#coeficiente-de-asimetría-muestral-o-de-sesgo" id="toc-coeficiente-de-asimetría-muestral-o-de-sesgo" class="nav-link" data-scroll-target="#coeficiente-de-asimetría-muestral-o-de-sesgo"><span class="header-section-number">3</span> Coeficiente de asimetría muestral (o de sesgo)</a>
+  <ul>
+  <li><a href="#primera-alternativa" id="toc-primera-alternativa" class="nav-link" data-scroll-target="#primera-alternativa"><span class="header-section-number">3.0.1</span> Primera alternativa</a></li>
+  <li><a href="#segunda-alternativa" id="toc-segunda-alternativa" class="nav-link" data-scroll-target="#segunda-alternativa"><span class="header-section-number">3.0.2</span> Segunda alternativa</a></li>
+  <li><a href="#propiedades" id="toc-propiedades" class="nav-link" data-scroll-target="#propiedades"><span class="header-section-number">3.0.3</span> Propiedades</a></li>
+  </ul></li>
+  <li><a href="#coeficiente-de-apuntamiento-muestral-o-curtosis" id="toc-coeficiente-de-apuntamiento-muestral-o-curtosis" class="nav-link" data-scroll-target="#coeficiente-de-apuntamiento-muestral-o-curtosis"><span class="header-section-number">4</span> Coeficiente de apuntamiento muestral (o curtosis)</a>
+  <ul>
+  <li><a href="#definición" id="toc-definición" class="nav-link" data-scroll-target="#definición"><span class="header-section-number">4.0.1</span> Definición</a></li>
+  <li><a href="#propiedades-1" id="toc-propiedades-1" class="nav-link" data-scroll-target="#propiedades-1"><span class="header-section-number">4.0.2</span> Propiedades</a></li>
+  </ul></li>
+  <li><a href="#percentiles-y-cuartiles" id="toc-percentiles-y-cuartiles" class="nav-link" data-scroll-target="#percentiles-y-cuartiles"><span class="header-section-number">5</span> Percentiles y cuartiles</a>
+  <ul>
+  <li><a href="#definición-de-percentil" id="toc-definición-de-percentil" class="nav-link" data-scroll-target="#definición-de-percentil"><span class="header-section-number">5.0.1</span> Definición de percentil</a></li>
+  <li><a href="#cálculo-de-percentiles" id="toc-cálculo-de-percentiles" class="nav-link" data-scroll-target="#cálculo-de-percentiles"><span class="header-section-number">5.0.2</span> Cálculo de percentiles</a></li>
+  <li><a href="#definición-de-cuartiles" id="toc-definición-de-cuartiles" class="nav-link" data-scroll-target="#definición-de-cuartiles"><span class="header-section-number">5.0.3</span> Definición de cuartiles</a></li>
+  </ul></li>
+  <li><a href="#diagrama-de-caja-y-bigotes" id="toc-diagrama-de-caja-y-bigotes" class="nav-link" data-scroll-target="#diagrama-de-caja-y-bigotes"><span class="header-section-number">6</span> Diagrama de caja y bigotes</a>
+  <ul>
+  <li><a href="#ejemplo-5-diagrama-univariado" id="toc-ejemplo-5-diagrama-univariado" class="nav-link" data-scroll-target="#ejemplo-5-diagrama-univariado"><span class="header-section-number">6.0.1</span> Ejemplo 5 (diagrama univariado)</a></li>
+  <li><a href="#ejemplo-6-diagramas-múltiples-o-comparativos" id="toc-ejemplo-6-diagramas-múltiples-o-comparativos" class="nav-link" data-scroll-target="#ejemplo-6-diagramas-múltiples-o-comparativos"><span class="header-section-number">6.0.2</span> Ejemplo 6 (diagramas múltiples o comparativos)**</a></li>
+  </ul></li>
+  <li><a href="#ejemplo-7-enunciado" id="toc-ejemplo-7-enunciado" class="nav-link" data-scroll-target="#ejemplo-7-enunciado"><span class="header-section-number">7</span> Ejemplo 7: Enunciado</a></li>
+  <li><a href="#ejemplo-7-solución" id="toc-ejemplo-7-solución" class="nav-link" data-scroll-target="#ejemplo-7-solución"><span class="header-section-number">8</span> Ejemplo 7: Solución</a>
+  <ul>
+  <li><a href="#ordenar-los-datos" id="toc-ordenar-los-datos" class="nav-link" data-scroll-target="#ordenar-los-datos"><span class="header-section-number">8.0.1</span> Ordenar los datos</a></li>
+  <li><a href="#solución-parte-a" id="toc-solución-parte-a" class="nav-link" data-scroll-target="#solución-parte-a"><span class="header-section-number">8.0.2</span> Solución parte (a)</a></li>
+  <li><a href="#solución-parte-b" id="toc-solución-parte-b" class="nav-link" data-scroll-target="#solución-parte-b"><span class="header-section-number">8.0.3</span> Solución parte (b)</a></li>
+  <li><a href="#solución-partes-c-e" id="toc-solución-partes-c-e" class="nav-link" data-scroll-target="#solución-partes-c-e"><span class="header-section-number">8.0.4</span> Solución partes (c)-(e)</a></li>
+  <li><a href="#solución-parte-f" id="toc-solución-parte-f" class="nav-link" data-scroll-target="#solución-parte-f"><span class="header-section-number">8.0.5</span> Solución parte (f)</a></li>
+  <li><a href="#solución-parte-g" id="toc-solución-parte-g" class="nav-link" data-scroll-target="#solución-parte-g"><span class="header-section-number">8.0.6</span> Solución parte (g)</a></li>
+  <li><a href="#solución-parte-h" id="toc-solución-parte-h" class="nav-link" data-scroll-target="#solución-parte-h"><span class="header-section-number">8.0.7</span> Solución parte (h)</a></li>
+  <li><a href="#solución-parte-i" id="toc-solución-parte-i" class="nav-link" data-scroll-target="#solución-parte-i"><span class="header-section-number">8.0.8</span> Solución parte (i)</a></li>
+  </ul></li>
+  <li><a href="#ejemplos-asociación-de-los-temas-con-la-realidad" id="toc-ejemplos-asociación-de-los-temas-con-la-realidad" class="nav-link" data-scroll-target="#ejemplos-asociación-de-los-temas-con-la-realidad"><span class="header-section-number">9</span> Ejemplos (asociación de los temas con la realidad)</a></li>
+  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios"><span class="header-section-number">10</span> Ejercicios</a>
+  <ul>
+  <li><a href="#ejercicios-del-1-al-5" id="toc-ejercicios-del-1-al-5" class="nav-link" data-scroll-target="#ejercicios-del-1-al-5">Ejercicios del 1 al 5</a></li>
+  <li><a href="#ejercicios-del-6-al-22" id="toc-ejercicios-del-6-al-22" class="nav-link" data-scroll-target="#ejercicios-del-6-al-22">Ejercicios del 6 al 22</a></li>
+  <li><a href="#ejercicio-23" id="toc-ejercicio-23" class="nav-link" data-scroll-target="#ejercicio-23">Ejercicio 23</a></li>
+  <li><a href="#ejercicio-24" id="toc-ejercicio-24" class="nav-link" data-scroll-target="#ejercicio-24">Ejercicio 24</a></li>
+  <li><a href="#ejercicio-25" id="toc-ejercicio-25" class="nav-link" data-scroll-target="#ejercicio-25">Ejercicio 25</a></li>
+  <li><a href="#ejercicio-26" id="toc-ejercicio-26" class="nav-link" data-scroll-target="#ejercicio-26">Ejercicio 26</a></li>
+  <li><a href="#ejercicio-27" id="toc-ejercicio-27" class="nav-link" data-scroll-target="#ejercicio-27">Ejercicio 27</a></li>
+  <li><a href="#ejercicio-28" id="toc-ejercicio-28" class="nav-link" data-scroll-target="#ejercicio-28">Ejercicio 28</a></li>
+  <li><a href="#ejercicio-29" id="toc-ejercicio-29" class="nav-link" data-scroll-target="#ejercicio-29">Ejercicio 29</a></li>
+  <li><a href="#ejercicio-30" id="toc-ejercicio-30" class="nav-link" data-scroll-target="#ejercicio-30">Ejercicio 30</a></li>
+  <li><a href="#ejercicio-31" id="toc-ejercicio-31" class="nav-link" data-scroll-target="#ejercicio-31">Ejercicio 31</a></li>
+  <li><a href="#ejercicio-32" id="toc-ejercicio-32" class="nav-link" data-scroll-target="#ejercicio-32">Ejercicio 32</a></li>
+  <li><a href="#ejercicio-33" id="toc-ejercicio-33" class="nav-link" data-scroll-target="#ejercicio-33">Ejercicio 33</a></li>
+  <li><a href="#ejercicio-34" id="toc-ejercicio-34" class="nav-link" data-scroll-target="#ejercicio-34">Ejercicio 34</a></li>
+  <li><a href="#ejercicio-35" id="toc-ejercicio-35" class="nav-link" data-scroll-target="#ejercicio-35">Ejercicio 35</a></li>
+  <li><a href="#ejercicio-36" id="toc-ejercicio-36" class="nav-link" data-scroll-target="#ejercicio-36">Ejercicio 36</a></li>
+  <li><a href="#ejercicio-37" id="toc-ejercicio-37" class="nav-link" data-scroll-target="#ejercicio-37">Ejercicio 37</a></li>
+  <li><a href="#ejercicio-38" id="toc-ejercicio-38" class="nav-link" data-scroll-target="#ejercicio-38">Ejercicio 38</a></li>
+  <li><a href="#ejercicio-39" id="toc-ejercicio-39" class="nav-link" data-scroll-target="#ejercicio-39">Ejercicio 39</a></li>
+  <li><a href="#ejercicio-40" id="toc-ejercicio-40" class="nav-link" data-scroll-target="#ejercicio-40">Ejercicio 40</a></li>
+  </ul></li>
+  <li><a href="#otros-ejercicios" id="toc-otros-ejercicios" class="nav-link" data-scroll-target="#otros-ejercicios"><span class="header-section-number">11</span> Otros ejercicios</a>
+  <ul>
+  <li><a href="#ejercicio-41" id="toc-ejercicio-41" class="nav-link" data-scroll-target="#ejercicio-41"><span class="header-section-number">11.0.1</span> Ejercicio 41</a></li>
+  <li><a href="#ejercicio-42" id="toc-ejercicio-42" class="nav-link" data-scroll-target="#ejercicio-42"><span class="header-section-number">11.0.2</span> Ejercicio 42</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">ESTADÍSTICA DESCRIPTIVA (TEORÍA)</h1>
+<p class="subtitle lead">Medidas estadísticas</p>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">AUTHOR</div>
+  <div class="quarto-title-meta-heading">AFFILIATION</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Dr.&nbsp;rer. nat. Humberto Llinás Solano <a href="mailto:hllinas@uninorte.edu.co" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Department of Mathematics, Physics and Data Science, Universidad del Norte (Barranquilla, Colombia)
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">LAST UPDATED</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">03/12/2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="academic-intro">
+<p><img src="hllinas2023.jpg" class="profile-photo img-fluid" alt="Fotografía del autor"></p>
+<p><strong><a href="https://hllinas.github.io/toc/0-Tocs/0-8-Curriculum/0.8.1.BioSketch.html">Biographical sketch</a></strong> · <a href="mailto:hllinas@uninorte.edu.co">Contact</a></p>
+<p><strong>About these lecture notes.</strong> These lecture notes examine descriptive statistical measures, including measures of central tendency, variability, position, skewness, and kurtosis, with worked examples and computational illustrations using R.</p>
+</div>
+<hr>
+<hr>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo 1 -->
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo 1 -->
+<section id="tipos-de-medidas" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Tipos de medidas</h1>
+<section id="clasificación" class="level3" data-number="1.0.1">
+<h3 data-number="1.0.1" class="anchored" data-anchor-id="clasificación"><span class="header-section-number">1.0.1</span> Clasificación</h3>
+<p>Se pueden organizar en cuatro (4) grandes grupos, como se muestra en la figura de abajo. En cada grupo mencionamos solo algunas medidas. Las fórmulas corresponden a datos no agrupados.</p>
+<center>
+<p><img src="MedidaStat.png" class="img-fluid" width="800"></p>
+</center>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+</section>
+<section id="interpretaciones" class="level3" data-number="1.0.2">
+<h3 data-number="1.0.2" class="anchored" data-anchor-id="interpretaciones"><span class="header-section-number">1.0.2</span> Interpretaciones</h3>
+<ol type="1">
+<li><p>La media, varianza y desviación estándar no se interpretan.</p></li>
+<li><p>Si el coeficiente de variación es próximo al 0%, significa que existe poca variabilidad en los datos y es una muestra muy compacta. En cambio, si tienden a un valor igual o mayor que 100%, es una muestra muy dispersa.</p></li>
+<li><p>Para la interpretación, la mediana se puede visualizar gráficamente como se ilustra en la figura de abajo.</p></li>
+</ol>
+<center>
+<p><img src="Mediana.png" class="img-fluid" width="800"></p>
+</center>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+</section>
+</section>
+<section id="ejemplos-tendencia-y-dispersión" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Ejemplos (tendencia y dispersión)</h1>
+<section id="ejemplos-variados" class="level3" data-number="2.0.1">
+<h3 data-number="2.0.1" class="anchored" data-anchor-id="ejemplos-variados"><span class="header-section-number">2.0.1</span> Ejemplos variados</h3>
+<p><strong>Ejemplo 1</strong></p>
+<p>Revisar el ejemplo 1.4 (página 10) de mis Notas de clases: <a href="https://github.com/hllinas/NotasClase-Publicos/tree/main/1.%20Estad%C3%ADstica%20b%C3%A1sica">Cap. 1 (Descriptiva)</a>.</p>
+<p><strong>Ejemplo 2</strong></p>
+<p>Revisar el ejemplo 1.5 (página 10) de mis Notas de clases: <a href="https://github.com/hllinas/NotasClase-Publicos/tree/main/1.%20Estad%C3%ADstica%20b%C3%A1sica">Cap. 1 (Descriptiva)</a>.</p>
+<p><strong>Ejemplo 3</strong></p>
+<p>Revisar el ejemplo 1.6 (página 10) de mis Notas de clases: <a href="https://github.com/hllinas/NotasClase-Publicos/tree/main/1.%20Estad%C3%ADstica%20b%C3%A1sica">Cap. 1 (Descriptiva)</a>.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+</section>
+<section id="ejemplo-4" class="level3" data-number="2.0.2">
+<h3 data-number="2.0.2" class="anchored" data-anchor-id="ejemplo-4"><span class="header-section-number">2.0.2</span> Ejemplo 4</h3>
+<section id="datos" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="datos">Datos</h4>
+<p>Los siguientes datos representan las edades de unas personas: 1 (20 veces), 2 (1 vez), 3 (7 veces), 4 (4 veces) y 5 (8 veces). Entonces:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table table-striped table-hover caption-top table-sm small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(51, 102, 153, 1) !important;">Valor</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(51, 102, 153, 1) !important;">Frecuencia</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(51, 102, 153, 1) !important;">Frecuencia Acumulada</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(51, 102, 153, 1) !important;">Frecuencia Relativa</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(51, 102, 153, 1) !important;">Frecuencia Relativa Acumulada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">1</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">20</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">20</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">0.500</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">0.500</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">2</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">1</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">21</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">0.025</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">0.525</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">3</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">7</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">28</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">0.175</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">0.700</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">4</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">4</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">32</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">0.100</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">0.800</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">5</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">8</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">40</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">0.200</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">1.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+</section>
+<section id="medidas" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="medidas">Medidas</h4>
+<p>La tabla presenta un resumen de las medidas más importantes:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table table-striped table-hover caption-top table-sm small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(51, 102, 153, 1) !important;">Medida</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(51, 102, 153, 1) !important;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">Total</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">40.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">Mean</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">2.48</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">Moda</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">1.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">Mediana</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">1.50</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">Varianza</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">2.72</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">Desviación estándar</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">1.65</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">Coeficiente de variación (%)</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(230, 240, 255, 1) !important;">66.60</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+</section>
+<section id="explicación-breve" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="explicación-breve">Explicación breve</h4>
+<ul>
+<li><p>La distribución tiene una moda de 1, ya que es el dato de mayor frecuencia frecuencia. O sea, la distribución es unimodal.</p></li>
+<li><p>Su mediana es de 1.5, lo que indica una ligera asimetría. Abajo se detallla su cálculo.</p></li>
+<li><p>La media de 2.48 está por encima de ambas. Esto sugiere una ligera asimetría positiva (ver más adelante la definición de sesgo).</p></li>
+<li><p>La varianza (2.72) y la desviación estándar (1.65) reflejan una dispersión considerable alrededor del promedio.</p></li>
+<li><p>Finalmente, el coeficiente de variación (66.6%) sugiere una dispersión moderada-alta con respecto al promedio.</p></li>
+</ul>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+</section>
+<section id="mediana" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="mediana">Mediana</h4>
+<p>Como el total de datos es <span class="math inline">\(n=40\)</span> (par), entonces la mediana es el promedio de las medidas que están en las posiciones <span class="math inline">\(\frac{n}{2}=20\)</span> y <span class="math inline">\(\frac{n}{2}+1=21\)</span>. Por tanto, la mediana es:</p>
+<p><span class="math display">\[\text{Mediana}\;= \; \frac{\text{dato en la posición 20} \,+\,
+\text{dato en la posición 21}}{2} \,= \; \frac{1 +
+2}{2}\;=\;1,5 \]</span></p>
+<p><strong>Interpretación:</strong> El 50% de las personas tienen una edad menor o igual (o mayor) que 1.5 años.</p>
+<center>
+<p><img src="MedianaEdades.png" class="img-fluid" width="800"></p>
+</center>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+</section>
+</section>
+</section>
+<section id="coeficiente-de-asimetría-muestral-o-de-sesgo" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Coeficiente de asimetría muestral (o de sesgo)</h1>
+<section id="primera-alternativa" class="level3" data-number="3.0.1">
+<h3 data-number="3.0.1" class="anchored" data-anchor-id="primera-alternativa"><span class="header-section-number">3.0.1</span> Primera alternativa</h3>
+<p>Es el promedio de las desviaciones de los valores de la muestra respecto de la media muestral, elevadas al cubo, dividido por la desviación típica al cubo. En fórmula:</p>
+<p><span class="math display">\[\mbox{Sesgo}= \frac{\sum(x_i - \overline{x})^3\cdot f_i}{s^3} \]</span></p>
+<p>Aquí: <span class="math inline">\(x_i\)</span> es el <span class="math inline">\(i\)</span>-ésimo dato, <span class="math inline">\(f_i\)</span> es su frecuencia, <span class="math inline">\(\overline{x}\)</span> es la media de la muestra y <span class="math inline">\(s\)</span> es la desviación estándar de la muestra.</p>
+<pre><code>El código para escribir la expresión anterior es:
+$$\mbox{Sesgo}= \frac{\sum(x_i - \overline{x})^3\cdot f_i}{s^3}$$</code></pre>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+</section>
+<section id="segunda-alternativa" class="level3" data-number="3.0.2">
+<h3 data-number="3.0.2" class="anchored" data-anchor-id="segunda-alternativa"><span class="header-section-number">3.0.2</span> Segunda alternativa</h3>
+<p>También se puede calcular a través de la fórmula:</p>
+<p><span class="math display">\[\mbox{Sesgo}= \frac{3(\mbox{Media} - \mbox{Mediana})}{\mbox{Desviación}}\]</span></p>
+<pre><code>El código para escribir la expresión anterior es:
+$$\mbox{Sesgo}= \frac{3(\mbox{Media} - \mbox{Mediana})}{\mbox{Desviación}}$$</code></pre>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+</section>
+<section id="propiedades" class="level3" data-number="3.0.3">
+<h3 data-number="3.0.3" class="anchored" data-anchor-id="propiedades"><span class="header-section-number">3.0.3</span> Propiedades</h3>
+<p>Se dice que la distribución de los datos es:</p>
+<ol type="1">
+<li><p><em>Simétrica</em>: si <span class="math inline">\(\mbox{Sesgo}=0\)</span>.</p></li>
+<li><p><em>Asimétrica negativa o a la izquierda</em> (o <em>negativamente sesgada</em>): Si <span class="math inline">\(\mbox{Sesgo}&lt;0\)</span>.</p></li>
+<li><p><em>Asimétrica positiva o a la derecha</em> (o <em>positivamente sesgada</em>): Si <span class="math inline">\(\mbox{Sesgo}&gt;0\)</span>.</p></li>
+</ol>
+<p>La imagen de abajo ilustra gráficamente lo mencionado anteriormente.</p>
+<center>
+<p><img src="Asimetria.png" class="img-fluid" width="800"></p>
+</center>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+</section>
+</section>
+<section id="coeficiente-de-apuntamiento-muestral-o-curtosis" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Coeficiente de apuntamiento muestral (o curtosis)</h1>
+<section id="definición" class="level3" data-number="4.0.1">
+<h3 data-number="4.0.1" class="anchored" data-anchor-id="definición"><span class="header-section-number">4.0.1</span> Definición</h3>
+<p>Es el promedio de las desviaciones de los valores de la muestra respecto de la media muestral, elevadas a la cuarta, dividido por la desviación típica a la cuarta y al resultado se le resta 3. En fórmula:</p>
+<p><span class="math display">\[\mbox{Curtosis}= \frac{\sum(x_i - \overline{x})^4\cdot f_i}{s^4} - 3 \]</span></p>
+<p>Aquí: <span class="math inline">\(x_i\)</span> es el <span class="math inline">\(i\)</span>-ésimo dato, <span class="math inline">\(f_i\)</span> es su frecuencia, <span class="math inline">\(\overline{x}\)</span> es la media de la muestra y <span class="math inline">\(s\)</span> es la desviación estándar de la muestra.</p>
+<pre><code>El código para escribir la expresión anterior es:
+$$\mbox{Curtosis}= \frac{\sum(x_i - \overline{x})^4\cdot f_i}{s^4} - 3 $$</code></pre>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+</section>
+<section id="propiedades-1" class="level3" data-number="4.0.2">
+<h3 data-number="4.0.2" class="anchored" data-anchor-id="propiedades-1"><span class="header-section-number">4.0.2</span> Propiedades</h3>
+<p>La distribución de los datos es:</p>
+<ol type="1">
+<li><p><em>Platicúrtica</em>, si existe una baja concentración de los valores en torno a su media (<span class="math inline">\(\mbox{Curtosis}&lt;0\)</span>).</p></li>
+<li><p><em>Mesocúrtica</em>, si existe una concentración normal de los valores en torno a su media (<span class="math inline">\(\mbox{Curtosis}=0\)</span>).</p></li>
+<li><p><em>Leptocúrtica</em>, si existe una gran concentración de los valores en torno a su media (<span class="math inline">\(\mbox{Curtosis}&gt;0\)</span>).</p></li>
+</ol>
+<p>La imagen de abajo ilustra gráficamente lo explicado anteriormente.</p>
+<center>
+<p><img src="Curtosis.png" class="img-fluid" width="800"></p>
+</center>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+</section>
+</section>
+<section id="percentiles-y-cuartiles" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Percentiles y cuartiles</h1>
+<section id="definición-de-percentil" class="level3" data-number="5.0.1">
+<h3 data-number="5.0.1" class="anchored" data-anchor-id="definición-de-percentil"><span class="header-section-number">5.0.1</span> Definición de percentil</h3>
+<p>Al dividir el conjunto de datos en 100 partes iguales (o sea, en porcentajes de 1%), vamos a encontrar 99 percentiles. A manera de ejemplo, como se muestra en la figura de abajo, están:</p>
+<ul>
+<li><p><span class="math inline">\(P_{25}\)</span> (el 25-ésimo punto percentil), que corresponde al valor que deja un 25% de los datos a la izquierda de la distribución.</p></li>
+<li><p><span class="math inline">\(P_{50}\)</span> (el 50-ésimo punto percentil), que corresponde al valor que deja un 50% de los datos a la izquierda de la distribución. O sea, coincide con la mediana.</p></li>
+<li><p><span class="math inline">\(P_{75}\)</span> (el 75-ésimo punto percentil), que corresponde al valor que deja un 75% de los datos a la izquierda de la distribución.</p></li>
+</ul>
+<center>
+<p><img src="Percentiles.png" class="img-fluid" width="900"></p>
+</center>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+</section>
+<section id="cálculo-de-percentiles" class="level3" data-number="5.0.2">
+<h3 data-number="5.0.2" class="anchored" data-anchor-id="cálculo-de-percentiles"><span class="header-section-number">5.0.2</span> Cálculo de percentiles</h3>
+<p>Para calcular el <span class="math inline">\(p\)</span>-ésimo (punto) percentil de un conjunto de <span class="math inline">\(n\)</span> datos, es importante que tengamos en cuenta los siguientes pasos:</p>
+<ol type="1">
+<li><p>Ordenar los datos de manera ascendente.</p></li>
+<li><p>Calcular un índice <span class="math inline">\(i\)</span> a través de la fórmula <span class="math inline">\(i= np/100\)</span>, siendo <span class="math inline">\(p\)</span> el percentil de interés y <span class="math inline">\(n\)</span>, la cantidad de datos.</p></li>
+<li><p>Decidir de acuerdo a uno de los dos casos:</p>
+<ul>
+<li><p>Si el índice <span class="math inline">\(i\)</span> no es entero, redondeamos al entero siguiente. Este valor aproximado de <span class="math inline">\(i\)</span> indica la posición del <span class="math inline">\(p\)</span>-ésimo percentil.</p></li>
+<li><p>Si <span class="math inline">\(i\)</span> es entero, el <span class="math inline">\(p\)</span>-ésimo percentil es el promedio de los valores de los datos ubicados en las posiciones <span class="math inline">\(i\)</span> y <span class="math inline">\(i+1\)</span>.</p></li>
+</ul></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="definición-de-cuartiles" class="level3" data-number="5.0.3">
+<h3 data-number="5.0.3" class="anchored" data-anchor-id="definición-de-cuartiles"><span class="header-section-number">5.0.3</span> Definición de cuartiles</h3>
+<p>Los cuartiles son casos particulares de los percentiles. Corresponden a las medidas de posición relativa correspondiente a un conjunto ordenado de datos divididos en cuatro partes (iguales) y se definen así:</p>
+<ol type="1">
+<li><p><span class="math inline">\(Q_1=\)</span> primer cuartil o <span class="math inline">\(25\)</span>-ésimo percentil.</p></li>
+<li><p><span class="math inline">\(Q_2=\)</span> segundo cuartil o <span class="math inline">\(50\)</span>-ésimo percentil o también mediana.</p></li>
+<li><p><span class="math inline">\(Q_3=\)</span> tercer cuartil o <span class="math inline">\(75\)</span>-ésimo percentil.</p></li>
+</ol>
+<center>
+<p><img src="Cuartiles.png" class="img-fluid" width="900"></p>
+</center>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+</section>
+</section>
+<section id="diagrama-de-caja-y-bigotes" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Diagrama de caja y bigotes</h1>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+<section id="ejemplo-5-diagrama-univariado" class="level3" data-number="6.0.1">
+<h3 data-number="6.0.1" class="anchored" data-anchor-id="ejemplo-5-diagrama-univariado"><span class="header-section-number">6.0.1</span> Ejemplo 5 (diagrama univariado)</h3>
+<p>Es como se muestra en la figura de abajo. Allí: R.I. significa el rango intercuartil (es decir, la diferencia entre el tercer y primer cuartil), los segmentos horizontales son los llamados bigotes y los valores que están por fuera de los bigotes se llaman valores atípicos.</p>
+<center>
+<p><img src="Caja1.png" class="img-fluid" width="800"></p>
+</center>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+</section>
+<section id="ejemplo-6-diagramas-múltiples-o-comparativos" class="level3" data-number="6.0.2">
+<h3 data-number="6.0.2" class="anchored" data-anchor-id="ejemplo-6-diagramas-múltiples-o-comparativos"><span class="header-section-number">6.0.2</span> Ejemplo 6 (diagramas múltiples o comparativos)**</h3>
+<p>La figura de abajo contiene los diagramas de caja de las calificaciones en un examen de matemáticas para quince estudiantes de primer curso de primaria, quince de segundo y quince de tercero.</p>
+<center>
+<p><img src="Caja2.png" class="img-fluid" width="400"></p>
+</center>
+<p>En el diagrama puede apreciarse que no hay valores atípicos en ninguno de los tres grupos. Los estudiantes del tercer curso consiguieron la mejor mediana, pero sus calificaciones tienen una variabilidad considerablemente mayor que la de los otros grupos. Otro hecho que llama la atención es la gran cantidad de calificaciones bajas obtenidas por los estudiantes de primer curso. Finalmente, podemos afirmar que las distribuciones de frecuencias de los tres conjuntos de datos están sesgadas a la izquierda.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+</section>
+</section>
+<section id="ejemplo-7-enunciado" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Ejemplo 7: Enunciado</h1>
+<p>Los siguientes datos que representan los salarios (en millones de pesos) de 12 empleados en una empresa:</p>
+<p><span class="math display">\[2,350\quad 2,450\quad 2,550 \quad 2,380 \quad 2,255 \quad 2,210 \quad 2,390 \quad 2,630 \quad 2,440 \quad 2,825 \quad 2,420 \quad 2,380\]</span></p>
+<p>Calcule:</p>
+<ol type="a">
+<li><p><span class="math inline">\(P_{85}\)</span>, el 85-ésimo punto percentil.</p></li>
+<li><p><span class="math inline">\(P_{50}\)</span>, el 50-ésimo punto percentil.</p></li>
+<li><p><span class="math inline">\(Q_{1}\)</span>, el primer cuartil.</p></li>
+<li><p><span class="math inline">\(Q_{2}\)</span>, el segundo cuartil. Compare con el inciso (b).</p></li>
+<li><p><span class="math inline">\(Q_{3}\)</span>, el tercer cuartil.</p></li>
+<li><p>Halle la mediana. Compare con (b) y (d).</p></li>
+<li><p>Halle la media.</p></li>
+<li><p>Halle el rango intercuartil (RI). Es decir, la diferencia entre el tercer y primer cuartil: <span class="math inline">\(Q_3 - Q_1\)</span>.</p></li>
+<li><p>Construya un diagrama de caja y bigotes.</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Seccion  -->
+</section>
+<section id="ejemplo-7-solución" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Ejemplo 7: Solución</h1>
+<section id="ordenar-los-datos" class="level3" data-number="8.0.1">
+<h3 data-number="8.0.1" class="anchored" data-anchor-id="ordenar-los-datos"><span class="header-section-number">8.0.1</span> Ordenar los datos</h3>
+<p>Como primer paso fundamental debemos ordenar los datos de manera ascendente (preferiblemente con ayuda de un diagrama de tallo y hojas):</p>
+<p><span class="math display">\[2,210\quad 2,255\quad 2,350 \quad 2,380 \quad 2,380 \quad 2,390 \quad 2,420 \quad 2,440\quad 2,450 \quad 2,550 \quad 2,630  \quad 2,825\]</span></p>
+</section>
+<section id="solución-parte-a" class="level3" data-number="8.0.2">
+<h3 data-number="8.0.2" class="anchored" data-anchor-id="solución-parte-a"><span class="header-section-number">8.0.2</span> Solución parte (a)</h3>
+<p>Para determinar el 85-ésimo punto percentil, calculemos el índice <span class="math inline">\(i= np/100\)</span>, con <span class="math inline">\(p=85\)</span> y <span class="math inline">\(n=12\)</span>. Al reemplazar obtenemos que <span class="math inline">\(i=10,2\)</span>. En este caso, como <span class="math inline">\(i=10,2\)</span> no es entero, entonces redondeamos a 11. Por lo tanto, el lugar del <span class="math inline">\(85\)</span>-ésimo percentil es el lugar 11. En nuestros datos ordenados corresponde a 2,630.</p>
+<p><strong>Interpretación</strong>: Esto quiere decir que:</p>
+<ul>
+<li><p>El <span class="math inline">\(85\%\)</span> de los empleados de la empresa ganan un salario menor o igual que $2.630.000</p></li>
+<li><p>El <span class="math inline">\(15\%\)</span> de estos empleados ganan más de $2.630.000.</p></li>
+</ul>
+<center>
+<p><img src="Percentil85.png" class="img-fluid" width="800"></p>
+</center>
+</section>
+<section id="solución-parte-b" class="level3" data-number="8.0.3">
+<h3 data-number="8.0.3" class="anchored" data-anchor-id="solución-parte-b"><span class="header-section-number">8.0.3</span> Solución parte (b)</h3>
+<p>En este caso, <span class="math inline">\(p=50\)</span>. Con ello y con <span class="math inline">\(n=12\)</span> obtenemos que <span class="math inline">\(i=6\)</span> (que es un número entero). Es decir, el 50% percentil es el promedio de los valores sexto (2,390) y séptimo (2,420), o sea, 2,405. Observemos que este valor coincide con la mediana del conjunto de datos.</p>
+<p><strong>Interpretación</strong>: En conclusión, podemos decir que el <span class="math inline">\(50\%\)</span> de los empleados tienen un salario menor o igual (o mayor) que $2.405.000.</p>
+<center>
+<p><img src="Percentil50.png" class="img-fluid" width="800"></p>
+</center>
+</section>
+<section id="solución-partes-c-e" class="level3" data-number="8.0.4">
+<h3 data-number="8.0.4" class="anchored" data-anchor-id="solución-partes-c-e"><span class="header-section-number">8.0.4</span> Solución partes (c)-(e)</h3>
+<p>Como <span class="math inline">\(Q_2\)</span> coincide con la mediana, entonces <span class="math inline">\(Q_2=2,405\)</span>. Podemos verificar que <span class="math display">\[Q_1= \frac{2,350 + 2,380}{2} = 2,365\qquad \text{y} \qquad Q_3= \frac{2,450 + 2,550}{2} = 2,500 \]</span></p>
+<p><strong>Interpretaciones</strong>:</p>
+<ul>
+<li><p>El valor del primer cuartil significa que el 25% de los empleados ganan un salario menor o igual que $2.365.000 o el <span class="math inline">\(75\%\)</span> gana más de este salario.</p></li>
+<li><p>El valor del tercer cuartil significa que el <span class="math inline">\(75\%\)</span> de los empleados gana un salario menor o igual que $2.500.000 o el <span class="math inline">\(25\%\)</span> gana más de este salario.</p></li>
+</ul>
+<center>
+<p><img src="CuartilesSalarios.png" class="img-fluid" width="800"></p>
+</center>
+</section>
+<section id="solución-parte-f" class="level3" data-number="8.0.5">
+<h3 data-number="8.0.5" class="anchored" data-anchor-id="solución-parte-f"><span class="header-section-number">8.0.5</span> Solución parte (f)</h3>
+<p>La mediana coincide con el segundo cuartil. Es decir, es 2,405.</p>
+<p><strong>Interpretación</strong>: En conclusión, podemos decir que el <span class="math inline">\(50\%\)</span> de los empleados tienen un salario menor o igual (o mayor) que $2.405.000.</p>
+<center>
+<p><img src="MedianaSalarios.png" class="img-fluid" width="800"></p>
+</center>
+</section>
+<section id="solución-parte-g" class="level3" data-number="8.0.6">
+<h3 data-number="8.0.6" class="anchored" data-anchor-id="solución-parte-g"><span class="header-section-number">8.0.6</span> Solución parte (g)</h3>
+<p>La media es <span class="math inline">\(\overline{x}=2,440\)</span>.</p>
+<p><strong>Interpretación</strong>: No es interpretable.</p>
+</section>
+<section id="solución-parte-h" class="level3" data-number="8.0.7">
+<h3 data-number="8.0.7" class="anchored" data-anchor-id="solución-parte-h"><span class="header-section-number">8.0.7</span> Solución parte (h)</h3>
+<p>Para estos datos, el primer cuartil es 2,365 y el tercero 2,500. Por lo tanto,</p>
+<p><span class="math display">\[\text{Rango intercuartil (RI)} \; = \; Q_3 \,- \, Q_1 \;=\; 2,500 - 2,365 \; = \; 0,135\]</span></p>
+<p><strong>Interpretación</strong>: No es interpretable y es un valor importante para la construcción del diagrama de caja y bigotes. Ver inciso (i).</p>
+</section>
+<section id="solución-parte-i" class="level3" data-number="8.0.8">
+<h3 data-number="8.0.8" class="anchored" data-anchor-id="solución-parte-i"><span class="header-section-number">8.0.8</span> Solución parte (i)</h3>
+<p>El diagrama de caja y bigotes solicitado es:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="3.1.3.MedidaStat_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+</section>
+</section>
+<section id="ejemplos-asociación-de-los-temas-con-la-realidad" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Ejemplos (asociación de los temas con la realidad)</h1>
+<p>Identifique algunas de las medidas estadísticas (explicadas arriba) y que fueron utilizados en los trabajos o bases de datos que se mencionan abajo.</p>
+<p><strong>Ejemplo 8 (Educación)</strong></p>
+<p>Al hacer <a href="https://github.com/hllinas/Mis-R-Script-Papers">click aquí</a>, usted encontrará una serie de artículos publicados en diferentes áreas de aplicación. Considere solo el artículo publicado por C.Ricardo, D. Jabba, H. LLinás et al.&nbsp;(2020): <a href="https://www.informingscience.org/Publications/4321">2020-Educacion2-LLinas-CRicardo.pdf</a>. El propósito del estudio fue analizar las interacciones en línea docente-estudiantes a través de WhatsApp (una herramienta de mensajería instantánea) e identificar la visión de los estudiantes hacia el uso de esa herramienta en un curso de derecho de una institución de educación superior en Colombia.</p>
+<p><strong>Ejemplo 9 (DANE, diversas áreas)</strong></p>
+<p>Al hacer <a href="https://www.dane.gov.co/">click aquí</a>, usted encontrará información recogida por el <em>Departamento Administrativo Nacional de Estadística -DANE-</em>, la cual es la entidad encargada de producir y comunicar información estadística oficial para Colombia. Seleccione un área de interés para realizar lo solicitado.</p>
+<p><strong>Ejemplo 10 (Salud, COvid19)</strong></p>
+<p>Al hacer <a href="https://github.com/CSSEGISandData/COVID-19">click aquí</a>, usted encontrará un repositorio de datos COVID-19, elaborado por el Centro de Ciencia e Ingeniería de Sistemas (CSSE) de la Universidad Johns Hopkins. Seleccione un link de interés para realizar lo solicitado.</p>
+<p><strong>Ejemplo 11 (Repositorio, diversas áreas)</strong></p>
+<p>Al hacer <a href="https://archive.ics.uci.edu/ml/index.php">click aquí</a>, usted encontrará el repositorio de datos llamado <em>UC Irvine Machine Learning Repository</em>, de la universidad de California. Seleccione un archivo de datos de interés para realizar lo solicitado.</p>
+<p><strong>Ejemplo 12 (Salud, Caja y bigotes)</strong></p>
+<p>Al hacer <a href="https://github.com/hllinas/Mis-R-Script-Papers">click aquí</a>, usted encontrará una serie de artículos publicados en diferentes áreas de aplicación. Considere solo el artículo publicado por Ch.Thirumalai y V. Manickam (2017): <a href="https://www.researchgate.net/publication/315358903_Data_analysis_using_Box_and_Whisker_Plot_for_Lung_Cancer">2017-Boxplot.pdf</a>. Los autores recolectaron conjuntos de datos de cáncer de pulmón de 25 personas y 12 características.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicios" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Ejercicios</h1>
+<section id="ejercicios-del-1-al-5" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicios-del-1-al-5">Ejercicios del 1 al 5</h3>
+<p>Véase el documento: <a href="3.1.1.TerminoBasico.html">Términos básicos</a>.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+</section>
+<section id="ejercicios-del-6-al-22" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicios-del-6-al-22">Ejercicios del 6 al 22</h3>
+<p>Véase el documento: <a href="3.1.2.OrganizacionDatos.html">Organización de datos</a>.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-23" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-23">Ejercicio 23</h3>
+<p>Responda las siguientes preguntas. Justifique sus respuestas:</p>
+<ol type="a">
+<li>¿Qué escala de medida se requiere para la mediana? ¿Y para la moda?<br>
+</li>
+<li>¿En qué condiciones coinciden la media, la mediana y la moda de una muestra?<br>
+</li>
+<li>¿En qué caso será demasiado grande la diferencia entre la media y la mediana?<br>
+</li>
+<li>¿Cuando aumenta el tamaño de la muestra, también aumenta la varianza?</li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejercicio-24" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-24">Ejercicio 24</h3>
+<p>Supongamos que en un conjunto de 10 observaciones la media es 20 y la mediana es 15. Si hay en ese conjunto dos seis, y todos los otros valores son diferentes, ¿cuál es la moda?</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejercicio-25" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-25">Ejercicio 25</h3>
+<p>Veintiún personas en un salón de clase tienen altura promedio de 168 cm. Si al salón entra una persona adicional, ¿cuál es la altura que debe tener esta persona para que el promedio se incremente en 1 cm?</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejercicio-26" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-26">Ejercicio 26</h3>
+<p>Diga si la afirmación dada es verdadera o falsa. Justifique siempre su respuesta. En caso que sea falsa, dé un contraejemplo.</p>
+<ol type="a">
+<li>Si un conjunto de datos no es asimétrico, entonces su coeficiente de sesgo es 1.</li>
+<li>Si la desviación estándar de un conjunto de datos es 0, entonces los datos son iguales.</li>
+<li>El valor de la desviación estándar es menor que el de la varianza.</li>
+<li>No existen datos de tal forma que sean iguales el rango y la desviación estándar.</li>
+<li>No existen datos de tal forma que sean iguales el rango y la varianza.</li>
+<li>Si el ingreso medio de 25 trabajadores es de $ 2’500000, entonces el ingreso total es de $ 10’000000.</li>
+<li>Si 10 calificaciones tienen una media de 2.0 y 27 calificaciones una media de 3.0, entonces la media del grupo total de 37 calificaciones es 2.5.</li>
+<li>Existen datos con desviación estándar negativa.</li>
+<li>En una distribución simétrica, la media, la mediana y la moda son iguales.</li>
+<li>En una distribución positivamente sesgada, la mediana es mayor que la media.</li>
+<li>La desviación estándar está dada por las mismas unidades que la media.</li>
+<li>Toda información numérica proporciona datos cuantitativos.</li>
+<li>Toda información no numérica ofrece datos cuantitativos.</li>
+<li>Cuando todos los datos son categóricos, la moda es la única medida de tendencia central que se puede utilizar.</li>
+<li>Si el primer cuartil en el primer examen de estadística fue de 3.0, entonces este valor indica que el 25% de los estudiantes ganaron el examen.</li>
+<li>Si <span class="math inline">\(x\)</span> es un dato de una muestra y <span class="math inline">\(v\)</span> es la varianza de esa muestra, entonces la expresión <span class="math inline">\(x − v\)</span> carece de sentido.</li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejercicio-27" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-27">Ejercicio 27</h3>
+<p>Un piloto A de la Fórmula 1 ganó 60 de 152 carreras, y el piloto B ganó 52 de 115. ¿Cuál de los dos es mejor piloto? Explique su respuesta.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejercicio-28" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-28">Ejercicio 28</h3>
+<p>El peso medio de 45 productos es 215 libras. Ninguno pesa menos de 170 libras. ¿Cuántos pueden pesar como máximo 250 libras?</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejercicio-29" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-29">Ejercicio 29</h3>
+<p>Un elevador soporta 1.000 kg. ¿Está sobrecargado si lleva 9 mujeres (61,5 kg promedio) y 5 hombres (87 kg)? ¿Por qué?</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-30" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-30">Ejercicio 30</h3>
+<p>Una cadena de grandes almacenes tiene diez establecimientos. Se analiza el volumen de ventas durante el periodo de Navidad y se comparan con las obtenidas en el mismo periodo del año anterior. Los porcentajes de incrementos de ventas en dólares de los diez establecimientos fueron:</p>
+<p>10.2, 3.1, 5.9, 7.0, 3.7, 2.9, 6.8, 7.3, 8.2, 4.3</p>
+<p>Halle la media, la mediana, la varianza muestral, la desviación típica, el rango y el rango intercuartil del porcentaje de incremento de ventas en dólares. Interprete sus respuestas.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejercicio-31" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-31">Ejercicio 31</h3>
+<p>Los neumáticos de cierta marca tienen una duración de vida con media de 29.000 kilómetros y desviación típica de 3.000 kilómetros.</p>
+<ol type="a">
+<li><p>Encontrar un intervalo en el que se pueda garantizar que se encuentra por lo menos el 75% de los tiempos de vida de los neumáticos de esta marca.</p></li>
+<li><p>Usando la regla empírica y suponiendo que la población tiene forma acampanada, encontrar un intervalo en el cual se estime que se encuentra aproximadamente el 95% de los tiempos de vida de los neumáticos de esta marca.</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejercicio-32" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-32">Ejercicio 32</h3>
+<p>Se ha estimado que la media de la cantidad de dinero que gastan en ropa las mujeres colombianas es de 500.000 pesos, mientras que para los hombres la media es de 350.000 pesos. Dibuje un diagrama de barras que represente esta información.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejercicio-33" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-33">Ejercicio 33</h3>
+<p>Considere las siguientes observaciones de resistencia al corte (en megapascales) de una unión pegada de cierta manera:</p>
+<p>73.7, 36.6, 109.9, 4.4, 33.1, 66.7, 30.0, 81.5, 22.2, 40.4, 16.4</p>
+<p>Determine el valor de la media y mediana muestrales. ¿Por qué la mediana es tan diferente de la media?</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejercicio-34" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-34">Ejercicio 34</h3>
+<p>Los valores de presión sanguínea para nueve individuos seleccionados al azar son:</p>
+<p>130.0, 113.7, 122.0, 108.3, 131.5, 133.2, 118.6, 127.4, 138.4</p>
+<ol type="a">
+<li><p>¿Cuál es la mediana de los valores reportados si se redondean a múltiplos de 5 mm Hg (100, 105, 110, etc.)?</p></li>
+<li><p>Suponga que la presión del octavo individuo es 127.6 en lugar de 127.4 (un pequeño cambio en su valor). ¿Cómo afectaría esto a la mediana de los valores reportados? ¿Qué dice esto sobre la sensibilidad de la mediana para redondear o agrupar los datos?</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejercicio-35" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-35">Ejercicio 35</h3>
+<p>Los datos siguientes corresponden al tiempo de propagación de grietas por fatiga en agujeros sujetadores de aeronaves militares (horas de vuelo/<span class="math inline">\(10^4\)</span>):</p>
+<p>0.915, 0.937, 0.983, 1.007, 0.736, 0.863, 0.865, 0.913, 1.132, 1.140, 1.153, 1.253, 1.394, 1.011, 1.064, 1.109</p>
+<ol type="a">
+<li>Calcule los valores de la media y mediana muestrales.<br>
+</li>
+<li>¿En cuánto se puede reducir la observación muestral más grande, sin afectar el valor de la mediana?</li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejercicio-36" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-36">Ejercicio 36</h3>
+<p>Emisiones de gases en vehículos:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: center;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: center;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: center;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: center;" data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">HC (g/mi)</td>
+<td style="text-align: center;">32.2</td>
+<td style="text-align: center;">32.5</td>
+<td style="text-align: center;">13.8</td>
+<td style="text-align: center;">18.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CO (g/mi)</td>
+<td style="text-align: center;">232.0</td>
+<td style="text-align: center;">236.0</td>
+<td style="text-align: center;">118.0</td>
+<td style="text-align: center;">149.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ol type="a">
+<li>Calcule las desviaciones estándar muestrales de HC y CO. ¿Parece justificada la creencia general de consistencia?<br>
+</li>
+<li>Compare los coeficientes de variación. ¿Cuál presenta mayor variación?</li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejercicio-37" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-37">Ejercicio 37</h3>
+<p>Puntajes finales de 20 alumnos en un curso de Estadística:</p>
+<p>50, 55, 61, 60, 71, 73, 53, 54, 67, 67, 54, 77, 72, 76, 81, 83, 87, 44, 48, 67</p>
+<ol type="a">
+<li>¿Qué proporción cae dentro de ±1 desviación estándar de la media?<br>
+</li>
+<li>¿Dentro de <span class="math inline">\(\pm\)</span> 2 desviaciones estándar?<br>
+</li>
+<li>¿Dentro de <span class="math inline">\(\pm\)</span> 3 desviaciones estándar?</li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejercicio-38" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-38">Ejercicio 38</h3>
+<p>Un taller de mecánica acepta una orden por 10.000 ruedas de 2 pulgadas de diámetro. Las especificaciones de tamaño del producto podrán ser mantenidas sólo si el diámetro medio es de 2 pulgadas y la desviación estándar es muy pequeña. ¿Cuál es el margen de tolerancia permitido para la desviación estándar?</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejercicio-39" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-39">Ejercicio 39</h3>
+<p>Un profesor cuenta el examen final de un curso como el triple de cada uno de los tres exámenes de una hora. ¿Cuál es la calificación promedio de un estudiante que obtuvo las calificaciones 72, 86 y 80 en los tres exámenes de una hora y 90 en el examen final?</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejercicio-40" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-40">Ejercicio 40</h3>
+<p>Edades de personas que trabajan desde casa:</p>
+<p>57, 31, 30, 41, 22, 58, 24, 50, 29, 52, 37, 32, 44, 49, 29, 44, 40, 46, 29, 31</p>
+<ol type="a">
+<li>Calcule la media y la moda.<br>
+</li>
+<li>Compare con la mediana poblacional (35.1 años). ¿Tienden a ser más jóvenes o mayores?<br>
+</li>
+<li>Calcule Q1, Q3 y el percentil 42%. Interprete los resultados.</li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+</section>
+</section>
+<section id="otros-ejercicios" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Otros ejercicios</h1>
+<p>Realizar los ejercicios que se indican abajo.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+<section id="ejercicio-41" class="level3" data-number="11.0.1">
+<h3 data-number="11.0.1" class="anchored" data-anchor-id="ejercicio-41"><span class="header-section-number">11.0.1</span> Ejercicio 41</h3>
+<p>Tener en cuenta la Bibliografía No.&nbsp;1 que se referencia abajo y realizar los ejercicios que aparecen en:</p>
+<ul>
+<li><p>La Sección 1.3 (página 61).</p></li>
+<li><p>La Sección 1.5 (página 77).</p></li>
+<li><p>La Sección de Ejercicios Complementarios (página 93).</p></li>
+</ul>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+</section>
+<section id="ejercicio-42" class="level3" data-number="11.0.2">
+<h3 data-number="11.0.2" class="anchored" data-anchor-id="ejercicio-42"><span class="header-section-number">11.0.2</span> Ejercicio 42</h3>
+<p>Al hacer <a href="https://github.com/hllinas/Mis-R-Script-Papers">click aquí</a>, usted encontrará una serie de artículos publicados en diferentes áreas de aplicación. Seleccione algunos de ellos y aplique la teoría explicada en este documento.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Bibliografía-->
+</section>
+</section>
+<section id="bibliografía" class="level1 unlisted unnumbered">
+<h1 class="unlisted unnumbered">Bibliografía</h1>
+<ol type="1">
+<li><p>LLinás, H., Rojas, C. (2005); <em>Estadística descriptiva y distribuciones de probabilidad</em>. Barranquilla: Editorial Universidad del Norte.</p></li>
+<li><p>Consultar mis Notas de clase: <a href="https://github.com/hllinas/NotasClase-Publicos/tree/main/1.%20Estad%C3%ADstica%20b%C3%A1sica">Cap. 1 (Descriptiva)</a>.</p></li>
+<li><p>Consultar el documento <a href="https://hllinas.github.io/toc/">RPubs :: Enlace y materiales de ayuda</a>.</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<hr>
+<p><em>If you found any errors or have suggestions, please write to <a href="mailto:hllinas@uninorte.edu.co">hllinas@uninorte.edu.co</a>. Thank you.</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Department of Mathematics, Physics and Data Science · Universidad del Norte</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

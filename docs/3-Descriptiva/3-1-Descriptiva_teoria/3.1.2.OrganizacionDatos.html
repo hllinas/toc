@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Dr.&nbsp;rer. nat. Humberto Llinás Solano">
+<meta name="dcterms.date" content="2026-03-12">
+
+<title>ESTADÍSTICA DESCRIPTIVA (TEORÍA) – Humberto Llinás Solano | Teaching and Research</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-4055b843e89d92f89939b863a308fe4a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Humberto Llinás Solano | Teaching and Research</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://hllinas.github.io/toc/"> 
+<span class="menu-text">My Publications and Teaching Materials (toc)</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#organización-de-datos" id="toc-organización-de-datos" class="nav-link active" data-scroll-target="#organización-de-datos"><span class="header-section-number">1</span> Organización de datos</a></li>
+  <li><a href="#tipo-de-variables" id="toc-tipo-de-variables" class="nav-link" data-scroll-target="#tipo-de-variables"><span class="header-section-number">2</span> Tipo de variables</a></li>
+  <li><a href="#escalas-de-medida" id="toc-escalas-de-medida" class="nav-link" data-scroll-target="#escalas-de-medida"><span class="header-section-number">3</span> Escalas de medida</a></li>
+  <li><a href="#tablas-de-frecuencia" id="toc-tablas-de-frecuencia" class="nav-link" data-scroll-target="#tablas-de-frecuencia"><span class="header-section-number">4</span> Tablas de frecuencia</a></li>
+  <li><a href="#tablas-de-frecuencia-ejemplos" id="toc-tablas-de-frecuencia-ejemplos" class="nav-link" data-scroll-target="#tablas-de-frecuencia-ejemplos"><span class="header-section-number">5</span> Tablas de frecuencia (ejemplos)</a>
+  <ul>
+  <li><a href="#ejemplo-1-tabla-de-frecuencias-no-agrupadas" id="toc-ejemplo-1-tabla-de-frecuencias-no-agrupadas" class="nav-link" data-scroll-target="#ejemplo-1-tabla-de-frecuencias-no-agrupadas"><span class="header-section-number">5.0.1</span> Ejemplo 1 (tabla de frecuencias no agrupadas)</a></li>
+  <li><a href="#ejemplo-2-tabla-de-frecuencias-agrupadas" id="toc-ejemplo-2-tabla-de-frecuencias-agrupadas" class="nav-link" data-scroll-target="#ejemplo-2-tabla-de-frecuencias-agrupadas"><span class="header-section-number">5.0.2</span> Ejemplo 2 (tabla de frecuencias agrupadas)</a></li>
+  </ul></li>
+  <li><a href="#representaciones-gráficas" id="toc-representaciones-gráficas" class="nav-link" data-scroll-target="#representaciones-gráficas"><span class="header-section-number">6</span> Representaciones gráficas</a></li>
+  <li><a href="#ejemplos-gráficas" id="toc-ejemplos-gráficas" class="nav-link" data-scroll-target="#ejemplos-gráficas"><span class="header-section-number">7</span> Ejemplos (gráficas)</a>
+  <ul>
+  <li><a href="#ejemplo-3-diagrama-de-barra-univariado" id="toc-ejemplo-3-diagrama-de-barra-univariado" class="nav-link" data-scroll-target="#ejemplo-3-diagrama-de-barra-univariado"><span class="header-section-number">7.0.1</span> Ejemplo 3 (diagrama de barra univariado)</a></li>
+  <li><a href="#ejemplo-4-diagrama-de-barra-bivariado" id="toc-ejemplo-4-diagrama-de-barra-bivariado" class="nav-link" data-scroll-target="#ejemplo-4-diagrama-de-barra-bivariado"><span class="header-section-number">7.0.2</span> Ejemplo 4 (diagrama de barra bivariado)</a></li>
+  <li><a href="#ejemplo-5-diagrama-de-barra-bivariado-filtando-datos" id="toc-ejemplo-5-diagrama-de-barra-bivariado-filtando-datos" class="nav-link" data-scroll-target="#ejemplo-5-diagrama-de-barra-bivariado-filtando-datos"><span class="header-section-number">7.0.3</span> Ejemplo 5 (diagrama de barra bivariado, filtando datos)</a></li>
+  <li><a href="#ejemplo-7-gráficos-para-datos-agrupados" id="toc-ejemplo-7-gráficos-para-datos-agrupados" class="nav-link" data-scroll-target="#ejemplo-7-gráficos-para-datos-agrupados"><span class="header-section-number">7.0.4</span> Ejemplo 7 (gráficos para datos agrupados)</a></li>
+  <li><a href="#ejemplo-7-gráficos-para-datos-agrupados-1" id="toc-ejemplo-7-gráficos-para-datos-agrupados-1" class="nav-link" data-scroll-target="#ejemplo-7-gráficos-para-datos-agrupados-1"><span class="header-section-number">7.0.5</span> Ejemplo 7 (gráficos para datos agrupados)</a></li>
+  </ul></li>
+  <li><a href="#ejemplos-asociación-de-los-temas-con-la-realidad" id="toc-ejemplos-asociación-de-los-temas-con-la-realidad" class="nav-link" data-scroll-target="#ejemplos-asociación-de-los-temas-con-la-realidad"><span class="header-section-number">8</span> Ejemplos (asociación de los temas con la realidad)</a></li>
+  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios"><span class="header-section-number">9</span> Ejercicios</a>
+  <ul>
+  <li><a href="#ejercicios-del-1-al-5" id="toc-ejercicios-del-1-al-5" class="nav-link" data-scroll-target="#ejercicios-del-1-al-5">Ejercicios del 1 al 5</a></li>
+  <li><a href="#ejercicio-6" id="toc-ejercicio-6" class="nav-link" data-scroll-target="#ejercicio-6">Ejercicio 6</a></li>
+  <li><a href="#ejercicio-7" id="toc-ejercicio-7" class="nav-link" data-scroll-target="#ejercicio-7">Ejercicio 7</a></li>
+  <li><a href="#ejercicio-8" id="toc-ejercicio-8" class="nav-link" data-scroll-target="#ejercicio-8">Ejercicio 8</a></li>
+  <li><a href="#ejercicio-9" id="toc-ejercicio-9" class="nav-link" data-scroll-target="#ejercicio-9">Ejercicio 9</a></li>
+  <li><a href="#ejercicio-10" id="toc-ejercicio-10" class="nav-link" data-scroll-target="#ejercicio-10">Ejercicio 10</a></li>
+  <li><a href="#ejercicio-11" id="toc-ejercicio-11" class="nav-link" data-scroll-target="#ejercicio-11">Ejercicio 11</a></li>
+  <li><a href="#ejercicio-12" id="toc-ejercicio-12" class="nav-link" data-scroll-target="#ejercicio-12">Ejercicio 12</a></li>
+  <li><a href="#ejercicio-13" id="toc-ejercicio-13" class="nav-link" data-scroll-target="#ejercicio-13">Ejercicio 13</a></li>
+  <li><a href="#ejercicio-14" id="toc-ejercicio-14" class="nav-link" data-scroll-target="#ejercicio-14">Ejercicio 14</a></li>
+  <li><a href="#ejercicio-15" id="toc-ejercicio-15" class="nav-link" data-scroll-target="#ejercicio-15">Ejercicio 15</a></li>
+  <li><a href="#ejercicio-16" id="toc-ejercicio-16" class="nav-link" data-scroll-target="#ejercicio-16">Ejercicio 16</a></li>
+  <li><a href="#ejercicio-17" id="toc-ejercicio-17" class="nav-link" data-scroll-target="#ejercicio-17">Ejercicio 17</a></li>
+  <li><a href="#ejercicio-18" id="toc-ejercicio-18" class="nav-link" data-scroll-target="#ejercicio-18">Ejercicio 18</a></li>
+  <li><a href="#ejercicio-19" id="toc-ejercicio-19" class="nav-link" data-scroll-target="#ejercicio-19">Ejercicio 19</a></li>
+  <li><a href="#ejercicio-20" id="toc-ejercicio-20" class="nav-link" data-scroll-target="#ejercicio-20">Ejercicio 20</a></li>
+  <li><a href="#ejercicio-21" id="toc-ejercicio-21" class="nav-link" data-scroll-target="#ejercicio-21">Ejercicio 21</a></li>
+  <li><a href="#ejercicio-22" id="toc-ejercicio-22" class="nav-link" data-scroll-target="#ejercicio-22">Ejercicio 22</a></li>
+  </ul></li>
+  <li><a href="#otros-ejercicios" id="toc-otros-ejercicios" class="nav-link" data-scroll-target="#otros-ejercicios"><span class="header-section-number">10</span> Otros ejercicios</a></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">ESTADÍSTICA DESCRIPTIVA (TEORÍA)</h1>
+<p class="subtitle lead">Organización de datos</p>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">AUTHOR</div>
+  <div class="quarto-title-meta-heading">AFFILIATION</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Dr.&nbsp;rer. nat. Humberto Llinás Solano <a href="mailto:hllinas@uninorte.edu.co" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Department of Mathematics, Physics and Data Science, Universidad del Norte (Barranquilla, Colombia)
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">LAST UPDATED</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">03/12/2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="academic-intro">
+<p><img src="hllinas2023.jpg" class="profile-photo img-fluid" alt="Fotografía del autor"></p>
+<p><strong><a href="https://hllinas.github.io/toc/0-Tocs/0-8-Curriculum/0.8.1.BioSketch.html">Biographical sketch</a></strong> · <a href="mailto:hllinas@uninorte.edu.co">Contact</a></p>
+<p><strong>About these lecture notes.</strong> These lecture notes cover the classification and organization of data, measurement scales, frequency tables, and graphical representations, combining theoretical explanations with examples and applications in R.</p>
+</div>
+<hr>
+<hr>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo 1 -->
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo 1 -->
+<section id="organización-de-datos" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Organización de datos</h1>
+<ol type="1">
+<li><p>Por el tipo de variable.</p></li>
+<li><p>De acuerdo a escalas de medidas.</p></li>
+<li><p>Mediante tablas.</p></li>
+<li><p>Mediante representaciones gráficas.</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo  -->
+</section>
+<section id="tipo-de-variables" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Tipo de variables</h1>
+<p>En la figura de abajo se muestra los diferentes tipos de variables.</p>
+<center>
+<p><img src="Variables.png" class="img-fluid" width="600"></p>
+</center>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo  -->
+</section>
+<section id="escalas-de-medida" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Escalas de medida</h1>
+<p>Los datos también se pueden clasificar según la escala de medición o el procedimiento que los generó. Cuatro tipos de escalas de medición usados en estadística son las escalas nominal, ordinal, de intervalo y de razón (véase la imagen de abajo).</p>
+<center>
+<p><img src="EscalasMedidas.png" class="img-fluid" width="600"></p>
+</center>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo  -->
+</section>
+<section id="tablas-de-frecuencia" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Tablas de frecuencia</h1>
+<p>En general, hay dos tipos:</p>
+<ol type="1">
+<li><p><strong>No agrupadas</strong>: Se observan los datos con sus respectivas frecuencias</p></li>
+<li><p><strong>Agrupadas</strong>: Se observan intervalos (o clases ) donde están ubicados lo datos y las respectivas frecuencias. Para hallar el número <span class="math inline">\(c\)</span> de intervalos de clases se aplica la llamada fórmula de Sturges:</p></li>
+</ol>
+<p><span class="math display">\[
+c  \; =  \; 3.3 \log_{10}(n) + 1 \quad (\text{se sugiere aproximar al entero más cercano})
+\]</span></p>
+<p>En la figura de abajo se ilustran con un par de ejemplos.</p>
+<center>
+<p><img src="TablasFrecuencias.png" class="img-fluid" width="600"></p>
+</center>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!--  Separador  -->
+</section>
+<section id="tablas-de-frecuencia-ejemplos" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Tablas de frecuencia (ejemplos)</h1>
+<section id="ejemplo-1-tabla-de-frecuencias-no-agrupadas" class="level3" data-number="5.0.1">
+<h3 data-number="5.0.1" class="anchored" data-anchor-id="ejemplo-1-tabla-de-frecuencias-no-agrupadas"><span class="header-section-number">5.0.1</span> Ejemplo 1 (tabla de frecuencias no agrupadas)</h3>
+<p>Revisar el ejemplo 1.1 (página 6) de mis Notas de clases: <a href="https://github.com/hllinas/NotasClase-Publicos/tree/main/1.%20Estad%C3%ADstica%20b%C3%A1sica">Cap. 1 (Descriptiva)</a>. Los datos corresponden a las edades de unas personas: <span class="math display">\[11, \quad 11, \quad 13 \;(\text{8 veces}), \quad 17 \;(\text{11 veces}), \quad 21 \;(\text{10 veces},\quad 25 \;(\text{8 veces}), \quad  26\]</span></p>
+<p>La tabla de frecuencias correspondiente es:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table table-striped table-hover caption-top table-sm small">
+<caption>Tabla de frecuencia para datos no agrupados</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(76, 114, 176, 1) !important;">Datos..Edades.</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(76, 114, 176, 1) !important;">Frecuencia.absoluta</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(76, 114, 176, 1) !important;">Frecuencia.relativa</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(76, 114, 176, 1) !important;">Frecuencia.acumulada</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(76, 114, 176, 1) !important;">Frec..acum..relativa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">11</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">2</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">0.050</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">2</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">0.050</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">13</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">8</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">0.200</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">10</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">0.250</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">17</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">11</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">0.275</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">21</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">0.525</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">21</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">10</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">0.250</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">31</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">0.775</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">25</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">8</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">0.200</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">39</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">0.975</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">26</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">1</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">0.025</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">40</td>
+<td style="text-align: center; background-color: rgba(249, 249, 249, 1) !important;">1.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Se deja al lector la interpretación de los resultados obtenidos.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!--  Separador  -->
+</section>
+<section id="ejemplo-2-tabla-de-frecuencias-agrupadas" class="level3" data-number="5.0.2">
+<h3 data-number="5.0.2" class="anchored" data-anchor-id="ejemplo-2-tabla-de-frecuencias-agrupadas"><span class="header-section-number">5.0.2</span> Ejemplo 2 (tabla de frecuencias agrupadas)</h3>
+<p>Revisar el ejemplo 1.2 (página 7) de mis Notas de clases: <a href="https://github.com/hllinas/NotasClase-Publicos/tree/main/1.%20Estad%C3%ADstica%20b%C3%A1sica">Cap. 1 (Descriptiva)</a>. Forme una distribución de frecuencias considerando los siguientes datos:</p>
+<p><span class="math display">\[8.9, \quad 10.2,\quad  11.5,\quad  7.8,\quad  10.0,\quad  12.2,\quad 13.5,\quad  14.1,\quad  10.0,\quad  12.2,\]</span> <span class="math display">\[ 6.8,\quad  9.5,\quad  11.5,\quad  11.2,\quad  14.9,\quad  7.5,\quad  10.0,\quad  6.0,\quad  15.8, \quad 11.5\]</span> <strong>Paso 0.</strong></p>
+<p>Ordenar los datos. Se sugiere utiliza el llamado <em>diagrama de tallo y hojas</em>.</p>
+<p><strong>Paso 1.</strong></p>
+<p>El rango es <span class="math inline">\(R= 15.8 - 6.0 = 9.8\)</span>.</p>
+<p><strong>Paso 2.</strong></p>
+<p>Ya que tenemos <span class="math inline">\(n = 20\)</span> datos, entonces, por la regla de Sturges debemos usar <span class="math inline">\(c = 5\)</span> clases, porque:</p>
+<p><span class="math display">\[
+c  \; =  \; 3.3 \log_{10}(20) + 1  \; =  \; 3.3 \cdot 1.30 + 1  \; =  \; 5.2933  \; \approx  \; 5\quad (\text{se aproximó al entero más cercano})
+\]</span></p>
+<p>Donde <span class="math inline">\(\approx\)</span> significa “aproximadamente igual”.</p>
+<p><strong>Paso 3.</strong></p>
+<p>Determinamos la amplitud de clase <span class="math inline">\(w\)</span>:</p>
+<p><span class="math display">\[
+w = \frac{R}{c} = \frac{9.8}{5} = 1.96
+\]</span></p>
+<p>El entero inmediato mayor es:</p>
+<p><span class="math display">\[
+w = 2
+\]</span></p>
+<p><strong>Paso 4.</strong></p>
+<p>Como la unidad de medida es <span class="math inline">\(0.1\)</span> (por tener los datos un solo lugar decimal) y como el “punto medio” de cada unidad de medida es:</p>
+<p><span class="math display">\[
+\text{Punto medio de cada unidad de medida} =
+\frac{\text{Unidad de medida}}{2} = \frac{0.1}{2} = 0.05
+\]</span></p>
+<p>Entonces, la <em>frontera inferior</em> de la primera clase es:</p>
+<p><span class="math display">\[
+\text{Frontera inferior} = \text{dato menor} - 0.05 = 6.0 - 0.05 = 5.95
+\]</span></p>
+<p>Y la <em>frontera superior</em>:</p>
+<p><span class="math display">\[
+\text{Frontera superior} = \text{frontera inferior} + \text{amplitud} = 5.95 + 2 = 7.95
+\]</span></p>
+<p>Por lo tanto, la primera clase va:</p>
+<p><span class="math display">\[
+\text{de} \quad  5.95 \quad  \text{a} \quad  7.95
+\]</span></p>
+<p><strong>Paso 5.</strong></p>
+<p>Para obtener cada una de las clases siguientes, usamos que la <em>frontera inferior</em> de una clase coincide con la <em>frontera superior</em> de la anterior, y que la amplitud es <span class="math inline">\(w = 2\)</span>. A continuación se muestra la tabla de frecuencias agrupadas, junto con las <em>marcas de clase</em> correspondientes:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table table-striped table-hover caption-top table-sm small">
+<caption>Tabla de frecuencia agrupada con 5 clases para 20 datos</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(76, 114, 176, 1) !important;">Clase</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(76, 114, 176, 1) !important;">Intervalo</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(76, 114, 176, 1) !important;">Cuenta</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(76, 114, 176, 1) !important;">Frec.</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(76, 114, 176, 1) !important;">Frec..rel.</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(76, 114, 176, 1) !important;">Frec..acum.</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(76, 114, 176, 1) !important;">Frec..acum..rel.</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: white !important; background-color: rgba(76, 114, 176, 1) !important;">Marca.clase</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">1</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">5.95 - 7.95</td>
+<td style="text-align: left; background-color: rgba(234, 234, 234, 1) !important;">┃┃┃┃</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">4</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">0.20</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">4</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">0.20</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">6.95</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">2</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">7.95 - 9.95</td>
+<td style="text-align: left; background-color: rgba(234, 234, 234, 1) !important;">┃┃</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">2</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">0.10</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">6</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">0.30</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">8.95</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">3</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">9.95 - 11.95</td>
+<td style="text-align: left; background-color: rgba(234, 234, 234, 1) !important;">┃┃┃┃┃┃┃┃</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">8</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">0.40</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">14</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">0.70</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">10.95</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">4</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">11.95 - 13.95</td>
+<td style="text-align: left; background-color: rgba(234, 234, 234, 1) !important;">┃┃┃</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">3</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">0.15</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">17</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">0.85</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">12.95</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">5</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">13.95 - 15.95</td>
+<td style="text-align: left; background-color: rgba(234, 234, 234, 1) !important;">┃┃┃</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">3</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">0.15</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">20</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">1.00</td>
+<td style="text-align: center; background-color: rgba(234, 234, 234, 1) !important;">14.95</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Paso 6.</strong></p>
+<p>Interpretar los resultados obtenidos.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo  -->
+</section>
+</section>
+<section id="representaciones-gráficas" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Representaciones gráficas</h1>
+<p>Hay gráficas de varios tipos, entre los cuales se encuentran los siguientes:</p>
+<ol type="1">
+<li>El diagrama circular o de pastel.</li>
+<li>El pictograma y la infografía.</li>
+<li>El diagrama de barra.</li>
+<li>El diagrama de caja y bigote.</li>
+<li>El histograma.</li>
+<li>El polígono (de frecuencia o de frecuencias relativas).</li>
+<li>La ojiva (o polígono de frecuencias acumuladas o polígono de frecuencias relativas acumuladas).</li>
+<li>El diagrama de tallo y hojas.</li>
+<li>El diagrama de dispersión.</li>
+</ol>
+<p>En la figura de abajo se ilustra cada una de los gráficos mencionados arriba.</p>
+<center>
+<p><img src="Graficas.png" class="img-fluid" width="800"></p>
+</center>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador  -->
+</section>
+<section id="ejemplos-gráficas" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Ejemplos (gráficas)</h1>
+<section id="ejemplo-3-diagrama-de-barra-univariado" class="level3" data-number="7.0.1">
+<h3 data-number="7.0.1" class="anchored" data-anchor-id="ejemplo-3-diagrama-de-barra-univariado"><span class="header-section-number">7.0.1</span> Ejemplo 3 (diagrama de barra univariado)</h3>
+<p>Considere los siguientes datos:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table lightable-classic-2 caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Sexo</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Edad</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Fuma</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Estatura</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Colegio</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Acumulado</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Definitiva</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Femenino</td>
+<td style="text-align: center;">18.07</td>
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Media</td>
+<td style="text-align: center;">Privado</td>
+<td style="text-align: center;">4.03</td>
+<td style="text-align: center;">3.38</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Masculino</td>
+<td style="text-align: center;">16.84</td>
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">Privado</td>
+<td style="text-align: center;">3.43</td>
+<td style="text-align: center;">3.53</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Femenino</td>
+<td style="text-align: center;">17.81</td>
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Baja</td>
+<td style="text-align: center;">Privado</td>
+<td style="text-align: center;">3.53</td>
+<td style="text-align: center;">3.20</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Masculino</td>
+<td style="text-align: center;">20.65</td>
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">Privado</td>
+<td style="text-align: center;">2.89</td>
+<td style="text-align: center;">3.18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Masculino</td>
+<td style="text-align: center;">19.39</td>
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Media</td>
+<td style="text-align: center;">Privado</td>
+<td style="text-align: center;">3.62</td>
+<td style="text-align: center;">3.95</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Masculino</td>
+<td style="text-align: center;">20.07</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Media</td>
+<td style="text-align: center;">Publico</td>
+<td style="text-align: center;">3.84</td>
+<td style="text-align: center;">4.10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Femenino</td>
+<td style="text-align: center;">20.54</td>
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Baja</td>
+<td style="text-align: center;">Publico</td>
+<td style="text-align: center;">3.85</td>
+<td style="text-align: center;">3.45</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Femenino</td>
+<td style="text-align: center;">18.25</td>
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Media</td>
+<td style="text-align: center;">Publico</td>
+<td style="text-align: center;">2.35</td>
+<td style="text-align: center;">2.40</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Femenino</td>
+<td style="text-align: center;">19.95</td>
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Media</td>
+<td style="text-align: center;">Publico</td>
+<td style="text-align: center;">3.78</td>
+<td style="text-align: center;">3.60</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Femenino</td>
+<td style="text-align: center;">18.95</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">Publico</td>
+<td style="text-align: center;">4.04</td>
+<td style="text-align: center;">3.30</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Femenino</td>
+<td style="text-align: center;">19.11</td>
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Media</td>
+<td style="text-align: center;">Publico</td>
+<td style="text-align: center;">3.72</td>
+<td style="text-align: center;">3.18</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Masculino</td>
+<td style="text-align: center;">17.78</td>
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Baja</td>
+<td style="text-align: center;">Publico</td>
+<td style="text-align: center;">3.73</td>
+<td style="text-align: center;">3.15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Femenino</td>
+<td style="text-align: center;">19.79</td>
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Media</td>
+<td style="text-align: center;">Publico</td>
+<td style="text-align: center;">4.21</td>
+<td style="text-align: center;">3.38</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Femenino</td>
+<td style="text-align: center;">20.12</td>
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Baja</td>
+<td style="text-align: center;">Publico</td>
+<td style="text-align: center;">3.79</td>
+<td style="text-align: center;">3.30</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Masculino</td>
+<td style="text-align: center;">21.89</td>
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Baja</td>
+<td style="text-align: center;">Publico</td>
+<td style="text-align: center;">3.67</td>
+<td style="text-align: center;">3.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Masculino</td>
+<td style="text-align: center;">18.97</td>
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Baja</td>
+<td style="text-align: center;">Publico</td>
+<td style="text-align: center;">4.08</td>
+<td style="text-align: center;">2.98</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Masculino</td>
+<td style="text-align: center;">20.69</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Media</td>
+<td style="text-align: center;">Publico</td>
+<td style="text-align: center;">4.31</td>
+<td style="text-align: center;">3.95</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Una tabla de frecuencias para <em>Sexo</em> es:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table lightable-classic-2 caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Sexo</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Total</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Porcentaje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Femenino</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">52.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Masculino</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">47.1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Un diagrama de barras univariado es:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="3.1.2.OrganizacionDatos_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador  -->
+</section>
+<section id="ejemplo-4-diagrama-de-barra-bivariado" class="level3" data-number="7.0.2">
+<h3 data-number="7.0.2" class="anchored" data-anchor-id="ejemplo-4-diagrama-de-barra-bivariado"><span class="header-section-number">7.0.2</span> Ejemplo 4 (diagrama de barra bivariado)</h3>
+<p>Considere los datos del ejemplo 3. Una tabla de frecuencias cruzada para <em>Sexo</em> versus <em>Fuma</em> es:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table lightable-classic-2 caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Fuma</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Sexo</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Total</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Porcentaje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Femenino</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">33.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Masculino</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">66.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Femenino</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">57.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Masculino</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">42.9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Un diagrama de barras bivariado es:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="3.1.2.OrganizacionDatos_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador  -->
+</section>
+<section id="ejemplo-5-diagrama-de-barra-bivariado-filtando-datos" class="level3" data-number="7.0.3">
+<h3 data-number="7.0.3" class="anchored" data-anchor-id="ejemplo-5-diagrama-de-barra-bivariado-filtando-datos"><span class="header-section-number">7.0.3</span> Ejemplo 5 (diagrama de barra bivariado, filtando datos)</h3>
+<p>Una tabla de frecuencias cruzada para <em>Sexo</em> versus <em>Fuma</em>, dentro de los <em>colegios privados</em>, es:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table lightable-classic-2 caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Fuma</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Sexo</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Total</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Porcentaje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Femenino</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">33.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Masculino</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">66.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Femenino</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">66.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">Masculino</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">33.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Un diagrama de barras bivariado dentro del grupo de los colegios privados es:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="3.1.2.OrganizacionDatos_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador  -->
+</section>
+<section id="ejemplo-7-gráficos-para-datos-agrupados" class="level3" data-number="7.0.4">
+<h3 data-number="7.0.4" class="anchored" data-anchor-id="ejemplo-7-gráficos-para-datos-agrupados"><span class="header-section-number">7.0.4</span> Ejemplo 7 (gráficos para datos agrupados)</h3>
+<p>Basado en la tabla que aparece en el ejemplo 1.2 (página 7) de mis Notas de clases: <a href="https://github.com/hllinas/NotasClase-Publicos/tree/main/1.%20Estad%C3%ADstica%20b%C3%A1sica">Cap. 1 (Descriptiva)</a>, construíremos un histograma y un polígono.</p>
+<p>Un histograma de frecuencias es:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="3.1.2.OrganizacionDatos_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Se pueden construir polígonos de frecuencias absolutas (gráfico A) o relativas (gráfico B):</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="3.1.2.OrganizacionDatos_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador  -->
+</section>
+<section id="ejemplo-7-gráficos-para-datos-agrupados-1" class="level3" data-number="7.0.5">
+<h3 data-number="7.0.5" class="anchored" data-anchor-id="ejemplo-7-gráficos-para-datos-agrupados-1"><span class="header-section-number">7.0.5</span> Ejemplo 7 (gráficos para datos agrupados)</h3>
+<p>Considere los datos del ejemplo 3. Un histograma de frecuencias es:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="3.1.2.OrganizacionDatos_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Se pueden construir polígonos de frecuencias absolutas (gráfico A) o relativas (gráfico B):</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="3.1.2.OrganizacionDatos_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+</section>
+</section>
+<section id="ejemplos-asociación-de-los-temas-con-la-realidad" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Ejemplos (asociación de los temas con la realidad)</h1>
+<p>Identifique algunas de las formas de organizar datos (explicadas arriba) y que fueron utilizados en los trabajos o bases de datos que se mencionan abajo.</p>
+<p><strong>Ejemplo 7 (Educación)</strong></p>
+<p>Al hacer <a href="https://github.com/hllinas/Mis-R-Script-Papers">click aquí</a>, usted encontrará una serie de artículos publicados en diferentes áreas de aplicación. Considere solo el artículo publicado por C.Ricardo, D. Jabba, H. LLinás et al.&nbsp;(2020): <a href="https://www.informingscience.org/Publications/4321">2020-Educacion2-LLinas-CRicardo.pdf</a>. El propósito del estudio fue analizar las interacciones en línea docente-estudiantes a través de WhatsApp (una herramienta de mensajería instantánea) e identificar la visión de los estudiantes hacia el uso de esa herramienta en un curso de derecho de una institución de educación superior en Colombia.</p>
+<p><strong>Ejemplo 8 (DANE, diversas áreas)</strong></p>
+<p>Al hacer <a href="https://www.dane.gov.co/">click aquí</a>, usted encontrará información recogida por el <em>Departamento Administrativo Nacional de Estadística -DANE-</em>, la cual es la entidad encargada de producir y comunicar información estadística oficial para Colombia. Seleccione un área de interés para realizar lo solicitado.</p>
+<p><strong>Ejemplo 9 (Salud, COvid19)</strong></p>
+<p>Al hacer <a href="https://github.com/CSSEGISandData/COVID-19">click aquí</a>, usted encontrará un repositorio de datos COVID-19, elaborado por el Centro de Ciencia e Ingeniería de Sistemas (CSSE) de la Universidad Johns Hopkins. Seleccione un link de interés para realizar lo solicitado.</p>
+<p><strong>Ejemplo 10 (Repositorio, diversas áreas)</strong></p>
+<p>Al hacer <a href="https://archive.ics.uci.edu/ml/index.php">click aquí</a>, usted encontrará el repositorio de datos llamado <em>UC Irvine Machine Learning Repository</em>, de la universidad de California. Seleccione un archivo de datos de interés para realizar lo solicitado.</p>
+<p><strong>Ejemplo 11 (Salud, Caja y bigotes)</strong></p>
+<p>Al hacer <a href="https://github.com/hllinas/Mis-R-Script-Papers">click aquí</a>, usted encontrará una serie de artículos publicados en diferentes áreas de aplicación. Considere solo el artículo publicado por Ch.Thirumalai y V. Manickam (2017): <a href="https://www.researchgate.net/publication/315358903_Data_analysis_using_Box_and_Whisker_Plot_for_Lung_Cancer">2017-Boxplot.pdf</a>. Los autores recolectaron conjuntos de datos de cáncer de pulmón de 25 personas y 12 características.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicios" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Ejercicios</h1>
+<section id="ejercicios-del-1-al-5" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicios-del-1-al-5">Ejercicios del 1 al 5</h3>
+<p>Véase el documento: <a href="3.1.1.TerminoBasico.html">Términos básicos</a>.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-6" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-6">Ejercicio 6</h3>
+<p>Clasifique los datos siguientes en cuantitativos (numéricos) y cualitativos (categóricos). En caso de ser numérico, clasifique como discreto o continuo:</p>
+<ol type="a">
+<li><p>Estaturas en centímetros de cuatro jugadores de fútbol.</p></li>
+<li><p>El número de goles anotados por un futbolista en toda su carrera deportiva.</p></li>
+<li><p>Los sueldos ganados por unos profesores universitarios.</p></li>
+<li><p>Las temperaturas promedios diarias en el último mes.</p></li>
+<li><p>Clasificación étnica de 30 empleados.</p></li>
+<li><p>Números telefónicos de ciertas personas.</p></li>
+<li><p>Calificaciones del primer parcial de Estadística de unos estudiantes universitarios.</p></li>
+<li><p>Distancia (en metros) recorrida por un atleta en una temporada.</p></li>
+<li><p>Peso perdido (en kilogramos) por 10 personas debido a una dieta.</p></li>
+<li><p>Fecha de cumpleaños de determinadas personas.</p></li>
+<li><p>Calificaciones (E, S, A, D, I) de unos estudiantes de bachillerato.</p></li>
+<li><p>Rango militar.</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-7" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-7">Ejercicio 7</h3>
+<p>Diga la clase de gráficas que son apropiadas para datos:</p>
+<ol type="a">
+<li>cualitativos<br>
+</li>
+<li>cuantitativos<br>
+</li>
+<li>nominales</li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-8" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-8">Ejercicio 8</h3>
+<p>La tabla siguiente contiene la distribución de vehículos que hay en un parqueadero:</p>
+<div class="cell" data-layout-align="center">
+<table class="table lightable-classic-2 caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;" data-quarto-table-cell-role="th">Clase</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Tipo de vehículo</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Cifra registrada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Taxi</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Camioneta</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Motocicleta</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Bicicleta</td>
+<td style="text-align: right;">40</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol type="a">
+<li>Identifique los datos de cada una de las tres columnas como cuantitativos o cualitativos.<br>
+</li>
+<li>Identifique los datos de la tercera columna como discretos o continuos.<br>
+</li>
+<li>Determine los datos de cada una de las tres columnas como nominales, ordinales, de intervalo o de razón.</li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-9" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-9">Ejercicio 9</h3>
+<p>A continuación se presenta una escala numérica para medir la efectividad de la tecnología en la enseñanza de una determinada asignatura: 1, si necesita mejorarse; 3, si es efectiva y competente; y 5, si es verdaderamente extraordinaria.</p>
+<ol type="a">
+<li>Identifique el tipo de escala de medición.<br>
+</li>
+<li>Suponga que 20 estudiantes usan esta escala para evaluar a su maestro de estadística. ¿Será más fácil interpretar esos resultados que los que se obtendrían si los 20 estudiantes evaluaran a su maestro mediante una opinión escrita de respuesta libre? Explique.</li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-10" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-10">Ejercicio 10</h3>
+<p>Los siguientes datos representan los totales, en miles de pesos, gastados en fotocopias por una muestra de 25 estudiantes durante un semestre:</p>
+<p>29, 89, 77, 72, 39, 47, 64, 84, 88, 57, 28, 63, 38, 42, 36, 72, 69, 68, 41, 52, 39, 84, 45, 52, 72</p>
+<p>Construya una tabla de frecuencias agrupadas usando la regla de Sturges.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-11" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-11">Ejercicio 11</h3>
+<p>Los datos adjuntos representan una muestra del aumento de precios (en pesos) de la gasolina extra en una cierta ciudad a lo largo de un año en particular:</p>
+<p>123.9, 127.9, 130.9, 121.9, 132.9, 120.8, 115.9, 117.9, 131.9, 121.9, 126.9, 122.8, 126.9, 137.9, 115.9, 115.9, 121.9, 126.9, 119.9, 118.9, 119.8, 116.9, 129.9, 122.8, 119.9</p>
+<p>Mediante cinco clases construya una tabla de frecuencias relativas acumuladas agrupadas.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-12" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-12">Ejercicio 12</h3>
+<p>Se clasificó a los estudiantes de un programa universitario de acuerdo con el semestre que cursan y sus preferencias deportivas. Los resultados están registrados en la siguiente tabla:</p>
+<div class="cell" data-layout-align="center">
+<table class="table lightable-classic-2 caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Deporte</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Primero</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Segundo</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Tercero</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Cuarto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Fútbol</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Béisbol</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Voleibol</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Basquetbol</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Natación</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol type="a">
+<li>¿Qué porcentaje de los estudiantes de primer semestre prefieren el fútbol?<br>
+</li>
+<li>¿Qué porcentaje de los aficionados a la natación son de segundo semestre?<br>
+</li>
+<li>¿Qué porcentaje del total de los estudiantes prefieren el basquetbol?<br>
+</li>
+<li>¿Qué porcentaje de los estudiantes son de cuarto semestre?<br>
+</li>
+<li>¿Qué porcentaje del total de estudiantes son de tercero o cuarto semestre?<br>
+</li>
+<li>¿Qué porcentaje prefiere la natación, el voleibol o el béisbol?</li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-13" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-13">Ejercicio 13</h3>
+<p>Los siguientes datos representan las cuentas telefónicas mensuales, en miles de pesos, de 25 residentes de un pequeño pueblo:</p>
+<div class="cell" data-layout-align="center">
+<p>21.48, 21.15, 25.12, 23.47, 27.81, 19.8, 36.05, 28.5, 26.66, 20.35, 30.22, 25.49, 20.8, 23.83, 25.35, 23.48, 25.81, 21.07, 26.83, 30.96, 33.38, 20.77, 19.98, 35.87, 22.02</p>
+</div>
+<ol type="a">
+<li><p>¿Qué porcentaje del grupo pagó más de 21.000 pesos?</p></li>
+<li><p>¿Qué porcentaje pagó más de 22.000 pesos pero menos de 27.000 pesos?</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-14" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-14">Ejercicio 14</h3>
+<p>Considere la siguiente distribución de frecuencias:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table lightable-classic-2 caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Clase</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Frecuencia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">20-40</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">40-60</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">60-80</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">80-100</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">100-120</td>
+<td style="text-align: right;">28</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Trace un histograma de frecuencias relativas, un histograma de frecuencias relativas acumuladas, un polígono de frecuencias absolutas y una ojiva de frecuencias acumuladas para estos datos.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-15" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-15">Ejercicio 15</h3>
+<p>Los datos que se indican a continuación representan el costo (en miles de pesos) de la energía eléctrica durante un determinado mes del año para una muestra aleatoria de 50 apartamentos en cierta ciudad importante:</p>
+<div class="cell" data-layout-align="center">
+<p>128, 144, 168, 109, 167, 141, 149, 206, 175, 123, 153, 197, 127, 82, 96, 171, 202, 178, 147, 102, 135, 191, 137, 129, 158, 108, 119, 183, 151, 114, 111, 148, 213, 130, 165, 157, 185, 90, 116, 172, 143, 187, 166, 139, 149, 95, 163, 150, 154, 130</p>
+</div>
+<ol type="a">
+<li><p>Obtenga una tabla de frecuencias con 7 intervalos de clase.</p></li>
+<li><p>Grafique el correspondiente histograma de frecuencias, el polígono de frecuencias relativas y la ojiva con frecuencias acumuladas relativas.</p></li>
+<li><p>¿Alrededor de qué cantidad parece concentrarse el costo mensual de energía eléctrica?</p></li>
+<li><p>Según su opinión, ¿cuál de las gráficas representa mejor la distribución de los costos de energía eléctrica?</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-16" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-16">Ejercicio 16</h3>
+<p>Se les pidió a 20 personas que identificaran su preferencia religiosa. Teniendo en cuenta que C denota católico; P, protestante; J, judío y A, ateo, los resultados son:</p>
+<div class="cell" data-layout-align="center">
+<p>C, P, P, J, J, A, J, C, P, P, C, J, J, C, P, P, A, P, C, J</p>
+</div>
+<p>Construya una tabla de frecuencias (absolutas, relativas, acumuladas y acumuladas relativas), un diagrama de barras, uno circular y un pictograma.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-17" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-17">Ejercicio 17</h3>
+<p>Los siguientes datos presentan los porcentajes de rentabilidad de las acciones de 25 empresas:</p>
+<div class="cell" data-layout-align="center">
+<p>30.8, 20.3, 24, 29.6, 19.4, 38, 24.5, 21.5, 25.6, 30.8, 32.9, 30.3, 39.5, 13.3, 28, 19.9, 24.6, 32.3, 30.7, 20.3, 24.7, 18.7, 36.8, 31.2, 50.9</p>
+</div>
+<p>Construya un diagrama de tallo y hojas, una tabla de frecuencias agrupadas usando la fórmula de Sturges y con ayuda de esta tabla responda las preguntas que se formulan en los siguientes incisos:</p>
+<ol type="a">
+<li><p>¿Qué porcentaje de empresas tienen el porcentaje de rentabilidad de las acciones mayor que 34,25%?</p></li>
+<li><p>¿Cuántas empresas tienen el porcentaje de rentabilidad de las acciones menor que 27,25% o mayor que 41,25%?</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-18" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-18">Ejercicio 18</h3>
+<p>Según un estudio reciente, en cierto país mueren cada año 40.000 mujeres a causa del cáncer de mama y 85.000 por diabetes. Dibuje un diagrama de barras y un pictograma que represente esta información.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-19" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-19">Ejercicio 19</h3>
+<p>En 1986 se produjeron 50,2 nacimientos por cada mil mujeres con edad entre 15 y 19 años. En 1991, el número de nacimientos fue de 62,1 por cada mil mujeres de la misma edad. Dibuje un diagrama de barras que represente esta información.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-20" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-20">Ejercicio 20</h3>
+<p>De las películas que están en cartelera en una gran ciudad, el 30% son dramas, el 35% comedias, un 15% películas de acción, otro 6% de ciencia ficción, el 10% policiacas y el 4% de terror. Construya un diagrama circular que represente esta información.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-21" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-21">Ejercicio 21</h3>
+<p>La siguiente tabla se refiere a los usos más comunes citados en una encuesta realizada a usuarios de computadores de pequeñas y medianas empresas. Construya un diagrama circular para representar esta información:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table lightable-classic-2 caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Area</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Porcentaje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Contabilidad</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Procesadores de texto</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hojas de cálculo</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bases de datos</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Puntos de venta</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Telecomunicaciones</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Otros</td>
+<td style="text-align: right;">32</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</section>
+<section id="ejercicio-22" class="level3 unnumbered no_toc">
+<h3 class="unnumbered no_toc anchored" data-anchor-id="ejercicio-22">Ejercicio 22</h3>
+<p>Un reporte sobre galletas reportó las siguientes calificaciones para varias marcas:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed lightable-classic-2 caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Integral</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">41</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">No_Integral</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Construya una presentación comparativa de tallo y hoja, ponga en una lista los tallos (en el centro de la página), las hojas integrales a la derecha y las hojas no integrales a la izquierda. Describa las similitudes y diferencias para los dos tipos.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+</section>
+</section>
+<section id="otros-ejercicios" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Otros ejercicios</h1>
+<ol start="23" type="1">
+<li>Tener en cuenta la Bibliografía No.&nbsp;1 que se referencia abajo y realizar los ejercicios que aparecen en:</li>
+</ol>
+<ul>
+<li><p>La Sección 1.2 (página 29).</p></li>
+<li><p>La Sección de Ejercicios Complementarios (página 93).</p></li>
+</ul>
+<ol start="24" type="1">
+<li>Al hacer <a href="https://github.com/hllinas/Mis-R-Script-Papers">click aquí</a>, usted encontrará una serie de artículos publicados en diferentes áreas de aplicación. Seleccione algunos de ellos y aplique la teoría explicada en este documento.</li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Bibliografía-->
+</section>
+<section id="bibliografía" class="level1 unlisted unnumbered">
+<h1 class="unlisted unnumbered">Bibliografía</h1>
+<ol type="1">
+<li><p>LLinás, H., Rojas, C. (2005); <em>Estadística descriptiva y distribuciones de probabilidad</em>. Barranquilla: Editorial Universidad del Norte.</p></li>
+<li><p>Consultar mis Notas de clase: <a href="https://github.com/hllinas/NotasClase-Publicos/tree/main/1.%20Estad%C3%ADstica%20b%C3%A1sica">Cap. 1 (Descriptiva)</a>.</p></li>
+<li><p>Consultar el documento <a href="https://hllinas.github.io/toc/">RPubs :: Enlace y materiales de ayuda</a>.</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<hr>
+<p><em>If you found any errors or have suggestions, please write to <a href="mailto:hllinas@uninorte.edu.co">hllinas@uninorte.edu.co</a>. Thank you.</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Department of Mathematics, Physics and Data Science · Universidad del Norte</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
