@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Dr.&nbsp;rer. nat. Humberto Llinás Solano">
+<meta name="dcterms.date" content="2026-03-12">
+
+<title>ANÁLISIS EXPLORATORIO DE DATOS – Humberto Llinás Solano | Teaching and Research</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-4055b843e89d92f89939b863a308fe4a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Humberto Llinás Solano | Teaching and Research</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://hllinas.github.io/toc/"> 
+<span class="menu-text">My Publications and Teaching Materials (toc)</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introducción" id="toc-introducción" class="nav-link active" data-scroll-target="#introducción"><span class="header-section-number">1</span> Introducción</a></li>
+  <li><a href="#data-frame" id="toc-data-frame" class="nav-link" data-scroll-target="#data-frame"><span class="header-section-number">2</span> Data frame</a></li>
+  <li><a href="#nuestro-data-frame" id="toc-nuestro-data-frame" class="nav-link" data-scroll-target="#nuestro-data-frame"><span class="header-section-number">3</span> Nuestro data frame</a></li>
+  <li><a href="#revisando-el-data-frame" id="toc-revisando-el-data-frame" class="nav-link" data-scroll-target="#revisando-el-data-frame"><span class="header-section-number">4</span> Revisando el data frame</a>
+  <ul>
+  <li><a href="#visualizar-una-parte-de-la-información-con-head." id="toc-visualizar-una-parte-de-la-información-con-head." class="nav-link" data-scroll-target="#visualizar-una-parte-de-la-información-con-head."><span class="header-section-number">4.0.1</span> Visualizar una parte de la información con <code>head</code>.</a></li>
+  <li><a href="#visualizar-una-parte-de-la-información-con-tail." id="toc-visualizar-una-parte-de-la-información-con-tail." class="nav-link" data-scroll-target="#visualizar-una-parte-de-la-información-con-tail."><span class="header-section-number">4.0.2</span> Visualizar una parte de la información con <code>tail</code>.</a></li>
+  <li><a href="#analizar-la-estructura-del-data-frame" id="toc-analizar-la-estructura-del-data-frame" class="nav-link" data-scroll-target="#analizar-la-estructura-del-data-frame"><span class="header-section-number">4.0.3</span> Analizar la estructura del data frame</a></li>
+  <li><a href="#explorar-los-nombres-de-las-variables" id="toc-explorar-los-nombres-de-las-variables" class="nav-link" data-scroll-target="#explorar-los-nombres-de-las-variables"><span class="header-section-number">4.0.4</span> Explorar los nombres de las variables</a></li>
+  <li><a href="#explorar-tamaños" id="toc-explorar-tamaños" class="nav-link" data-scroll-target="#explorar-tamaños"><span class="header-section-number">4.0.5</span> Explorar tamaños</a></li>
+  </ul></li>
+  <li><a href="#filtrar-con-la-función-corchete" id="toc-filtrar-con-la-función-corchete" class="nav-link" data-scroll-target="#filtrar-con-la-función-corchete"><span class="header-section-number">5</span> Filtrar con la función corchete</a>
+  <ul>
+  <li><a href="#explicación" id="toc-explicación" class="nav-link" data-scroll-target="#explicación"><span class="header-section-number">5.0.1</span> Explicación</a></li>
+  <li><a href="#ejemplos-con-la-función-cochete" id="toc-ejemplos-con-la-función-cochete" class="nav-link" data-scroll-target="#ejemplos-con-la-función-cochete"><span class="header-section-number">5.0.2</span> Ejemplos con la función cochete</a></li>
+  </ul></li>
+  <li><a href="#tipos-de-variables" id="toc-tipos-de-variables" class="nav-link" data-scroll-target="#tipos-de-variables"><span class="header-section-number">6</span> Tipos de variables</a>
+  <ul>
+  <li><a href="#nominales-o-caracter" id="toc-nominales-o-caracter" class="nav-link" data-scroll-target="#nominales-o-caracter"><span class="header-section-number">6.0.1</span> Nominales o caracter</a></li>
+  <li><a href="#numéricas" id="toc-numéricas" class="nav-link" data-scroll-target="#numéricas"><span class="header-section-number">6.0.2</span> Numéricas</a></li>
+  <li><a href="#categórica-o-factor" id="toc-categórica-o-factor" class="nav-link" data-scroll-target="#categórica-o-factor"><span class="header-section-number">6.0.3</span> Categórica o factor</a></li>
+  </ul></li>
+  <li><a href="#tablas-de-frecuencias" id="toc-tablas-de-frecuencias" class="nav-link" data-scroll-target="#tablas-de-frecuencias"><span class="header-section-number">7</span> Tablas de frecuencias</a>
+  <ul>
+  <li><a href="#tablas-univariadas" id="toc-tablas-univariadas" class="nav-link" data-scroll-target="#tablas-univariadas"><span class="header-section-number">7.0.1</span> Tablas univariadas</a></li>
+  <li><a href="#tablas-cruzadas-o-de-contingencias" id="toc-tablas-cruzadas-o-de-contingencias" class="nav-link" data-scroll-target="#tablas-cruzadas-o-de-contingencias"><span class="header-section-number">7.0.2</span> Tablas cruzadas o de contingencias</a></li>
+  </ul></li>
+  <li><a href="#diagramas-de-barras-caso-univariado" id="toc-diagramas-de-barras-caso-univariado" class="nav-link" data-scroll-target="#diagramas-de-barras-caso-univariado"><span class="header-section-number">8</span> Diagramas de barras (caso univariado)</a></li>
+  <li><a href="#diagrama-de-barras-caso-bivariado-primer-caso" id="toc-diagrama-de-barras-caso-bivariado-primer-caso" class="nav-link" data-scroll-target="#diagrama-de-barras-caso-bivariado-primer-caso"><span class="header-section-number">9</span> Diagrama de barras (caso bivariado): primer caso</a>
+  <ul>
+  <li><a href="#ejemplo-1-sexo-versus-fuma" id="toc-ejemplo-1-sexo-versus-fuma" class="nav-link" data-scroll-target="#ejemplo-1-sexo-versus-fuma"><span class="header-section-number">9.0.1</span> Ejemplo 1 (<em>Sexo</em> versus <em>Fuma</em>)</a></li>
+  <li><a href="#ejemplo-3-otra-forma-de-construir-el-mismo-diagrama" id="toc-ejemplo-3-otra-forma-de-construir-el-mismo-diagrama" class="nav-link" data-scroll-target="#ejemplo-3-otra-forma-de-construir-el-mismo-diagrama"><span class="header-section-number">9.0.2</span> Ejemplo 3 (Otra forma de construir el mismo diagrama)</a></li>
+  </ul></li>
+  <li><a href="#diagrama-de-barras-caso-bivariado-segundo-caso" id="toc-diagrama-de-barras-caso-bivariado-segundo-caso" class="nav-link" data-scroll-target="#diagrama-de-barras-caso-bivariado-segundo-caso"><span class="header-section-number">10</span> Diagrama de barras (caso bivariado): segundo caso</a>
+  <ul>
+  <li><a href="#ejemplo-5-dentro-de-mujeres-estatura-de-la-madre-versus-fuma" id="toc-ejemplo-5-dentro-de-mujeres-estatura-de-la-madre-versus-fuma" class="nav-link" data-scroll-target="#ejemplo-5-dentro-de-mujeres-estatura-de-la-madre-versus-fuma"><span class="header-section-number">10.0.1</span> Ejemplo 5 (dentro de mujeres: <em>Estatura de la madre</em> versus <em>Fuma</em>)</a></li>
+  <li><a href="#ejemplo-6-dentro-de-hombres-estatura-de-la-madre-versus-fuma" id="toc-ejemplo-6-dentro-de-hombres-estatura-de-la-madre-versus-fuma" class="nav-link" data-scroll-target="#ejemplo-6-dentro-de-hombres-estatura-de-la-madre-versus-fuma"><span class="header-section-number">10.0.2</span> Ejemplo 6 (dentro de hombres: <em>Estatura de la madre</em> versus <em>Fuma</em>)</a></li>
+  </ul></li>
+  <li><a href="#diagrama-de-barras-caso-bivariado-tercer-caso" id="toc-diagrama-de-barras-caso-bivariado-tercer-caso" class="nav-link" data-scroll-target="#diagrama-de-barras-caso-bivariado-tercer-caso"><span class="header-section-number">11</span> Diagrama de barras (caso bivariado): tercer caso</a>
+  <ul>
+  <li><a href="#ejemplo-7-construyendo-primero-una-tabla-cruzada" id="toc-ejemplo-7-construyendo-primero-una-tabla-cruzada" class="nav-link" data-scroll-target="#ejemplo-7-construyendo-primero-una-tabla-cruzada"><span class="header-section-number">11.0.1</span> Ejemplo 7 (construyendo, primero, una tabla cruzada)</a></li>
+  <li><a href="#ejemplo-9-con-tabla-cruzada-y-coord_flip" id="toc-ejemplo-9-con-tabla-cruzada-y-coord_flip" class="nav-link" data-scroll-target="#ejemplo-9-con-tabla-cruzada-y-coord_flip"><span class="header-section-number">11.0.2</span> Ejemplo 9 (con tabla cruzada y coord_flip)</a></li>
+  </ul></li>
+  <li><a href="#diagrama-de-barras-caso-bivariado-variados" id="toc-diagrama-de-barras-caso-bivariado-variados" class="nav-link" data-scroll-target="#diagrama-de-barras-caso-bivariado-variados"><span class="header-section-number">12</span> Diagrama de barras (caso bivariado): variados</a>
+  <ul>
+  <li><a href="#ejemplo-10-position_stackreverse-false" id="toc-ejemplo-10-position_stackreverse-false" class="nav-link" data-scroll-target="#ejemplo-10-position_stackreverse-false"><span class="header-section-number">12.0.1</span> Ejemplo 10: <code>position_stack(reverse = FALSE)</code></a></li>
+  <li><a href="#ejemplo-11-position_stackreverse-true" id="toc-ejemplo-11-position_stackreverse-true" class="nav-link" data-scroll-target="#ejemplo-11-position_stackreverse-true"><span class="header-section-number">12.0.2</span> Ejemplo 11: <code>position_stack(reverse = TRUE)</code></a></li>
+  </ul></li>
+  <li><a href="#medidas-estadísticas" id="toc-medidas-estadísticas" class="nav-link" data-scroll-target="#medidas-estadísticas"><span class="header-section-number">13</span> Medidas estadísticas</a>
+  <ul>
+  <li><a href="#caso-1-la-variable-numérica-no-tiene-valores-faltantes" id="toc-caso-1-la-variable-numérica-no-tiene-valores-faltantes" class="nav-link" data-scroll-target="#caso-1-la-variable-numérica-no-tiene-valores-faltantes"><span class="header-section-number">13.0.1</span> Caso 1 (la variable numérica no tiene valores faltantes)</a></li>
+  <li><a href="#caso-2.-la-variable-contiene-valores-faltantes-na" id="toc-caso-2.-la-variable-contiene-valores-faltantes-na" class="nav-link" data-scroll-target="#caso-2.-la-variable-contiene-valores-faltantes-na"><span class="header-section-number">13.0.2</span> Caso 2. La variable contiene valores faltantes (<code>NA</code>)</a></li>
+  <li><a href="#caso-2.-y-qué-pasa-con-length" id="toc-caso-2.-y-qué-pasa-con-length" class="nav-link" data-scroll-target="#caso-2.-y-qué-pasa-con-length"><span class="header-section-number">13.0.3</span> Caso 2. ¿Y qué pasa con <code>length()</code>?</a></li>
+  <li><a href="#caso-2.-y-cómo-contar-los-valores-faltantes" id="toc-caso-2.-y-cómo-contar-los-valores-faltantes" class="nav-link" data-scroll-target="#caso-2.-y-cómo-contar-los-valores-faltantes"><span class="header-section-number">13.0.4</span> Caso 2. ¿Y cómo contar los valores faltantes?</a></li>
+  <li><a href="#nota" id="toc-nota" class="nav-link" data-scroll-target="#nota"><span class="header-section-number">13.0.5</span> Nota</a></li>
+  </ul></li>
+  <li><a href="#medidas-en-dos-etapas" id="toc-medidas-en-dos-etapas" class="nav-link" data-scroll-target="#medidas-en-dos-etapas"><span class="header-section-number">14</span> Medidas en dos etapas</a>
+  <ul>
+  <li><a href="#caso-1-medidas-en-todos-los-niveles-categóricos" id="toc-caso-1-medidas-en-todos-los-niveles-categóricos" class="nav-link" data-scroll-target="#caso-1-medidas-en-todos-los-niveles-categóricos"><span class="header-section-number">14.0.1</span> Caso 1: Medidas en todos los niveles categóricos</a></li>
+  <li><a href="#medida-dentro-de-un-nivel-categórico" id="toc-medida-dentro-de-un-nivel-categórico" class="nav-link" data-scroll-target="#medida-dentro-de-un-nivel-categórico"><span class="header-section-number">14.0.2</span> Medida dentro de un nivel categórico</a></li>
+  </ul></li>
+  <li><a href="#medidas-en-tres-etapas" id="toc-medidas-en-tres-etapas" class="nav-link" data-scroll-target="#medidas-en-tres-etapas"><span class="header-section-number">15</span> Medidas en tres etapas</a></li>
+  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios"><span class="header-section-number">16</span> Ejercicios</a></li>
+  <li><a href="#proyecto-análisis-exploratorio-de-datos" id="toc-proyecto-análisis-exploratorio-de-datos" class="nav-link" data-scroll-target="#proyecto-análisis-exploratorio-de-datos"><span class="header-section-number">17</span> Proyecto: Análisis Exploratorio de Datos</a>
+  <ul>
+  <li><a href="#tema" id="toc-tema" class="nav-link" data-scroll-target="#tema"><span class="header-section-number">17.0.1</span> Tema</a></li>
+  <li><a href="#objetivo" id="toc-objetivo" class="nav-link" data-scroll-target="#objetivo"><span class="header-section-number">17.0.2</span> Objetivo</a></li>
+  <li><a href="#base-de-datos" id="toc-base-de-datos" class="nav-link" data-scroll-target="#base-de-datos"><span class="header-section-number">17.0.3</span> Base de datos</a></li>
+  <li><a href="#lineamientos" id="toc-lineamientos" class="nav-link" data-scroll-target="#lineamientos"><span class="header-section-number">17.0.4</span> Lineamientos</a></li>
+  <li><a href="#actividades" id="toc-actividades" class="nav-link" data-scroll-target="#actividades"><span class="header-section-number">17.0.5</span> Actividades</a></li>
+  <li><a href="#recomendaciones" id="toc-recomendaciones" class="nav-link" data-scroll-target="#recomendaciones"><span class="header-section-number">17.0.6</span> Recomendaciones</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">ANÁLISIS EXPLORATORIO DE DATOS</h1>
+<p class="subtitle lead">Análisis exploratorio con R</p>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">AUTHOR</div>
+  <div class="quarto-title-meta-heading">AFFILIATION</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Dr.&nbsp;rer. nat. Humberto Llinás Solano <a href="mailto:hllinas@uninorte.edu.co" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Department of Mathematics, Physics and Data Science, Universidad del Norte (Barranquilla, Colombia)
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">LAST UPDATED</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">03/12/2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="academic-intro">
+<p><img src="hllinas2023.jpg" class="profile-photo img-fluid" alt="Fotografía del autor"></p>
+<p><strong><a href="https://hllinas.github.io/toc/0-Tocs/0-8-Curriculum/0.8.1.BioSketch.html">Biographical sketch</a></strong> · <a href="mailto:hllinas@uninorte.edu.co">Contact</a></p>
+<p><strong>About these lecture notes.</strong> These lecture notes develop exploratory data analysis with R using the <code>survey</code> dataset from the <code>lsm</code> package, including data inspection, data filtering, tabulations, visualization, statistical summaries, and practice projects.</p>
+</div>
+<hr>
+<section id="introducción" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Introducción</h1>
+<p>Primero, debemos instalar (solo una vez, si es necesario) y cargar los paquetes que vamos a utilizar. Los siguientes comandos cargan las librerías ya instaladas.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lsm)      <span class="co"># Para descargar una base de datos</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(moments)  <span class="co"># Para hallar las medidas de forma</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(e1071)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo -->
+</section>
+<section id="data-frame" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Data frame</h1>
+<p>Recuerde que el data frame (básicamente una tabla) es en realidad solo un tipo específico de otra estructura de datos (la lista). Actualmente, es el formato de entrada de nuestros datos más frecuente para los análisis estadísticos (dentro de R, pero también para otros programas estadísticos y, por supuesto, para softwares de hojas de cálculo). Por esta razón, primero, es importante importar/cargar los datos antes de iniciar nuestro análisis.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo  -->
+</section>
+<section id="nuestro-data-frame" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Nuestro data frame</h1>
+<p>Vamos a utilizar el conjunto de datos <code>survey</code> del paquete <code>lsm</code>, que fueron recogidos aplicando una encuesta a una muestra de estudiantes universitarios. Es un data frame con 800 observaciones y 66 variables, las cuales se describen en este <a href="https://cran.r-project.org/web/packages/lsm/lsm.pdf">enlace (click aquí)</a>:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>datosCompleto <span class="ot">&lt;-</span> lsm<span class="sc">::</span>survey</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo  -->
+</section>
+<section id="revisando-el-data-frame" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Revisando el data frame</h1>
+<p>Para visualizar solo una parte de los datos, se pueden utilizar las funciones <code>head</code> y/o <code>tail</code>.</p>
+<section id="visualizar-una-parte-de-la-información-con-head." class="level3" data-number="4.0.1">
+<h3 data-number="4.0.1" class="anchored" data-anchor-id="visualizar-una-parte-de-la-información-con-head."><span class="header-section-number">4.0.1</span> Visualizar una parte de la información con <code>head</code>.</h3>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(datosCompleto)        <span class="co">#A) Por defecto, solo las primeras 6 observaciones </span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(datosCompleto, <span class="dv">3</span>)     <span class="co">#B) Solo las primeras 3 observaciones </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>(A)</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>## # A tibble: 6 × 66
+##   Observation ID       Gender Like    Age Smoke Height Weight   BMI School SES  
+##         &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt; &lt;dbl&gt; &lt;chr&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;
+## 1           1 SB11201… Female TV     21.4 No      1.58     75  30.0 Priva… Medi…
+## 2           2 SB11201… Male   Netw…  21.1 Yes     1.6      80  31.2 Public High 
+## 3           3 SB11201… Male   Netw…  20.9 Yes     1.5      64  28.4 Priva… High 
+## 4           4 SB11201… Male   TV     18.4 Yes     1.53     49  20.9 Public Low  
+## 5           5 SB11201… Female TV     16.6 Yes     1.78     82  25.9 Priva… High 
+## 6           6 SB11201… Female Netw…  16.0 No      1.65     80  29.4 Public Low  
+## # ℹ 55 more variables: Enrollment &lt;chr&gt;, Score &lt;dbl&gt;, MotherHeight &lt;chr&gt;,
+## #   MotherAge &lt;dbl&gt;, MotherCHD &lt;dbl&gt;, FatherHeight &lt;chr&gt;, FatherAge &lt;dbl&gt;,
+## #   FatherCHD &lt;dbl&gt;, Status &lt;chr&gt;, SemAcum &lt;dbl&gt;, Exam1 &lt;dbl&gt;, Exam2 &lt;dbl&gt;,
+## #   Exam3 &lt;dbl&gt;, Exam4 &lt;dbl&gt;, ExamAcum &lt;dbl&gt;, Definitive &lt;dbl&gt;, Expense &lt;dbl&gt;,
+## #   Income &lt;dbl&gt;, Gas &lt;dbl&gt;, Course &lt;chr&gt;, Law &lt;chr&gt;, Economic &lt;chr&gt;,
+## #   Race &lt;chr&gt;, Region &lt;chr&gt;, EMO1 &lt;dbl&gt;, EMO2 &lt;dbl&gt;, EMO3 &lt;dbl&gt;, EMO4 &lt;dbl&gt;,
+## #   EMO5 &lt;dbl&gt;, GOAL1 &lt;chr&gt;, GOAL2 &lt;chr&gt;, GOAL3 &lt;chr&gt;, Pre_STAT1 &lt;dbl&gt;, …</code></pre>
+</div>
+</div>
+<p><strong>(B)</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>## # A tibble: 3 × 66
+##   Observation ID       Gender Like    Age Smoke Height Weight   BMI School SES  
+##         &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt; &lt;dbl&gt; &lt;chr&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;
+## 1           1 SB11201… Female TV     21.4 No      1.58     75  30.0 Priva… Medi…
+## 2           2 SB11201… Male   Netw…  21.1 Yes     1.6      80  31.2 Public High 
+## 3           3 SB11201… Male   Netw…  20.9 Yes     1.5      64  28.4 Priva… High 
+## # ℹ 55 more variables: Enrollment &lt;chr&gt;, Score &lt;dbl&gt;, MotherHeight &lt;chr&gt;,
+## #   MotherAge &lt;dbl&gt;, MotherCHD &lt;dbl&gt;, FatherHeight &lt;chr&gt;, FatherAge &lt;dbl&gt;,
+## #   FatherCHD &lt;dbl&gt;, Status &lt;chr&gt;, SemAcum &lt;dbl&gt;, Exam1 &lt;dbl&gt;, Exam2 &lt;dbl&gt;,
+## #   Exam3 &lt;dbl&gt;, Exam4 &lt;dbl&gt;, ExamAcum &lt;dbl&gt;, Definitive &lt;dbl&gt;, Expense &lt;dbl&gt;,
+## #   Income &lt;dbl&gt;, Gas &lt;dbl&gt;, Course &lt;chr&gt;, Law &lt;chr&gt;, Economic &lt;chr&gt;,
+## #   Race &lt;chr&gt;, Region &lt;chr&gt;, EMO1 &lt;dbl&gt;, EMO2 &lt;dbl&gt;, EMO3 &lt;dbl&gt;, EMO4 &lt;dbl&gt;,
+## #   EMO5 &lt;dbl&gt;, GOAL1 &lt;chr&gt;, GOAL2 &lt;chr&gt;, GOAL3 &lt;chr&gt;, Pre_STAT1 &lt;dbl&gt;, …</code></pre>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo  -->
+</section>
+<section id="visualizar-una-parte-de-la-información-con-tail." class="level3" data-number="4.0.2">
+<h3 data-number="4.0.2" class="anchored" data-anchor-id="visualizar-una-parte-de-la-información-con-tail."><span class="header-section-number">4.0.2</span> Visualizar una parte de la información con <code>tail</code>.</h3>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(datosCompleto)        <span class="co">#C) Por defecto, solo las últimas 6 observaciones </span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(datosCompleto, <span class="dv">2</span>)     <span class="co">#D) Solo las últimas 2 observaciones </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>(C)</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>## # A tibble: 6 × 66
+##   Observation ID       Gender Like    Age Smoke Height Weight   BMI School SES  
+##         &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt; &lt;dbl&gt; &lt;chr&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;
+## 1         795 AC31201… Female &lt;NA&gt;   NA   &lt;NA&gt;    1.64     NA  NA   &lt;NA&gt;   Low  
+## 2         796 AC31201… Female TV     13.5 &lt;NA&gt;    1.71     78  26.7 Public &lt;NA&gt; 
+## 3         797 AC31201… &lt;NA&gt;   Netw…  15.8 No      1.68     53  18.8 Priva… Medi…
+## 4         798 AC31201… Male   &lt;NA&gt;   15.7 No     NA        83  NA   &lt;NA&gt;   Low  
+## 5         799 AC31201… Female TV     NA   No      1.76     73  23.6 Priva… Low  
+## 6         800 AC31201… Male   TV     16.6 No      1.62     70  26.7 Priva… &lt;NA&gt; 
+## # ℹ 55 more variables: Enrollment &lt;chr&gt;, Score &lt;dbl&gt;, MotherHeight &lt;chr&gt;,
+## #   MotherAge &lt;dbl&gt;, MotherCHD &lt;dbl&gt;, FatherHeight &lt;chr&gt;, FatherAge &lt;dbl&gt;,
+## #   FatherCHD &lt;dbl&gt;, Status &lt;chr&gt;, SemAcum &lt;dbl&gt;, Exam1 &lt;dbl&gt;, Exam2 &lt;dbl&gt;,
+## #   Exam3 &lt;dbl&gt;, Exam4 &lt;dbl&gt;, ExamAcum &lt;dbl&gt;, Definitive &lt;dbl&gt;, Expense &lt;dbl&gt;,
+## #   Income &lt;dbl&gt;, Gas &lt;dbl&gt;, Course &lt;chr&gt;, Law &lt;chr&gt;, Economic &lt;chr&gt;,
+## #   Race &lt;chr&gt;, Region &lt;chr&gt;, EMO1 &lt;dbl&gt;, EMO2 &lt;dbl&gt;, EMO3 &lt;dbl&gt;, EMO4 &lt;dbl&gt;,
+## #   EMO5 &lt;dbl&gt;, GOAL1 &lt;chr&gt;, GOAL2 &lt;chr&gt;, GOAL3 &lt;chr&gt;, Pre_STAT1 &lt;dbl&gt;, …</code></pre>
+</div>
+</div>
+<p><strong>(D)</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>## # A tibble: 2 × 66
+##   Observation ID       Gender Like    Age Smoke Height Weight   BMI School SES  
+##         &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt; &lt;dbl&gt; &lt;chr&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;
+## 1         799 AC31201… Female TV     NA   No      1.76     73  23.6 Priva… Low  
+## 2         800 AC31201… Male   TV     16.6 No      1.62     70  26.7 Priva… &lt;NA&gt; 
+## # ℹ 55 more variables: Enrollment &lt;chr&gt;, Score &lt;dbl&gt;, MotherHeight &lt;chr&gt;,
+## #   MotherAge &lt;dbl&gt;, MotherCHD &lt;dbl&gt;, FatherHeight &lt;chr&gt;, FatherAge &lt;dbl&gt;,
+## #   FatherCHD &lt;dbl&gt;, Status &lt;chr&gt;, SemAcum &lt;dbl&gt;, Exam1 &lt;dbl&gt;, Exam2 &lt;dbl&gt;,
+## #   Exam3 &lt;dbl&gt;, Exam4 &lt;dbl&gt;, ExamAcum &lt;dbl&gt;, Definitive &lt;dbl&gt;, Expense &lt;dbl&gt;,
+## #   Income &lt;dbl&gt;, Gas &lt;dbl&gt;, Course &lt;chr&gt;, Law &lt;chr&gt;, Economic &lt;chr&gt;,
+## #   Race &lt;chr&gt;, Region &lt;chr&gt;, EMO1 &lt;dbl&gt;, EMO2 &lt;dbl&gt;, EMO3 &lt;dbl&gt;, EMO4 &lt;dbl&gt;,
+## #   EMO5 &lt;dbl&gt;, GOAL1 &lt;chr&gt;, GOAL2 &lt;chr&gt;, GOAL3 &lt;chr&gt;, Pre_STAT1 &lt;dbl&gt;, …</code></pre>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Sección 6.2 -->
+</section>
+<section id="analizar-la-estructura-del-data-frame" class="level3" data-number="4.0.3">
+<h3 data-number="4.0.3" class="anchored" data-anchor-id="analizar-la-estructura-del-data-frame"><span class="header-section-number">4.0.3</span> Analizar la estructura del data frame</h3>
+<p>Con la función <code>str</code>, aplicada al data frame <code>datosCompleto</code>, podemos observar su estructura. Ella proporciona información sobre el tipo de objeto, el número de filas (observaciones) y columnas (variables), junto con información adicional como los nombres de las variables y su tipo seguido de algunas de las observaciones iniciales de cada una de ellas. A manera de ejemplo, se visualiza solo una parte de la información.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(datosCompleto)   <span class="co">#A) Estructura de los datos</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>## tibble [800 × 66] (S3: tbl_df/tbl/data.frame)
+##  $ Observation : num [1:800] 1 2 3 4 5 6 7 8 9 10 ...
+##  $ ID          : chr [1:800] "SB11201910010435" "SB11201910004475" "SB11201910011427" "SB11201910041975" ...
+##  $ Gender      : chr [1:800] "Female" "Male" "Male" "Male" ...
+##  $ Like        : chr [1:800] "TV" "Network" "Network" "TV" ...
+##  $ Age         : num [1:800] 21.4 21.1 20.9 18.4 16.6 ...
+##  $ Smoke       : chr [1:800] "No" "Yes" "Yes" "Yes" ...
+##  $ Height      : num [1:800] 1.58 1.6 1.5 1.53 1.78 1.65 1.73 1.53 1.64 1.52 ...
+##  $ Weight      : num [1:800] 75 80 64 49 82 80 90 55 50 78 ...
+##  $ BMI         : num [1:800] 30 31.2 28.4 20.9 25.9 ...
+##  $ School      : chr [1:800] "Private" "Public" "Private" "Public" ...
+##  $ SES         : chr [1:800] "Medium" "High" "High" "Low" ...
+##  $ Enrollment  : chr [1:800] "Credit" "Scholarship" "Scholarship" "Credit" ...
+##  $ Score       : num [1:800] 81 78 77 70 68 65 54 50 36 35 ...
+##  $ MotherHeight: chr [1:800] "Short_M" "Normal_M" "Normal_M" "Tall_M" ...
+##  $ MotherAge   : num [1:800] 41 45 45 45 46 46 47 48 48 48 ...
+##  $ MotherCHD   : num [1:800] 0 0 0 0 1 0 0 0 0 1 ...
+##  $ FatherHeight: chr [1:800] "Normal_F" "Short_F" "Tall_F" "Short_F" ...
+##  $ FatherAge   : num [1:800] 40 43 44 45 45 46 46 48 48 49 ...
+##  $ FatherCHD   : num [1:800] 1 1 1 2 1 1 1 1 1 1 ...
+##  $ Status      : chr [1:800] "Distinguished" "Distinguished" "Distinguished" "Regular" ...
+##  $ SemAcum     : num [1:800] 4.25 2.8 4.15 3.2 3.45 2.75 2.7 4.35 4.3 2.8 ...
+##  $ Exam1       : num [1:800] 1.5 2.3 3.4 2.5 3.1 3.8 5 4 2.5 2.4 ...
+##  $ Exam2       : num [1:800] 5 4.9 3.6 4.2 3.5 4.4 3 2.3 3.3 2.6 ...
+##  $ Exam3       : num [1:800] 5 3.7 2 5 5 4.2 3.5 4.6 3.8 4.3 ...
+##  $ Exam4       : num [1:800] 4.5 3.3 1.9 2.5 3 5 3.6 4.3 1.9 5 ...
+##  $ ExamAcum    : num [1:800] 16 14.2 10.9 14.2 14.6 17.4 15.1 15.2 11.5 14.3 ...
+##  $ Definitive  : num [1:800] 4 3.55 2.73 3.55 3.65 ...
+##  $ Expense     : num [1:800] 48.9 72.1 85.2 56.6 64.6 63 40.8 65.4 37.3 63 ...
+##  $ Income      : num [1:800] 1.61 2.07 2.84 1.55 2.32 2.1 1.69 2.18 1.71 2.1 ...
+##  $ Gas         : num [1:800] 27.4 24.2 22.3 23.1 27.3 ...
+##  $ Course      : chr [1:800] "Face-to-Face" "Virtual" "Face-to-Face" "Virtual" ...
+##  $ Law         : chr [1:800] "Agree" "Agree" "Agree" "Agree" ...
+##  $ Economic    : chr [1:800] "Regular" "Good" "Regular" "Bad" ...
+##  $ Race        : chr [1:800] "Ethnic" "Ethnic" "Ethnic" "Ethnic" ...
+##  $ Region      : chr [1:800] "North" "Center" "North" "Center" ...
+##  $ EMO1        : num [1:800] 1 4 3 4 2 3 2 3 4 2 ...
+##  $ EMO2        : num [1:800] 2 4 1 2 1 1 4 1 2 2 ...
+##  $ EMO3        : num [1:800] 2 1 3 3 2 4 2 4 3 3 ...
+##  $ EMO4        : num [1:800] 1 2 3 1 4 2 3 2 1 1 ...
+##  $ EMO5        : num [1:800] 4 1 2 2 2 2 1 1 2 2 ...
+##  $ GOAL1       : chr [1:800] "Strongly agree" "Undecided" "Agree" "Agree" ...
+##  $ GOAL2       : chr [1:800] "Agree" "Disagree" "Disagree" "Undecided" ...
+##  $ GOAL3       : chr [1:800] "Strongly agree" "Disagree" "Agree" "Strongly agree" ...
+##  $ Pre_STAT1   : num [1:800] 2 1 5 4 1 4 4 2 2 2 ...
+##  $ Pre_STAT2   : num [1:800] 4 1 1 3 4 1 2 3 3 5 ...
+##  $ Pre_STAT3   : num [1:800] 2 1 3 1 1 5 4 3 3 2 ...
+##  $ Pre_STAT4   : num [1:800] 5 1 1 2 2 3 2 3 2 4 ...
+##  $ Post_STAT1  : num [1:800] 4 5 5 3 5 2 3 3 2 5 ...
+##  $ Post_STAT2  : num [1:800] 5 1 2 2 3 3 2 3 2 3 ...
+##  $ Post_STAT3  : num [1:800] 2 3 3 4 3 5 5 4 5 4 ...
+##  $ Post_STAT4  : num [1:800] 2 3 3 5 4 4 3 5 5 1 ...
+##  $ Pre_IDARE1  : chr [1:800] "Quite a bit" "Quite a bit" "Quite a bit" "Little" ...
+##  $ Pre_IDARE2  : chr [1:800] "Little" "Little" "Little" "Nothing" ...
+##  $ Pre_IDARE3  : chr [1:800] "Quite a bit" "A lot" "Quite a bit" "Quite a bit" ...
+##  $ Pre_IDARE4  : chr [1:800] "Quite a bit" "Nothing" "Quite a bit" "Quite a bit" ...
+##  $ Pre_IDARE5  : chr [1:800] "Little" "Quite a bit" "Little" "Nothing" ...
+##  $ Post_IDARE1 : chr [1:800] "A lot" "A little" "Nothing" "Quite a bit" ...
+##  $ Post_IDARE2 : chr [1:800] "A lot" "Nothing" "Quite a bit" "A little" ...
+##  $ Post_IDARE3 : chr [1:800] "A little" "Quite a bit" "Nothing" "A lot" ...
+##  $ Post_IDARE4 : chr [1:800] "Quite a bit" "A lot" "Nothing" "Quite a bit" ...
+##  $ Post_IDARE5 : chr [1:800] "A lot" "Quite a bit" "Nothing" "A lot" ...
+##  $ PSICO1      : chr [1:800] "Frequently" "Frequently" "Sometimes" "Almost always" ...
+##  $ PSICO2      : chr [1:800] "Almost always" "Sometimes" "Sometimes" "Frequently" ...
+##  $ PSICO3      : chr [1:800] "Frequently" "Sometimes" "Sometimes" "Frequently" ...
+##  $ PSICO4      : chr [1:800] "Almost always" "Frequently" "Frequently" "Almost never" ...
+##  $ PSICO5      : chr [1:800] "Almost always" "Frequently" "Sometimes" "Sometimes" ...</code></pre>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Sección 6.2 -->
+</section>
+<section id="explorar-los-nombres-de-las-variables" class="level3" data-number="4.0.4">
+<h3 data-number="4.0.4" class="anchored" data-anchor-id="explorar-los-nombres-de-las-variables"><span class="header-section-number">4.0.4</span> Explorar los nombres de las variables</h3>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(datosCompleto)    <span class="co">#A) Muestra los nombres de las columnas (variables).</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>##  [1] "Observation"  "ID"           "Gender"       "Like"         "Age"         
+##  [6] "Smoke"        "Height"       "Weight"       "BMI"          "School"      
+## [11] "SES"          "Enrollment"   "Score"        "MotherHeight" "MotherAge"   
+## [16] "MotherCHD"    "FatherHeight" "FatherAge"    "FatherCHD"    "Status"      
+## [21] "SemAcum"      "Exam1"        "Exam2"        "Exam3"        "Exam4"       
+## [26] "ExamAcum"     "Definitive"   "Expense"      "Income"       "Gas"         
+## [31] "Course"       "Law"          "Economic"     "Race"         "Region"      
+## [36] "EMO1"         "EMO2"         "EMO3"         "EMO4"         "EMO5"        
+## [41] "GOAL1"        "GOAL2"        "GOAL3"        "Pre_STAT1"    "Pre_STAT2"   
+## [46] "Pre_STAT3"    "Pre_STAT4"    "Post_STAT1"   "Post_STAT2"   "Post_STAT3"  
+## [51] "Post_STAT4"   "Pre_IDARE1"   "Pre_IDARE2"   "Pre_IDARE3"   "Pre_IDARE4"  
+## [56] "Pre_IDARE5"   "Post_IDARE1"  "Post_IDARE2"  "Post_IDARE3"  "Post_IDARE4" 
+## [61] "Post_IDARE5"  "PSICO1"       "PSICO2"       "PSICO3"       "PSICO4"      
+## [66] "PSICO5"</code></pre>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Sección 6.2 -->
+</section>
+<section id="explorar-tamaños" class="level3" data-number="4.0.5">
+<h3 data-number="4.0.5" class="anchored" data-anchor-id="explorar-tamaños"><span class="header-section-number">4.0.5</span> Explorar tamaños</h3>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(datosCompleto)   <span class="co">#A) Revisando número de variables del objeto</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(datosCompleto)      <span class="co">#B Muestra las dimensiones del objeto.</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ncol</span>(datosCompleto)     <span class="co">#C) Muestra el número de columnas del objeto.</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(datosCompleto)     <span class="co">#D) Muestra el número de filas del objeto.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>(A). Número de variables.</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>## [1] 66</code></pre>
+</div>
+</div>
+<p><strong>(B). Dimensiones. </strong></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>## [1] 800  66</code></pre>
+</div>
+</div>
+<p><strong>(C). Número de columnas.</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>## [1] 66</code></pre>
+</div>
+</div>
+<p><strong>(D). Número de filas. </strong></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>## [1] 800</code></pre>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo 3 -->
+</section>
+</section>
+<section id="filtrar-con-la-función-corchete" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Filtrar con la función corchete</h1>
+<section id="explicación" class="level3" data-number="5.0.1">
+<h3 data-number="5.0.1" class="anchored" data-anchor-id="explicación"><span class="header-section-number">5.0.1</span> Explicación</h3>
+<p>Una opción es ejecutando <code>datosCompleto[i,j]</code>, donde <code>i</code> y<code>j</code> son las filas y columnas que se va a utilizar o quitar, respectivamente.</p>
+<ol type="1">
+<li><p>Si escribimos <code>datosCompleto[ , j]</code> (sin información para la fila <code>i</code>), indicaremos que queremos construir un data frame que tenga en cuenta todas las filas (observaciones), pero solo la columna (variable) <code>j</code>.</p></li>
+<li><p>Si escribimos <code>datosCompleto[i, ]</code> (sin información para la columna <code>j</code>), indicaremos que queremos construir un data frame que tenga en cuenta solo la fila (observación) <code>i</code>, pero con todas las columnas (variables).</p></li>
+<li><p>Las expresiones <code>-i</code>, <code>-j</code> (con el signo menos), indicarán quitar la fila <code>i</code> y/o la columna <code>j</code>.</p></li>
+<li><p>Lo anterior también es válidos para vectores.</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo 3 -->
+</section>
+<section id="ejemplos-con-la-función-cochete" class="level3" data-number="5.0.2">
+<h3 data-number="5.0.2" class="anchored" data-anchor-id="ejemplos-con-la-función-cochete"><span class="header-section-number">5.0.2</span> Ejemplos con la función cochete</h3>
+<p><strong>Ejemplo 1</strong></p>
+<p>Supongamos que solo necesito un data frame que contenga solo las observaciones de 1 a 4, con las columnas 2 a 5. Para ello, podemos utilizar la función <strong>corchete</strong> <code>[]</code> y la función <strong>dos puntos</strong> <code>:</code>.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>Muestra1 <span class="ot">&lt;-</span> datosCompleto[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>,<span class="dv">2</span><span class="sc">:</span><span class="dv">7</span>]       <span class="co"># A) Un nuevo data frame </span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>Muestra1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table lightable-classic-2 caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: black !important; background-color: aliceblue !important; border-bottom: 1px solid;">ID</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: black !important; background-color: aliceblue !important; border-bottom: 1px solid;">Gender</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: black !important; background-color: aliceblue !important; border-bottom: 1px solid;">Like</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: black !important; background-color: aliceblue !important; border-bottom: 1px solid;">Age</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: black !important; background-color: aliceblue !important; border-bottom: 1px solid;">Smoke</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: black !important; background-color: aliceblue !important; border-bottom: 1px solid;">Height</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">SB11201910010435</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Female</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">TV</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">21.36</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">No</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">1.58</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">SB11201910004475</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Male</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Network</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">21.07</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Yes</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">1.60</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">SB11201910011427</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Male</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Network</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">20.92</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Yes</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">1.50</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">SB11201910041975</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Male</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">TV</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">18.41</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Yes</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">1.53</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">SB11201910013623</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Female</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">TV</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">16.64</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Yes</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">1.78</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">SB11201910038122</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Female</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Network</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">16.02</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">No</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">1.65</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">SB11201910037905</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Female</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">TV</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">19.32</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Yes</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">1.73</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">SB11201910038140</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Female</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">TV</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">18.62</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Yes</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">1.53</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">SB11201910038005</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Female</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">TV</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">17.01</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">Yes</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid; border-bottom: 1px solid;">1.64</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid;">SB11201910037919</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid;">Male</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid;">TV</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid;">19.71</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid;">Yes</td>
+<td style="text-align: center; border-left: 1px solid; border-right: 1px solid;">1.52</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Ejemplo 2</strong></p>
+<p>A continuación, se muestran algunas filtraciones del data frame <code>Muestra1</code> (definido en el ejemplo 1):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>Muestra1[<span class="dv">3</span>,<span class="dv">2</span>]           <span class="co"># A) Solo la fila 3 y la columna 2</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>Muestra1[,<span class="dv">2</span>]            <span class="co"># B) Todas las filas (por el espacio en blanco) y solo la columna 2</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>Muestra1[<span class="dv">3</span>,]            <span class="co"># C) Solo la fila 3 y todas las columnas (por el espacio en blanco)</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>Muestra1[<span class="sc">-</span><span class="dv">5</span>, ]          <span class="co"># D) Quitar la fila 5 (por eso el signo menos) y dejar todas las columnas</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>Muestra1[,<span class="sc">-</span><span class="dv">2</span>]           <span class="co"># E) Todas las filas, pero sin la columna 2 (por eso, el signo menos)</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>Muestra1[,<span class="dv">2</span><span class="sc">:</span><span class="dv">5</span>]          <span class="co"># F) Todas las filas, pero solo columnas de 2 a 5 (por eso, dos puntos)</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>Muestra1[,<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">5</span>)]       <span class="co"># G) Todas las filas, pero solo columnas 2 y 5 (*c* representa un vector)</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>Muestra1[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,<span class="dv">2</span><span class="sc">:</span><span class="dv">5</span>]       <span class="co"># H) Solo las filas de 1 a 4, con las columnas 2 a 5 </span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>Muestra1[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">5</span>)]         <span class="co"># I) Solo las filas de 1 a 4, con las columnas 2 y 5 </span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>Muestra1[<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">5</span>),<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">4</span>, <span class="dv">6</span><span class="sc">:</span><span class="dv">8</span>)] <span class="co"># J) Solo las filas 1 y 5, con las columnas 2, 4 y desde 6 a 8</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>Muestra1[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>,<span class="sc">-</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">5</span>)]        <span class="co"># K) Solo las filas de 1 a 5, quitando las columnas 2 y 5 </span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>Muestra1[<span class="sc">-</span><span class="dv">3</span>,<span class="sc">-</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">5</span>)]         <span class="co"># L) Quitar la filas 3, y las columnas 2 y 5 </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo 7 -->
+</section>
+</section>
+<section id="tipos-de-variables" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Tipos de variables</h1>
+<p>Primero, revisar la estructura del data frame.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(datosCompleto)   <span class="co">#A) Estructura de los datos</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo -->
+<section id="nominales-o-caracter" class="level3" data-number="6.0.1">
+<h3 data-number="6.0.1" class="anchored" data-anchor-id="nominales-o-caracter"><span class="header-section-number">6.0.1</span> Nominales o caracter</h3>
+<p>Observe que R lee muchas de las variables como de tipo caracter (por el símbolo <code>chr</code>), pero algunas están mal definidas y, por esta razón, debemos redefinirlas (véase ejemplos siguientes).</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>Codigo <span class="ot">&lt;-</span> datosCompleto<span class="sc">$</span>ID     <span class="co">#B) Si es tipo caracter, es correcto)</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>Edad <span class="ot">&lt;-</span> datosCompleto<span class="sc">$</span>Age      <span class="co">#C) Si es tipo caracter, es incorrecto (ver ejemplo 4) </span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>Sexo <span class="ot">&lt;-</span> datosCompleto<span class="sc">$</span>Gender   <span class="co">#D) Si es tipo caracter, es incorrecto (ver ejemplo 5) </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo -->
+</section>
+<section id="numéricas" class="level3" data-number="6.0.2">
+<h3 data-number="6.0.2" class="anchored" data-anchor-id="numéricas"><span class="header-section-number">6.0.2</span> Numéricas</h3>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>P1   <span class="ot">&lt;-</span> datosCompleto<span class="sc">$</span>Exam1 <span class="co">#E) Numérica</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>P2   <span class="ot">&lt;-</span> datosCompleto<span class="sc">$</span>Exam2 <span class="co">#F) Numérica</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>Edad <span class="ot">&lt;-</span> datosCompleto<span class="sc">$</span>Age   <span class="co">#G) Numérica</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo -->
+</section>
+<section id="categórica-o-factor" class="level3" data-number="6.0.3">
+<h3 data-number="6.0.3" class="anchored" data-anchor-id="categórica-o-factor"><span class="header-section-number">6.0.3</span> Categórica o factor</h3>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>Sexo <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(Sexo)  <span class="co">#H) Convirtiendo a factor</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(Sexo)              <span class="co">#I) Sale: "factor"</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(Sexo)                <span class="co">#J) Sale: Factor w/ 2 levels "Female","Masculino": 1 2 2 2 1 1 1 1 1 2 ...</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(Sexo)             <span class="co">#K) Sale: "Female"  "Masculino"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>## [1] "factor"</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>##  Factor w/ 2 levels "Female","Male": 1 2 2 2 1 1 1 1 1 2 ...</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>## [1] "Female" "Male"</code></pre>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo -->
+</section>
+</section>
+<section id="tablas-de-frecuencias" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Tablas de frecuencias</h1>
+<section id="tablas-univariadas" class="level3" data-number="7.0.1">
+<h3 data-number="7.0.1" class="anchored" data-anchor-id="tablas-univariadas"><span class="header-section-number">7.0.1</span> Tablas univariadas</h3>
+<p>Se quiere construir una tabla de frecuencias para analizar la distribución de la variable categórica <code>Sexo</code>. La tabla de frecuencias de interés construída con <code>table</code> es:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>Muestra <span class="ot">&lt;-</span> datosCompleto[<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>,]</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="co">#A) Definiendo y convirtiendo en factor</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>Sexo <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(Muestra<span class="sc">$</span>Gender)  </span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="co">#B) Calcular tabla de frecuencias</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>Tabla1 <span class="ot">&lt;-</span> <span class="fu">table</span>(Sexo)</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>Tabla1                                   </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>## Sexo
+## Female   Male 
+##     49     51</code></pre>
+</div>
+</div>
+<p>Para la variable categórica <code>Fuma</code> sería:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co">#A) Definiendo y convirtiendo en factor</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>Fuma <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(Muestra<span class="sc">$</span>Smoke)  </span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="co">#B) Calcular tabla de frecuencias</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>Tabla2 <span class="ot">&lt;-</span> <span class="fu">table</span>(Fuma)</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>Tabla2                                   </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>## Fuma
+##  No Yes 
+##  45  55</code></pre>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="tablas-cruzadas-o-de-contingencias" class="level3" data-number="7.0.2">
+<h3 data-number="7.0.2" class="anchored" data-anchor-id="tablas-cruzadas-o-de-contingencias"><span class="header-section-number">7.0.2</span> Tablas cruzadas o de contingencias</h3>
+<p>Supongamos que se quiere construir una tabla de frecuencias para analizar la distribución conjunta de las variables categóricas <code>Sexo</code> y <code>Fuma</code>, que son las mismas en comparación con la sección anterior, las cuales se deben definir como <code>factor</code>. La tabla de frecuencias de interés construída con <code>table</code> es:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co">#B) Tabla de frecuencias </span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>Tabla3 <span class="ot">&lt;-</span> <span class="fu">table</span>(Sexo, Fuma)</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>Tabla3       </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>##         Fuma
+## Sexo     No Yes
+##   Female 21  28
+##   Male   24  27</code></pre>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo  -->
+</section>
+</section>
+<section id="diagramas-de-barras-caso-univariado" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Diagramas de barras (caso univariado)</h1>
+<p>Para crear un diagrama de barras, se necesita crear una tabla de frecuencias (con la función <code>table</code>) y luego aplicar la función <code>ggplot</code> a esta tabla. El diagrama de barras es:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(Muestra, <span class="fu">aes</span>(<span class="at">x =</span> Sexo)) <span class="sc">+</span>                            <span class="co">#1</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">#geom_bar() +                                             #2</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">width=</span><span class="fl">0.5</span>, <span class="at">colour=</span><span class="st">"red"</span>, <span class="at">fill=</span><span class="st">"skyblue"</span>) <span class="sc">+</span>       <span class="co">#2 </span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">"Sexo"</span>,<span class="at">y=</span> <span class="st">"Frecuencia"</span>)  <span class="sc">+</span>              <span class="co">#3               </span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylim</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">60</span>)) <span class="sc">+</span>                               <span class="co">#4</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>  <span class="co">#xlim(c(0,300)) +                              #4</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"Diagrama de barras"</span>)  <span class="sc">+</span>               <span class="co">#5</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># theme_bw() +                                 #6</span></span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span>                     <span class="co">#6</span></span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>  <span class="co">#coord_flip() +                                #7</span></span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label=</span>..count..), <span class="at">stat=</span><span class="st">'count'</span>,  <span class="co">#8</span></span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">position=</span><span class="fu">position_dodge</span>(<span class="fl">0.9</span>), </span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a>            <span class="at">vjust=</span><span class="sc">-</span><span class="fl">0.5</span>, </span>
+<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a>            <span class="at">size=</span><span class="fl">5.0</span></span>
+<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a>            ) <span class="sc">+</span> </span>
+<span id="cb33-19"><a href="#cb33-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span><span class="st">"Variable Sexo"</span>)                   <span class="co">#9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="3.12.2.EDA_con_R_files/figure-html/unnamed-chunk-27-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<p><strong>Descripción de las capas en el ejemplo 1 (que se agregan con el signo “+”)</strong></p>
+<p>Consideremos el código presentado en el ejemplo 1.</p>
+<ol type="1">
+<li><p>En esta capa, se especifica el data frame y, con <em>aes(x=…, y=…, fill=…)</em>, las variables que se van a utilizar.</p></li>
+<li><p>Se crea el diagrama de barras con <em>geom_bar()</em>. Si no se escriben argumentos dentro de los paréntesis, sale en escala de grises y negro. Para cambiar el ancho de las barras, así como los colores de su borde e interior se utilizan las opciones <em>width</em>, <em>colour</em> y <em>fill</em> como argumentos de <em>geom_bar</em>.</p></li>
+<li><p>Con <em>labs()</em>, se asignan los nombres de los ejes X y Y (y el de las leyendas, si las hay). Con <em>y=““</em> (sin nada adentro de las comillas), el nombre en el eje Y no aparecerá.</p></li>
+<li><p>Para ajustar la escala del eje Y, se utiliza <em>ylim()</em>. De manera análoga, se escribe <em>xlim()</em> cuando X sea continua.</p></li>
+<li><p>Se utiliza <em>ggtitle</em> para agregar un título del diagrama.</p></li>
+<li><p>Para cambiar el fondo del diagrama, se agrega la capa <em>theme_bw()</em>. En este caso, el fondo del diagrama será a blanco y negro. Para cambiar el tamaño de las fuentes del diagrama (por ejemplo, a 12 puntos), se escribe la opción <em>base_size=12</em> en <em>theme_bw()</em>.</p></li>
+<li><p>Para rotar horizontalmente el diagrama, se agrega la capa <em>coord_flip()</em>.</p></li>
+<li><p>Para agregar sobre las barras las etiquetas de las frecuencias, se agrega la capa <em>geom_text()</em>. Las frecuencias de cada barra se etiquetan mediante el uso de <em>aes(label=..count..)</em> para <em>stat=“count”</em>. Con <em>position=position_dodge</em> y <em>vjust</em> se ajustan las posiciones horizontal y vertical de estas etiquetas. La opción <em>size</em> es el tamaño de la fuente de estas etiquetas.</p></li>
+<li><p>Para ajustar las facetas de forma rectangular se agrega la capa <em>facet_wrap</em>. La opción <em>ggtitle()</em> se puede quitar si así lo desea. En este caso, si reemplaza <em>facet_wrap</em> por <em>facet_grid</em>, obtenemos el mismo diagrama.</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo  -->
+</section>
+<section id="diagrama-de-barras-caso-bivariado-primer-caso" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Diagrama de barras (caso bivariado): primer caso</h1>
+<section id="ejemplo-1-sexo-versus-fuma" class="level3" data-number="9.0.1">
+<h3 data-number="9.0.1" class="anchored" data-anchor-id="ejemplo-1-sexo-versus-fuma"><span class="header-section-number">9.0.1</span> Ejemplo 1 (<em>Sexo</em> versus <em>Fuma</em>)</h3>
+<p>Supongamos que se quiere analizar la distribución de la variable <code>Sexo</code> (variable auxiliar) dentro de cada nivel de la variable <code>Fuma</code> (grupo de referencia). En este caso, el diagrama de barras de interés se obtiene así:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(Muestra, <span class="fu">aes</span>(Fuma,  <span class="at">fill=</span>Sexo)) <span class="sc">+</span>      <span class="co">#1</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>()<span class="sc">+</span>                                          <span class="co">#2</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span> <span class="st">"Fuma"</span>,  <span class="at">y=</span><span class="st">"Frecuencias"</span>, <span class="at">fill=</span><span class="st">"Sexo"</span>) <span class="sc">+</span>  <span class="co">#3 </span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylim</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">60</span>))  <span class="sc">+</span>                  <span class="co">#4   </span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>  <span class="co">#xlim(c(0,300)) +                  #4</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"Diagrama de barras"</span>) <span class="sc">+</span>    <span class="co">#5</span></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>  <span class="co">#coord_flip() +                    #6</span></span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>  <span class="co">#theme_bw() +                      #7</span></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">12</span>)           <span class="co">#7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="3.12.2.EDA_con_R_files/figure-html/unnamed-chunk-28-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<p><strong>Ejemplo 2: Descripción de las capas en el ejemplo 1 (que se agregan con el signo “+”)</strong></p>
+<p>Consideremos el código presentado en el ejemplo 1.</p>
+<ol type="1">
+<li><p>En esta capa, se especifica el data frame. En la estetica <em>aes</em>, se indica la variable o grupo de referencia y, con la opción <em>fill</em>, la variable auxiliar (la que se quiere analizar o distribuir).</p></li>
+<li><p>Se crea el diagrama de barras con <em>geom_bar()</em>. Si no se escriben argumentos dentro de los paréntesis, las barras salen en <em>position = stack</em>. Para cambiar el ancho de las barras, el color de su borde y la posición de las barras, se utilizan las opciones <em>width</em> y <em>colour</em> y <em>position</em> como argumentos de <em>geom_bar</em>. Por ejemplo, con <em>position=“dodge”</em> salen una al lado de la otra.</p></li>
+<li><p>Con <em>labs()</em>, se asignan los nombres de los ejes X y Y (y el de las leyendas). Con <em>y=““</em> (sin nada adentro de las comillas), el nombre en el eje Y no aparecerá.</p></li>
+<li><p>Para ajustar la escala del eje Y, se utiliza <em>ylim()</em>. De manera análoga, se escribe <em>xlim()</em> cuando X sea continua.</p></li>
+<li><p>Se utiliza <em>ggtitle</em> para agregar un título del diagrama.</p></li>
+<li><p>Para rotar horizontalmente el diagrama, se agrega la capa <em>coord_flip()</em>.</p></li>
+<li><p>Para cambiar el fondo del diagrama, se agrega la capa <em>theme_bw()</em>. En este caso, el fondo del diagrama será a blanco y negro. Para cambiar el tamaño de las fuentes del diagrama (por ejemplo, a 12 puntos), se escribe la opción <em>base_size=12</em> en <em>theme_bw()</em>.</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejemplo-3-otra-forma-de-construir-el-mismo-diagrama" class="level3" data-number="9.0.2">
+<h3 data-number="9.0.2" class="anchored" data-anchor-id="ejemplo-3-otra-forma-de-construir-el-mismo-diagrama"><span class="header-section-number">9.0.2</span> Ejemplo 3 (Otra forma de construir el mismo diagrama)</h3>
+<p>Observe el código de abajo (las opciones numeradas se explican en el ejemplo 4). Compare el del ejemplo 1.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(Muestra, <span class="fu">aes</span>(Fuma,  <span class="at">fill=</span>Sexo)) <span class="sc">+</span>      </span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">position=</span><span class="st">"dodge"</span>,<span class="at">colour=</span><span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span> <span class="st">"Fuma"</span>,  <span class="at">y=</span><span class="st">"Frecuencias"</span>, <span class="at">fill=</span><span class="st">"Sexo"</span>) <span class="sc">+</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylim</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">30</span>)) <span class="sc">+</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  <span class="co">#xlim(c(0,300)) +   </span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"Diagrama de barras"</span>) <span class="sc">+</span> </span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>  <span class="co">#theme_bw() +                     </span></span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span>          </span>
+<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a>  <span class="co">#coord_flip() + </span></span>
+<span id="cb35-13"><a href="#cb35-13" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb35-14"><a href="#cb35-14" aria-hidden="true" tabindex="-1"></a>  <span class="co">#guides(fill=FALSE)+                                #8                                    </span></span>
+<span id="cb35-15"><a href="#cb35-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"orange"</span>,<span class="st">"green"</span>)) <span class="sc">+</span>   <span class="co">#9</span></span>
+<span id="cb35-16"><a href="#cb35-16" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb35-17"><a href="#cb35-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label=</span>..count..), <span class="at">stat=</span><span class="st">'count'</span>,       <span class="co">#10</span></span>
+<span id="cb35-18"><a href="#cb35-18" aria-hidden="true" tabindex="-1"></a>            <span class="at">position=</span><span class="fu">position_dodge</span>(<span class="fl">0.9</span>),</span>
+<span id="cb35-19"><a href="#cb35-19" aria-hidden="true" tabindex="-1"></a>            <span class="at">vjust=</span><span class="sc">-</span><span class="fl">0.5</span>, </span>
+<span id="cb35-20"><a href="#cb35-20" aria-hidden="true" tabindex="-1"></a>            <span class="at">size=</span><span class="fl">5.0</span></span>
+<span id="cb35-21"><a href="#cb35-21" aria-hidden="true" tabindex="-1"></a>            )<span class="sc">+</span></span>
+<span id="cb35-22"><a href="#cb35-22" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb35-23"><a href="#cb35-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span><span class="st">"Sexo por fumadores y no fumadores"</span>)  <span class="co">#11</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="3.12.2.EDA_con_R_files/figure-html/unnamed-chunk-29-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<p><strong>Ejemplo 4 (descripción de las capas en el ejemplo 3)</strong></p>
+<p>Consideremos el código presentado en el ejemplo 3.</p>
+<ol start="8" type="1">
+<li><p>Para hacer invisible las leyendas, se utiliza la opción <em>fill=FALSE</em>.</p></li>
+<li><p>Cambiar los colores de las barras.</p></li>
+<li><p>Para agregar sobre las barras las etiquetas de las frecuencias, se agrega la capa <em>geom_text()</em>. Las frecuencias de cada barra se etiquetan mediante el uso de <em>aes(label=..count..)</em> para <em>stat=“count”</em>. Con <em>position=position_dodge</em> y <em>vjust</em> se ajustan las posiciones horizontal y vertical de estas etiquetas. La opción <em>size</em> es el tamaño de la fuente de estas etiquetas.</p></li>
+<li><p>Para ajustar las facetas de forma rectangular se agrega la capa <em>facet_wrap</em>. La opción <em>ggtitle()</em> se puede quitar si así lo desea. En este caso, si reemplaza <em>facet_wrap</em> por <em>facet_grid</em>, obtenemos el mismo diagrama.</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo  -->
+</section>
+</section>
+<section id="diagrama-de-barras-caso-bivariado-segundo-caso" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Diagrama de barras (caso bivariado): segundo caso</h1>
+<section id="ejemplo-5-dentro-de-mujeres-estatura-de-la-madre-versus-fuma" class="level3" data-number="10.0.1">
+<h3 data-number="10.0.1" class="anchored" data-anchor-id="ejemplo-5-dentro-de-mujeres-estatura-de-la-madre-versus-fuma"><span class="header-section-number">10.0.1</span> Ejemplo 5 (dentro de mujeres: <em>Estatura de la madre</em> versus <em>Fuma</em>)</h3>
+<p>Supongamos que, dentro del grupo de las MUJERES, se quiere analizar la distribución de <code>MotherHeight</code> (estatura de la madre) según <code>Smoke</code>. Para ello, se puede construir el diagrama de barras correspondiente de la siguiente manera (el código No.12 se usa para filtrar la base de datos al grupo de las mujeres):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>Muestra <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Gender<span class="sc">==</span><span class="st">"Female"</span>) <span class="sc">%&gt;%</span>    <span class="co">#12</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(., <span class="fu">aes</span>(Smoke,  <span class="at">fill=</span>MotherHeight)) <span class="sc">+</span> </span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">position=</span><span class="st">"dodge"</span>,<span class="at">colour=</span><span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span> <span class="st">"Fuma"</span>, <span class="at">y=</span><span class="st">"Frecuencias"</span>, <span class="at">fill=</span><span class="st">"Estatura"</span>) <span class="sc">+</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylim</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">15</span>)) <span class="sc">+</span></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>  <span class="co">#xlim(c(0,300)) + </span></span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"Diagrama de barras en el grupo de las mujeres"</span>) <span class="sc">+</span>   </span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a>  <span class="co">#theme_bw() + </span></span>
+<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb36-13"><a href="#cb36-13" aria-hidden="true" tabindex="-1"></a>  <span class="co">#coord_flip() +</span></span>
+<span id="cb36-14"><a href="#cb36-14" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb36-15"><a href="#cb36-15" aria-hidden="true" tabindex="-1"></a>  <span class="co">#guides(fill=FALSE)+</span></span>
+<span id="cb36-16"><a href="#cb36-16" aria-hidden="true" tabindex="-1"></a>  <span class="co">#scale_fill_manual(values = c("red","blue", "orange")) +</span></span>
+<span id="cb36-17"><a href="#cb36-17" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb36-18"><a href="#cb36-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label=</span>..count..),<span class="at">stat=</span><span class="st">'count'</span>,</span>
+<span id="cb36-19"><a href="#cb36-19" aria-hidden="true" tabindex="-1"></a>            <span class="at">position=</span><span class="fu">position_dodge</span>(<span class="fl">0.9</span>),</span>
+<span id="cb36-20"><a href="#cb36-20" aria-hidden="true" tabindex="-1"></a>            <span class="at">vjust=</span><span class="sc">-</span><span class="fl">0.5</span>, </span>
+<span id="cb36-21"><a href="#cb36-21" aria-hidden="true" tabindex="-1"></a>            <span class="at">size=</span><span class="fl">5.0</span>) <span class="sc">+</span></span>
+<span id="cb36-22"><a href="#cb36-22" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb36-23"><a href="#cb36-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span><span class="st">"Estatura por fumadores y no fumadores"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="3.12.2.EDA_con_R_files/figure-html/unnamed-chunk-30-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejemplo-6-dentro-de-hombres-estatura-de-la-madre-versus-fuma" class="level3" data-number="10.0.2">
+<h3 data-number="10.0.2" class="anchored" data-anchor-id="ejemplo-6-dentro-de-hombres-estatura-de-la-madre-versus-fuma"><span class="header-section-number">10.0.2</span> Ejemplo 6 (dentro de hombres: <em>Estatura de la madre</em> versus <em>Fuma</em>)</h3>
+<p>Supongamos que, dentro del grupo de los HOMBRES, se quiere analizar la distribución de <code>MotherHeight</code> (estatura de la madre) según <code>Smoke</code>. Para ello, se puede construir el diagrama de barras correspondiente de la siguiente manera (el código No.13 se usa para filtrar la base de datos al grupo de los hombres):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>Muestra <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Gender<span class="sc">==</span><span class="st">"Male"</span>) <span class="sc">%&gt;%</span>    <span class="co">#13</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(., <span class="fu">aes</span>(Smoke,  <span class="at">fill=</span>MotherHeight)) <span class="sc">+</span> </span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">position=</span><span class="st">"dodge"</span>,<span class="at">colour=</span><span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span> <span class="st">"Fuma"</span>, <span class="at">y=</span><span class="st">"Frecuencias"</span>, <span class="at">fill=</span><span class="st">"Estatura"</span>) <span class="sc">+</span></span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylim</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">15</span>))<span class="sc">+</span></span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>  <span class="co">#xlim(c(0,300)) + </span></span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"Diagrama de barras en el grupo de los hombres"</span>) <span class="sc">+</span>   </span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a>  <span class="co">#theme_bw() + </span></span>
+<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a>  <span class="co">#coord_flip() +</span></span>
+<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb37-15"><a href="#cb37-15" aria-hidden="true" tabindex="-1"></a>  <span class="co">#guides(fill=FALSE) +</span></span>
+<span id="cb37-16"><a href="#cb37-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"red"</span>,<span class="st">"blue"</span>, <span class="st">"green"</span>))<span class="sc">+</span></span>
+<span id="cb37-17"><a href="#cb37-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label=</span>..count..),<span class="at">stat=</span><span class="st">'count'</span>,</span>
+<span id="cb37-18"><a href="#cb37-18" aria-hidden="true" tabindex="-1"></a>            <span class="at">position=</span><span class="fu">position_dodge</span>(<span class="fl">0.9</span>),</span>
+<span id="cb37-19"><a href="#cb37-19" aria-hidden="true" tabindex="-1"></a>            <span class="at">vjust=</span><span class="sc">-</span><span class="fl">0.5</span>, </span>
+<span id="cb37-20"><a href="#cb37-20" aria-hidden="true" tabindex="-1"></a>            <span class="at">size=</span><span class="fl">5.0</span>) <span class="sc">+</span></span>
+<span id="cb37-21"><a href="#cb37-21" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb37-22"><a href="#cb37-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span><span class="st">"Estatura por fumadores y no fumadores"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="3.12.2.EDA_con_R_files/figure-html/unnamed-chunk-31-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo  -->
+</section>
+</section>
+<section id="diagrama-de-barras-caso-bivariado-tercer-caso" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Diagrama de barras (caso bivariado): tercer caso</h1>
+<section id="ejemplo-7-construyendo-primero-una-tabla-cruzada" class="level3" data-number="11.0.1">
+<h3 data-number="11.0.1" class="anchored" data-anchor-id="ejemplo-7-construyendo-primero-una-tabla-cruzada"><span class="header-section-number">11.0.1</span> Ejemplo 7 (construyendo, primero, una tabla cruzada)</h3>
+<p>Otra forma de generar diagramas de barras es construir primero la tabla de frecuencias correspondiente. Véase el código de abajo. Primero, se agrupa por <em>Fuma</em> y <em>Sexo</em> (No.&nbsp;14). Luego, calculan los totales y porcentajes de interés (No.15 y 16). Finalmente, cualquiera variable de interés, se puede ordenar en forma ascendente con la opción <em>arrange(variable)</em> o en forma descendente con <em>arrange(desc(variable))</em> (No.17).</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>Tabla <span class="ot">&lt;-</span> Muestra <span class="sc">%&gt;%</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(Smoke, Gender) <span class="sc">%&gt;%</span>                               <span class="co">#14</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(<span class="at">Total =</span> <span class="fu">n</span>()) <span class="sc">%&gt;%</span>                                <span class="co">#15</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">Porcentaje =</span> <span class="fu">round</span>(Total<span class="sc">/</span><span class="fu">sum</span>(Total)<span class="sc">*</span><span class="dv">100</span>, <span class="dv">1</span>)) <span class="sc">%&gt;%</span>   <span class="co">#16</span></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(Smoke)                                            <span class="co">#17</span></span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>  <span class="co">#dplyr::arrange(desc(Fuma))                                      #17  </span></span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>  <span class="co">#dplyr::arrange(Sexo)                                            #17</span></span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>  <span class="co">#dplyr::arrange(desc(Sexo))                                      #17</span></span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>Tabla</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Smoke</th>
+<th style="text-align: left;">Gender</th>
+<th style="text-align: right;">Total</th>
+<th style="text-align: right;">Porcentaje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Female</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">46.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">53.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Female</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">50.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">49.1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Con ayuda de la tabla anterior, procedemos a construir el diagrama:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(Tabla, <span class="fu">aes</span>(<span class="at">x =</span> Smoke, <span class="at">y=</span>Total, <span class="at">fill=</span>Gender) ) <span class="sc">+</span> </span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">width =</span> <span class="fl">0.9</span>,<span class="at">stat=</span><span class="st">"identity"</span>,                 <span class="co">#18</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>              <span class="at">position =</span> <span class="fu">position_dodge</span>()               <span class="co">#19  </span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>           ) <span class="sc">+</span>  </span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylim</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">40</span>))<span class="sc">+</span></span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>  <span class="co">#xlim(c(0,300)) +                  </span></span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>  <span class="co">#ggtitle("Un título") + </span></span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">"Fuma"</span>, <span class="at">y=</span> <span class="st">"Frecuencias </span><span class="sc">\n</span><span class="st"> (Porcentajes)"</span>) <span class="sc">+</span>   <span class="co">#20</span></span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">fill =</span> <span class="st">"Sexo"</span>) <span class="sc">+</span>                                 <span class="co">#21</span></span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"pink"</span>,  <span class="st">"skyblue"</span>)) <span class="sc">+</span>   <span class="co">#22</span></span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label=</span><span class="fu">paste0</span>(Total,<span class="st">" "</span>, <span class="st">""</span>, <span class="st">"("</span>, Porcentaje, <span class="st">"%"</span>, <span class="st">")"</span>)),  <span class="co">#23</span></span>
+<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">vjust=</span><span class="sc">-</span><span class="fl">0.9</span>, </span>
+<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">color=</span><span class="st">"black"</span>, </span>
+<span id="cb39-16"><a href="#cb39-16" aria-hidden="true" tabindex="-1"></a>            <span class="at">hjust=</span><span class="fl">0.5</span>,</span>
+<span id="cb39-17"><a href="#cb39-17" aria-hidden="true" tabindex="-1"></a>            <span class="co"># define text position and size</span></span>
+<span id="cb39-18"><a href="#cb39-18" aria-hidden="true" tabindex="-1"></a>            <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="fl">0.9</span>),  </span>
+<span id="cb39-19"><a href="#cb39-19" aria-hidden="true" tabindex="-1"></a>            <span class="at">angle=</span><span class="dv">0</span>, </span>
+<span id="cb39-20"><a href="#cb39-20" aria-hidden="true" tabindex="-1"></a>            <span class="at">size=</span><span class="fl">4.0</span></span>
+<span id="cb39-21"><a href="#cb39-21" aria-hidden="true" tabindex="-1"></a>            )<span class="sc">+</span></span>
+<span id="cb39-22"><a href="#cb39-22" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb39-23"><a href="#cb39-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_discrete</span>(<span class="at">name =</span> <span class="st">"Sexo"</span>, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Mujer"</span>, <span class="st">"Hombre"</span>)) <span class="sc">+</span>     <span class="co">#24</span></span>
+<span id="cb39-24"><a href="#cb39-24" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb39-25"><a href="#cb39-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>, <span class="at">vjust =</span> <span class="dv">1</span>, <span class="at">hjust=</span><span class="dv">1</span>)) <span class="sc">+</span>      <span class="co">#25</span></span>
+<span id="cb39-26"><a href="#cb39-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb39-27"><a href="#cb39-27" aria-hidden="true" tabindex="-1"></a>  <span class="co">#coord_flip() +                                                         #26</span></span>
+<span id="cb39-28"><a href="#cb39-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span><span class="st">"Sexo versus Fuma"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="3.12.2.EDA_con_R_files/figure-html/unnamed-chunk-34-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<p><strong>Ejemplo 8 (descripción de las capas en el ejemplo 7)</strong></p>
+<p>Consideremos el código presentado en el ejemplo 7.</p>
+<ol start="18" type="1">
+<li><p>Las alturas de las barras representan comúnmente una de dos cosas: un recuento de casos en cada grupo o los valores en una columna del marco de datos. Por defecto, geom_bar usa <em>stat = “bin”</em>. Esto hace que la altura de cada barra sea igual al número de casos de cada grupo. Si desea que las alturas de las barras representen valores en los datos, usamos <em>stat = “identity”</em>. En este sentido, estamos asignando un valor a la estética Y.</p></li>
+<li><p>De forma predeterminada, varias X que se produzcan en el mismo lugar se apilarán una encima de la otra por <em>position_stack</em>. Si desea que se ubiquen una al lado de la otra, se utiliza <em>position_dodge</em>. Finalmente, <em>position_fill</em> muestra las proporciones relativas en cada X al apilar las barras y, luego, estirarlas o aplastarlas a la misma altura.</p></li>
+<li><p>Títulos de los ejes X y Y. Observe que se ha utilizado “” para quebrar la línea de uno de los títulos.</p></li>
+<li><p>Para modificar el título de las leyendas.</p></li>
+<li><p>Para editar los título de las leyendas y de los niveles de la variable.</p></li>
+<li><p>En <em>geom_text()</em> se han agregado las frecuencias y los porcentajes. Para ello, se ha utilizado la función <em>paste0()</em>, colocando los argumentos que quiero pegar, separados de coma. Con <em>angle</em> se le puede dar rotación al texto.</p></li>
+<li><p>Para editar los título de las leyendas y de los niveles de la variable. Si se escoge esta capa, inmediatamente se anula el argumento que se anote en la opción explicada en el punto 21.</p></li>
+<li><p>Para rotar y ajustar etiquetas en el eje X.</p></li>
+<li><p>Para rotar horizontalmente el diagrama, se agrega la capa <em>coord_flip()</em>.</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+</section>
+<section id="ejemplo-9-con-tabla-cruzada-y-coord_flip" class="level3" data-number="11.0.2">
+<h3 data-number="11.0.2" class="anchored" data-anchor-id="ejemplo-9-con-tabla-cruzada-y-coord_flip"><span class="header-section-number">11.0.2</span> Ejemplo 9 (con tabla cruzada y coord_flip)</h3>
+<p>Compare el código de abajo y el diagrama resultante aquéllos del ejemplo7 (las descripciones de las capas se dejan al lector).</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(Tabla, <span class="fu">aes</span>(<span class="at">x =</span> Smoke, <span class="at">y=</span>Total, <span class="at">fill=</span>Gender) ) <span class="sc">+</span> </span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">width =</span> <span class="fl">0.9</span>,<span class="at">stat=</span><span class="st">"identity"</span>,                 </span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>              <span class="at">position =</span> <span class="fu">position_dodge</span>()                 </span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>           ) <span class="sc">+</span>  </span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylim</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">50</span>))<span class="sc">+</span></span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>  <span class="co">#xlim(c(0,300)) +                  </span></span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>  <span class="co">#ggtitle("Un título") + </span></span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">"Fuma"</span>, <span class="at">y=</span> <span class="st">"Frecuencias </span><span class="sc">\n</span><span class="st"> (Porcentajes)"</span>) <span class="sc">+</span>   </span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">fill =</span> <span class="st">"Sexo"</span>) <span class="sc">+</span>                                 </span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"pink"</span>,  <span class="st">"skyblue"</span>)) <span class="sc">+</span>   </span>
+<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label=</span><span class="fu">paste0</span>(Total,<span class="st">" "</span>, <span class="st">""</span>, <span class="st">"("</span>, Porcentaje, <span class="st">"%"</span>, <span class="st">")"</span>)),        <span class="co">#27</span></span>
+<span id="cb40-16"><a href="#cb40-16" aria-hidden="true" tabindex="-1"></a>            <span class="co">#vjust=-0.9,                       #28</span></span>
+<span id="cb40-17"><a href="#cb40-17" aria-hidden="true" tabindex="-1"></a>            <span class="at">color=</span><span class="st">"black"</span>,                     <span class="co">#29</span></span>
+<span id="cb40-18"><a href="#cb40-18" aria-hidden="true" tabindex="-1"></a>            <span class="at">hjust=</span><span class="sc">-</span><span class="fl">0.15</span>,                       <span class="co">#30   </span></span>
+<span id="cb40-19"><a href="#cb40-19" aria-hidden="true" tabindex="-1"></a>            <span class="co"># define text position and size    #31</span></span>
+<span id="cb40-20"><a href="#cb40-20" aria-hidden="true" tabindex="-1"></a>            <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="fl">0.9</span>),    <span class="co">#32</span></span>
+<span id="cb40-21"><a href="#cb40-21" aria-hidden="true" tabindex="-1"></a>            <span class="at">angle=</span><span class="dv">90</span>,                          <span class="co">#33</span></span>
+<span id="cb40-22"><a href="#cb40-22" aria-hidden="true" tabindex="-1"></a>            <span class="at">size=</span><span class="fl">4.0</span>                           <span class="co">#34</span></span>
+<span id="cb40-23"><a href="#cb40-23" aria-hidden="true" tabindex="-1"></a>            )<span class="sc">+</span></span>
+<span id="cb40-24"><a href="#cb40-24" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb40-25"><a href="#cb40-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_discrete</span>(<span class="at">name =</span> <span class="st">"Sexo"</span>, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Female"</span>, <span class="st">"Male"</span>)) <span class="sc">+</span>          <span class="co">#35</span></span>
+<span id="cb40-26"><a href="#cb40-26" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb40-27"><a href="#cb40-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>,   <span class="co">#36</span></span>
+<span id="cb40-28"><a href="#cb40-28" aria-hidden="true" tabindex="-1"></a>                                   <span class="at">vjust =</span> <span class="dv">1</span>,    <span class="co">#37</span></span>
+<span id="cb40-29"><a href="#cb40-29" aria-hidden="true" tabindex="-1"></a>                                   <span class="at">hjust=</span><span class="dv">1</span>,      <span class="co">#38</span></span>
+<span id="cb40-30"><a href="#cb40-30" aria-hidden="true" tabindex="-1"></a>                                   <span class="at">size=</span><span class="dv">14</span>)      <span class="co">#39</span></span>
+<span id="cb40-31"><a href="#cb40-31" aria-hidden="true" tabindex="-1"></a>        ) <span class="sc">+</span>    </span>
+<span id="cb40-32"><a href="#cb40-32" aria-hidden="true" tabindex="-1"></a>  <span class="co">#theme_bw(base_size = 14) +</span></span>
+<span id="cb40-33"><a href="#cb40-33" aria-hidden="true" tabindex="-1"></a>  <span class="co">#coord_flip() +</span></span>
+<span id="cb40-34"><a href="#cb40-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span><span class="st">"Sexo versus Fuma"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="3.12.2.EDA_con_R_files/figure-html/unnamed-chunk-35-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo  -->
+</section>
+</section>
+<section id="diagrama-de-barras-caso-bivariado-variados" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Diagrama de barras (caso bivariado): variados</h1>
+<section id="ejemplo-10-position_stackreverse-false" class="level3" data-number="12.0.1">
+<h3 data-number="12.0.1" class="anchored" data-anchor-id="ejemplo-10-position_stackreverse-false"><span class="header-section-number">12.0.1</span> Ejemplo 10: <code>position_stack(reverse = FALSE)</code></h3>
+<p>Considere el código de abajo y el diagrama resultante (las descripciones de las capas se dejan al lector). Compare con el ejemplo 5.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>Muestra <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Gender<span class="sc">==</span><span class="st">"Female"</span>) <span class="sc">%&gt;%</span>    </span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(., <span class="fu">aes</span>(Smoke)) <span class="sc">+</span> </span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="fu">aes</span>(<span class="at">fill =</span> MotherHeight),                        <span class="co">#40</span></span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>           <span class="co">#position = position_stack(reverse = TRUE),  #41</span></span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>           <span class="at">colour=</span><span class="st">"brown"</span>                               <span class="co">#42</span></span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>           ) <span class="sc">+</span></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span> <span class="st">"Fuma"</span>, <span class="at">y=</span><span class="st">"Frecuencias"</span>, <span class="at">fill=</span><span class="st">"Estatura"</span>) <span class="sc">+</span></span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylim</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">40</span>))<span class="sc">+</span></span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>  <span class="co">#xlim(c(0,300)) + </span></span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"Diagrama de barras en el grupo de los hombres"</span>) <span class="sc">+</span>   </span>
+<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a>  <span class="co">#theme_bw() + </span></span>
+<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>) <span class="sc">+</span>   <span class="co">#43</span></span>
+<span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb41-19"><a href="#cb41-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span>                     <span class="co">#44</span></span>
+<span id="cb41-20"><a href="#cb41-20" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb41-21"><a href="#cb41-21" aria-hidden="true" tabindex="-1"></a>  <span class="co">#guides(fill=FALSE) +</span></span>
+<span id="cb41-22"><a href="#cb41-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"red"</span>,<span class="st">"blue"</span>, <span class="st">"green"</span>))<span class="sc">+</span></span>
+<span id="cb41-23"><a href="#cb41-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label=</span>..count..),<span class="at">stat=</span><span class="st">'count'</span>,</span>
+<span id="cb41-24"><a href="#cb41-24" aria-hidden="true" tabindex="-1"></a>            <span class="at">position=</span><span class="fu">position_dodge</span>(<span class="fl">0.9</span>),</span>
+<span id="cb41-25"><a href="#cb41-25" aria-hidden="true" tabindex="-1"></a>            <span class="at">hjust=</span><span class="sc">-</span><span class="fl">0.6</span>, </span>
+<span id="cb41-26"><a href="#cb41-26" aria-hidden="true" tabindex="-1"></a>            <span class="at">size=</span><span class="fl">5.0</span>) <span class="sc">+</span></span>
+<span id="cb41-27"><a href="#cb41-27" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb41-28"><a href="#cb41-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span><span class="st">"Estatura por fumadores y no fumadores"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="3.12.2.EDA_con_R_files/figure-html/unnamed-chunk-36-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="ejemplo-11-position_stackreverse-true" class="level3" data-number="12.0.2">
+<h3 data-number="12.0.2" class="anchored" data-anchor-id="ejemplo-11-position_stackreverse-true"><span class="header-section-number">12.0.2</span> Ejemplo 11: <code>position_stack(reverse = TRUE)</code></h3>
+<p>Considere el código de abajo y el diagrama resultante (las descripciones de las capas se dejan al lector). Compare con el ejemplo 10.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>Muestra <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Gender<span class="sc">==</span><span class="st">"Female"</span>) <span class="sc">%&gt;%</span>    </span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(., <span class="fu">aes</span>(Smoke)) <span class="sc">+</span> </span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="fu">aes</span>(<span class="at">fill =</span> MotherHeight),                        <span class="co">#44</span></span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>           <span class="at">position =</span> <span class="fu">position_stack</span>(<span class="at">reverse =</span> <span class="cn">TRUE</span>),   <span class="co">#45</span></span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>           <span class="at">colour=</span><span class="st">"brown"</span>                               <span class="co">#46</span></span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>           ) <span class="sc">+</span></span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span> <span class="st">"Fuma"</span>, <span class="at">y=</span><span class="st">"Frecuencias"</span>, <span class="at">fill=</span><span class="st">"Estatura"</span>) <span class="sc">+</span></span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylim</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">40</span>))<span class="sc">+</span></span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>  <span class="co">#xlim(c(0,300)) + </span></span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"Diagrama de barras en el grupo de los hombres"</span>) <span class="sc">+</span>   </span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a>  <span class="co">#theme_bw() + </span></span>
+<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>) <span class="sc">+</span>   <span class="co">#47</span></span>
+<span id="cb42-18"><a href="#cb42-18" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb42-19"><a href="#cb42-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span>                     <span class="co">#48</span></span>
+<span id="cb42-20"><a href="#cb42-20" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb42-21"><a href="#cb42-21" aria-hidden="true" tabindex="-1"></a>  <span class="co">#guides(fill=FALSE) +</span></span>
+<span id="cb42-22"><a href="#cb42-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"red"</span>,<span class="st">"blue"</span>, <span class="st">"green"</span>))<span class="sc">+</span></span>
+<span id="cb42-23"><a href="#cb42-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label=</span>..count..),<span class="at">stat=</span><span class="st">'count'</span>,</span>
+<span id="cb42-24"><a href="#cb42-24" aria-hidden="true" tabindex="-1"></a>            <span class="at">position=</span><span class="fu">position_dodge</span>(<span class="fl">0.9</span>),</span>
+<span id="cb42-25"><a href="#cb42-25" aria-hidden="true" tabindex="-1"></a>            <span class="at">hjust=</span><span class="sc">-</span><span class="fl">0.6</span>, </span>
+<span id="cb42-26"><a href="#cb42-26" aria-hidden="true" tabindex="-1"></a>            <span class="at">size=</span><span class="fl">5.0</span>) <span class="sc">+</span></span>
+<span id="cb42-27"><a href="#cb42-27" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb42-28"><a href="#cb42-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span><span class="st">"Estatura por fumadores y no fumadores"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="3.12.2.EDA_con_R_files/figure-html/unnamed-chunk-37-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo -->
+</section>
+</section>
+<section id="medidas-estadísticas" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Medidas estadísticas</h1>
+<p>Ahora, vamos a revisar las medidas para una variable numérica en particular.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo -->
+<section id="caso-1-la-variable-numérica-no-tiene-valores-faltantes" class="level3" data-number="13.0.1">
+<h3 data-number="13.0.1" class="anchored" data-anchor-id="caso-1-la-variable-numérica-no-tiene-valores-faltantes"><span class="header-section-number">13.0.1</span> Caso 1 (la variable numérica no tiene valores faltantes)</h3>
+<p>Consideremos algunas notas del tercer parcial (<code>Exam3</code>).</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>Muestra2 <span class="ot">&lt;-</span> datosCompleto[<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>,] </span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(Muestra2<span class="sc">$</span>Exam3)  <span class="co"># A) Convirtiendo la variable a numérica</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>##   [1] 5.0 3.7 2.0 5.0 5.0 4.2 3.5 4.6 3.8 4.3 3.0 3.8 3.4 3.3 3.5 4.5 3.6 4.0
+##  [19] 3.4 4.0 4.2 3.5 3.7 4.0 4.0 3.2 2.9 2.9 3.0 3.3 2.8 2.4 3.8 3.3 3.2 2.2
+##  [37] 2.6 3.2 3.3 1.2 4.2 2.4 5.0 2.8 3.0 3.8 3.2 1.5 2.6 3.8 3.2 3.3 1.4 3.8
+##  [55] 1.4 3.6 3.6 2.4 2.8 3.1 2.4 1.8 1.6 3.3 4.4 1.0 4.5 2.0 4.2 4.2 3.1 2.3
+##  [73] 2.6 2.7 2.4 2.2 2.8 2.4 1.9 2.4 1.7 2.9 2.4 2.2 2.8 3.2 3.1 2.7 2.5 3.5
+##  [91] 3.3 2.1 3.3 2.1 3.7 5.0 3.7 2.0 5.0 5.0</code></pre>
+</div>
+</div>
+<p>Algunos estadísticos de esta variable son:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">min</span>(x)          <span class="co">#B) Mínimo</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(x)          <span class="co">#C) Máximo</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="fu">range</span>(x)        <span class="co">#D) Obtenemos (min, max)</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(x)       <span class="co">#E) Tamaño</span></span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(x)          <span class="co">#F) Suma los valores de los datos</span></span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(x)         <span class="co">#G) Media aritmética</span></span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span>(x)       <span class="co">#H) Mediana</span></span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a><span class="fu">var</span>(x)          <span class="co">#I) Varianza muestral</span></span>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="fu">var</span>(x))    <span class="co">#J) Desviación estándar muestral (una forma)</span></span>
+<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(x)           <span class="co">#K) Desviación estándar muestral (otra forma)</span></span>
+<span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-14"><a href="#cb45-14" aria-hidden="true" tabindex="-1"></a><span class="fu">skewness</span>(x)     <span class="co">#L) Sesgo</span></span>
+<span id="cb45-15"><a href="#cb45-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-16"><a href="#cb45-16" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(x, <span class="at">probs=</span><span class="fl">0.80</span>)    <span class="co">#M) 80-ésimo percentil o percentil 85</span></span>
+<span id="cb45-17"><a href="#cb45-17" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(x, <span class="at">probs=</span><span class="fl">0.25</span>)    <span class="co">#N) Primer cuartil o 25-ésimo percentil</span></span>
+<span id="cb45-18"><a href="#cb45-18" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(x, <span class="at">probs=</span><span class="fl">0.50</span>)    <span class="co">#O) Segundo cuartil o 50-ésimo percentil o mediana</span></span>
+<span id="cb45-19"><a href="#cb45-19" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(x, <span class="at">probs=</span><span class="fl">0.75</span>)    <span class="co">#P) Tercer cuartil o 75-ésimo percentil</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<ul>
+<li><strong>B)</strong> Mínimo: 1</li>
+<li><strong>C)</strong> Máximo: 5</li>
+<li><strong>D)</strong> Rango (min, max): 1 - 5</li>
+<li><strong>E)</strong> Tamaño: 100</li>
+<li><strong>F)</strong> Suma: 317.6</li>
+<li><strong>G)</strong> Media: 3.176</li>
+<li><strong>H)</strong> Mediana: 3.2</li>
+<li><strong>I)</strong> Varianza: 0.8885091</li>
+<li><strong>J)</strong> Desviación estándar (sqrt): 0.9426076</li>
+<li><strong>K)</strong> Desviación estándar (sd): 0.9426076</li>
+<li><strong>L)</strong> Sesgo: 0.01846742</li>
+<li><strong>M)</strong> Percentil 80: 4</li>
+<li><strong>N)</strong> Q1 (primer cuartil): 2.4</li>
+<li><strong>O)</strong> Q2 (Mediana): 3.2</li>
+<li><strong>P)</strong> Q3 (tercer cuartil): 3.8</li>
+</ul>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+</section>
+<section id="caso-2.-la-variable-contiene-valores-faltantes-na" class="level3" data-number="13.0.2">
+<h3 data-number="13.0.2" class="anchored" data-anchor-id="caso-2.-la-variable-contiene-valores-faltantes-na"><span class="header-section-number">13.0.2</span> Caso 2. La variable contiene valores faltantes (<code>NA</code>)</h3>
+<p>Supongamos que algunos estudiantes no presentaron el examen.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>Muestra3 <span class="ot">&lt;-</span> datosCompleto[<span class="dv">700</span><span class="sc">:</span><span class="dv">800</span>,] </span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(Muestra3<span class="sc">$</span>Exam3)</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>y</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>##   [1] 1.90 2.20 2.65 3.10 2.00 4.25 3.90 3.50 3.70 2.15 4.50 3.90 1.15 2.90 2.35
+##  [16] 3.20 4.45 4.40 4.95 5.00 4.90 3.75 3.15 4.85 1.90 3.50 2.15 4.90 3.05 2.95
+##  [31] 2.55 3.70 4.15 4.00 3.80 4.20 2.45 1.65 3.05 3.45 1.35 4.20 4.75 4.40 1.55
+##  [46] 2.40 3.50 3.80 1.45 2.50 1.85 3.55 3.60 3.15 3.55 2.75 1.70 1.85 4.05 4.30
+##  [61] 2.00 4.75 4.70 2.25 2.00 1.65 1.35 4.10 3.70 3.15 3.80 2.15 4.10 2.40 4.75
+##  [76] 3.35 2.50 3.80 3.60 4.30 1.25 2.45 4.95 1.00 3.15 1.15 3.55 1.90 3.30 3.95
+##  [91] 1.95 3.85 4.70 2.90 2.80 2.65 5.00 4.25 4.85   NA 2.05</code></pre>
+</div>
+</div>
+<p>Si ejecutamos</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>obtendremos</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>## [1] NA</code></pre>
+</div>
+</div>
+<p>porque existe al menos un dato faltante (<code>NA</code>). La solución consiste en agregar el argumento</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>na.rm <span class="ot">=</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>que significa <em>remove missing values</em>.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">min</span>(y, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)          <span class="co">#B) Mínimo</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(y, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)          <span class="co">#C) Máximo</span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="fu">range</span>(y, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)        <span class="co">#D) Obtenemos (min, max)</span></span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(y)                     <span class="co">#E) Tamaño</span></span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(y, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)          <span class="co">#F) Suma los valores de los datos</span></span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(y, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)         <span class="co">#G) Media aritmética</span></span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span>(y, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)       <span class="co">#H) Mediana</span></span>
+<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-10"><a href="#cb51-10" aria-hidden="true" tabindex="-1"></a><span class="fu">var</span>(y, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)          <span class="co">#I) Varianza muestral</span></span>
+<span id="cb51-11"><a href="#cb51-11" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="fu">var</span>(y, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))    <span class="co">#J) Desviación estándar muestral (una forma)</span></span>
+<span id="cb51-12"><a href="#cb51-12" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(y, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)           <span class="co">#K) Desviación estándar muestral (otra forma)</span></span>
+<span id="cb51-13"><a href="#cb51-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-14"><a href="#cb51-14" aria-hidden="true" tabindex="-1"></a><span class="fu">skewness</span>(y, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)     <span class="co">#L) Sesgo</span></span>
+<span id="cb51-15"><a href="#cb51-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-16"><a href="#cb51-16" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(y, <span class="at">probs=</span><span class="fl">0.80</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)    <span class="co">#M) 80-ésimo percentil o percentil 85</span></span>
+<span id="cb51-17"><a href="#cb51-17" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(y, <span class="at">probs=</span><span class="fl">0.25</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)    <span class="co">#N) Primer cuartil o 25-ésimo percentil</span></span>
+<span id="cb51-18"><a href="#cb51-18" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(y, <span class="at">probs=</span><span class="fl">0.50</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)    <span class="co">#O) Segundo cuartil o 50-ésimo percentil o mediana</span></span>
+<span id="cb51-19"><a href="#cb51-19" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(y, <span class="at">probs=</span><span class="fl">0.75</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)    <span class="co">#P) Tercer cuartil o 75-ésimo percentil</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<ul>
+<li><strong>B)</strong> Mínimo: 1</li>
+<li><strong>C)</strong> Máximo: 5</li>
+<li><strong>D)</strong> Rango (min, max): 1 - 5</li>
+<li><strong>E)</strong> Tamaño: 101</li>
+<li><strong>F)</strong> Suma: 320.55</li>
+<li><strong>G)</strong> Media: 3.2055</li>
+<li><strong>H)</strong> Mediana: 3.325</li>
+<li><strong>I)</strong> Varianza: 1.225803</li>
+<li><strong>J)</strong> Desviación estándar (sqrt): 1.10716</li>
+<li><strong>K)</strong> Desviación estándar (sd): 1.10716</li>
+<li><strong>L)</strong> Sesgo: -0.1463073</li>
+<li><strong>M)</strong> Percentil 80: 4.25</li>
+<li><strong>N)</strong> Q1 (primer cuartil): 2.2375</li>
+<li><strong>O)</strong> Q2 (Mediana): 3.325</li>
+<li><strong>P)</strong> Q3 (tercer cuartil): 4.1</li>
+</ul>
+</div>
+</section>
+<section id="caso-2.-y-qué-pasa-con-length" class="level3" data-number="13.0.3">
+<h3 data-number="13.0.3" class="anchored" data-anchor-id="caso-2.-y-qué-pasa-con-length"><span class="header-section-number">13.0.3</span> Caso 2. ¿Y qué pasa con <code>length()</code>?</h3>
+<p>Aquí hay una diferencia importante que vale la pena explicar.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Cuenta todos los elementos del vector.</p>
+</section>
+<section id="caso-2.-y-cómo-contar-los-valores-faltantes" class="level3" data-number="13.0.4">
+<h3 data-number="13.0.4" class="anchored" data-anchor-id="caso-2.-y-cómo-contar-los-valores-faltantes"><span class="header-section-number">13.0.4</span> Caso 2. ¿Y cómo contar los valores faltantes?</h3>
+<p>Si queremos saber cuántos datos válidos tenemos:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(y))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>## [1] 100</code></pre>
+</div>
+</div>
+<p>o, de forma equivalente,</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">na.omit</span>(y))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>## [1] 100</code></pre>
+</div>
+</div>
+<p>También se puede ejecutar:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(y))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>## [1] 1</code></pre>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo -->
+</section>
+<section id="nota" class="level3" data-number="13.0.5">
+<h3 data-number="13.0.5" class="anchored" data-anchor-id="nota"><span class="header-section-number">13.0.5</span> Nota</h3>
+<p>Cuando una variable contiene valores faltantes (<code>NA</code>), la mayoría de las funciones estadísticas devuelven <code>NA</code> como resultado. Para ignorar dichos valores debe utilizarse el argumento <code>na.rm = TRUE</code>. Las únicas excepciones de este ejemplo son funciones como <code>length()</code>, que cuenta todos los elementos del vector (incluidos los <code>NA</code>), por lo que, si se desea conocer únicamente el número de observaciones válidas, puede utilizarse <code>sum(!is.na(x))</code>.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo 11 -->
+</section>
+</section>
+<section id="medidas-en-dos-etapas" class="level1" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> Medidas en dos etapas</h1>
+<p>Son las medidas calculadas en una partición de la muestra, ubicada en un segundo nivel. Se pueden calcular de dos maneras:</p>
+<p><strong>Caso 1</strong>: Medidas en todos los niveles categóricos.</p>
+<p><strong>Caso 2</strong>: Medidas dentro de un nivel categórico.</p>
+<p>Explicaremos, a continuación, cada uno de estos casos.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo 12 -->
+<section id="caso-1-medidas-en-todos-los-niveles-categóricos" class="level3" data-number="14.0.1">
+<h3 data-number="14.0.1" class="anchored" data-anchor-id="caso-1-medidas-en-todos-los-niveles-categóricos"><span class="header-section-number">14.0.1</span> Caso 1: Medidas en todos los niveles categóricos</h3>
+<p>Supongamos que se quiere calcular una medida (digamos, la media) para cada uno de los niveles de una variable categórica (digamos los colegios privados). Entonces aplicamos la función “tapply” para realizar la operación corespondiente.</p>
+<p>La línea de comando básica es:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(Numérica, Categórica, Medida)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Como se observa, esta función tiene tres argumentos:</p>
+<ol type="1">
+<li>El primero, la variable numérica a la que queremos aplicar la función.</li>
+<li>El segundo, el factor para cada uno de cuyos niveles vamos a calcular la función.</li>
+<li>El tercero, la función que queremos calcular (en nuestro ejemplo, la media).</li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo 12 -->
+<p><strong>Ejemplo.</strong></p>
+<p>La media de las calificaciones del tercer parcial para los hombres y para las mujeres se halla de la siguiente manera:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(x, Muestra<span class="sc">$</span>Gender, mean)  <span class="co">#A) Media de Exam3 tanto en hombres como en mujeres</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>##   Female     Male 
+## 3.208163 3.145098</code></pre>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo 12 -->
+</section>
+<section id="medida-dentro-de-un-nivel-categórico" class="level3" data-number="14.0.2">
+<h3 data-number="14.0.2" class="anchored" data-anchor-id="medida-dentro-de-un-nivel-categórico"><span class="header-section-number">14.0.2</span> Medida dentro de un nivel categórico</h3>
+<p>Supongamos que se quiere calcular una medida (digamos, la media de <code>Exam3</code>) para un nivel específico de una variable categórica (digamos, <code>Female</code>). Primero, se aplica la función <code>filter</code> de la librería <code>dplyr</code> para filtrar y luego se obtiene la medida de interés.</p>
+<p><strong>Ejemplo.</strong></p>
+<p><strong>a)</strong> El promedio de las notas del tercer examen en las <strong>mujeres</strong> fue:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>Muestra<span class="sc">%&gt;%</span>  <span class="fu">filter</span>(Gender<span class="sc">==</span><span class="st">"Female"</span>) <span class="ot">-&gt;</span> mujeres  <span class="co">#A) Definición del grupo </span></span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>P3m <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(mujeres<span class="sc">$</span>Exam3)                 <span class="co">#B) Parcial 3 dentro del grupo</span></span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(P3m)                                       <span class="co">#C) Media de P3  dentro del grupo</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>## [1] 3.208163</code></pre>
+</div>
+</div>
+<p><strong>b)</strong> El promedio de las notas del tercer examen en los <strong>hombres</strong> fue:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>Muestra<span class="sc">%&gt;%</span>  <span class="fu">filter</span>(Gender<span class="sc">==</span><span class="st">"Male"</span>) <span class="ot">-&gt;</span> hombres  <span class="co">#A) Definición del grupo </span></span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>P3h <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(hombres<span class="sc">$</span>Exam3)               <span class="co">#B) Parcial 3 dentro del grupo</span></span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(P3h)                                     <span class="co">#C) Media de P3  dentro del grupo</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>## [1] 3.145098</code></pre>
+</div>
+</div>
+<p>Compare con los resultados con los del ejemplo anterior.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo 12 -->
+</section>
+</section>
+<section id="medidas-en-tres-etapas" class="level1" data-number="15">
+<h1 data-number="15"><span class="header-section-number">15</span> Medidas en tres etapas</h1>
+<p>Consideremos solo un grupo de interés (digamos, <code>Female</code>). Supongamos que, dentro de ese grupo, se quiere calcular una medida (digamos, la media de <code>Exam3</code>) para cada uno de los niveles de otra variable categórica (digamos, <code>Smoke</code>). Entonces, se procede como se muestra a continuación (se le han agregado otras medidas a manera de ejemplo):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>datosCompleto <span class="sc">%&gt;%</span>   <span class="fu">filter</span>(Gender<span class="sc">==</span><span class="st">"Female"</span>) <span class="sc">%&gt;%</span>   <span class="fu">group_by</span>(Smoke)  <span class="sc">%&gt;%</span> </span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>             <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">length</span>(<span class="fu">as.numeric</span>(Exam3)),</span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">Promedio =</span> <span class="fu">mean</span>(<span class="fu">as.numeric</span>(Exam3)),</span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">Desviacion =</span> <span class="fu">sd</span>(<span class="fu">as.numeric</span>(Exam3)),</span>
+<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">Minimo =</span> <span class="fu">min</span>(<span class="fu">as.numeric</span>(Exam3)),</span>
+<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a>             <span class="at">Maximo =</span> <span class="fu">max</span>(<span class="fu">as.numeric</span>(Exam3))) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>## # A tibble: 3 × 6
+##   Smoke     n Promedio Desviacion Minimo Maximo
+##   &lt;chr&gt; &lt;int&gt;    &lt;dbl&gt;      &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
+## 1 No      239    NA         NA     NA        NA
+## 2 Yes     169     3.19       1.04   1         5
+## 3 &lt;NA&gt;      2     3.82       1.66   2.65      5</code></pre>
+</div>
+</div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+</section>
+<section id="ejercicios" class="level1" data-number="16">
+<h1 data-number="16"><span class="header-section-number">16</span> Ejercicios</h1>
+<p>Realizar los ejercicios que se indican abajo. Es obligatorio explicar e interpretar los resultados hallados.</p>
+<ol type="1">
+<li><p>Considerar solamente las observaciones que van desde la 2 hasta la 193 y las variables que van desde la 5 hasta la 15 y las variables 20 y 35.</p>
+<ol type="a">
+<li><p>Definir como <code>MisDatos</code> al data frame con estas observaciones y variables y utilizarlo en los incisos que se indican abajo.</p></li>
+<li><p>Visualizar una parte de la información.</p></li>
+<li><p>Revisar la estructura de estos nuevos datos.</p></li>
+<li><p>Explorar los nombres de las variables.</p></li>
+<li><p>Explorar tamaños.</p></li>
+<li><p>Revisar los tipos de todas las variables del nuevo data frame.</p></li>
+<li><p>Construir una tabla de frecuencias para una variable categórica y su correspondiente diagrama de barras.</p></li>
+<li><p>Construir una tabla de frecuencias cruzadas entre dos variables categóricas y su correspondiente diagrama de barras</p></li>
+<li><p>Considerar una sola variable numérica (que no sea <code>Exam3</code>, ni <code>Age</code>) y calcular las medidas estadísticas indicadas en este documento. Interpretar cada una de ellas.</p></li>
+</ol></li>
+<li><p>Considerar solamente las observaciones que van desde la 4 hasta la 195 y las variables que van desde la 6 hasta la 17 y las variables 21 y 40. Repetir el ejercicio 1.</p></li>
+<li><p>Considerar solamente las observaciones que van desde la 6 hasta la 198 y las variables que van desde la 7 hasta la 19 y las variables 20 y 46. Repetir el ejercicio 1.</p></li>
+<li><p>Considerar solamente las observaciones que van desde la 9 hasta la 200 y las variables que van desde la 12 hasta la 23 y las variables 25 y 27. Repetir el ejercicio 1.</p></li>
+<li><p>Considerar solamente las observaciones que van desde la 12 hasta la 210 y las variables que van desde la 13 hasta la 22 y las variables 24 y 38. Repetir el ejercicio 1.</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+</section>
+<section id="proyecto-análisis-exploratorio-de-datos" class="level1" data-number="17">
+<h1 data-number="17"><span class="header-section-number">17</span> Proyecto: Análisis Exploratorio de Datos</h1>
+<section id="tema" class="level3" data-number="17.0.1">
+<h3 data-number="17.0.1" class="anchored" data-anchor-id="tema"><span class="header-section-number">17.0.1</span> Tema</h3>
+<p>Análisis exploratorio de datos.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+</section>
+<section id="objetivo" class="level3" data-number="17.0.2">
+<h3 data-number="17.0.2" class="anchored" data-anchor-id="objetivo"><span class="header-section-number">17.0.2</span> Objetivo</h3>
+<p>Aplicar las herramientas básicas de exploración de datos estudiadas en clase para describir las características generales de un conjunto de datos, identificar el tipo de las variables y presentar información mediante tablas y gráficos.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+</section>
+<section id="base-de-datos" class="level3" data-number="17.0.3">
+<h3 data-number="17.0.3" class="anchored" data-anchor-id="base-de-datos"><span class="header-section-number">17.0.3</span> Base de datos</h3>
+<p>Utilice el conjunto de datos <strong><code>survey</code></strong> del paquete <strong><code>lsm</code></strong>, el mismo empleado durante las clases.</p>
+</section>
+<section id="lineamientos" class="level3" data-number="17.0.4">
+<h3 data-number="17.0.4" class="anchored" data-anchor-id="lineamientos"><span class="header-section-number">17.0.4</span> Lineamientos</h3>
+<p>Los lineamientos generales para la elaboración, entrega y evaluación de este proyecto se encuentran disponibles en este enlace:</p>
+<p><a href="https://hllinas.github.io/toc/1-cursos/1-15-Inferencial_Psic/1.15.0.Lin_InfPsic.html">https://hllinas.github.io/toc/1-cursos/1-15-Inferencial_Psic/1.15.0.Lin_InfPsic.html</a>.</p>
+<p>No es necesario repetir dichos lineamientos en este documento.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+</section>
+<section id="actividades" class="level3" data-number="17.0.5">
+<h3 data-number="17.0.5" class="anchored" data-anchor-id="actividades"><span class="header-section-number">17.0.5</span> Actividades</h3>
+<ol type="1">
+<li><p><strong>Conociendo la base de datos. </strong></p>
+<p>Responda las siguientes preguntas:</p>
+<ul>
+<li><p>¿Cuántas observaciones tiene la base de datos?</p></li>
+<li><p>¿Cuántas variables contiene?</p></li>
+<li><p>Muestre los nombres de todas las variables.</p></li>
+<li><p>Seleccione cinco variables que considere de interés e indique:</p>
+<ul>
+<li><p>Nombre;</p></li>
+<li><p>Tipo de variable (numérica, categórica, carácter, etc.);</p></li>
+<li><p>Breve descripción de su significado.</p></li>
+</ul></li>
+</ul></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+<ol start="2" type="1">
+<li><p><strong>Selección de una muestra.</strong></p>
+<ul>
+<li><p>Construya un nuevo data frame denominado <strong><code>Muestra</code></strong> que contenga más de 100 observaciones de la base de datos.</p></li>
+<li><p>A partir de esta muestra, realice todo el análisis solicitado en las siguientes secciones.</p></li>
+</ul></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+<ol start="3" type="1">
+<li><p><strong>Variables categóricas</strong></p>
+<p>Seleccione tres variables categóricas diferentes. Para cada una:</p>
+<ul>
+<li><p>Construya la tabla de frecuencias;</p></li>
+<li><p>Calcule las frecuencias relativas;</p></li>
+<li><p>Interprete los resultados.</p></li>
+</ul></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+<ol start="4" type="1">
+<li><p><strong>Tabla de contingencia.</strong></p>
+<p>Seleccione las tres variables categóricas anteriores y construya tablas de contingencia. Responda:</p>
+<ul>
+<li><p>¿Existe alguna diferencia importante entre las distribuciones observadas?</p></li>
+<li><p>¿Qué conclusiones preliminares pueden obtenerse?</p></li>
+</ul></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+<ol start="5" type="1">
+<li><p><strong>Diagramas de barras</strong></p>
+<p>Construya un diagrama de barras:</p>
+<ul>
+<li><p>Para cada variable categórica;</p></li>
+<li><p>Comparativo (utilizando ambas variables).</p></li>
+</ul>
+<p>Personalice los gráficos incluyendo:</p>
+<ul>
+<li><p>Título;</p></li>
+<li><p>Nombres de los ejes;</p></li>
+<li><p>Etiquetas de frecuencia;</p></li>
+<li><p>Tema gráfico.</p></li>
+</ul></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+<ol start="6" type="1">
+<li><p><strong>Interpretación</strong></p>
+<p>Escriba una discusión (entre dos y tres párrafos) donde responda, entre otras, las siguientes preguntas:</p>
+<ul>
+<li><p>¿Qué características generales presenta la muestra?</p></li>
+<li><p>¿Qué categorías predominan en las variables analizadas?</p></li>
+<li><p>¿Los gráficos ayudan a comprender mejor la información? Explique.</p></li>
+<li><p>¿Qué limitaciones tiene realizar únicamente un análisis exploratorio?</p></li>
+</ul></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Ejercicios -->
+</section>
+<section id="recomendaciones" class="level3" data-number="17.0.6">
+<h3 data-number="17.0.6" class="anchored" data-anchor-id="recomendaciones"><span class="header-section-number">17.0.6</span> Recomendaciones</h3>
+<ul>
+<li><p>Todas las tablas y figuras deberán estar numeradas y tituladas.</p></li>
+<li><p>Todas las afirmaciones deberán estar sustentadas con los resultados obtenidos.</p></li>
+<li><p>El código deberá estar correctamente documentado mediante comentarios.</p></li>
+<li><p>Recuerde consultar los lineamientos generales del curso para conocer los requisitos de reproducibilidad, entrega y evaluación.</p></li>
+</ul>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Capítulo Bibliografía -->
+</section>
+</section>
+<section id="bibliografía" class="level1 unlisted unnumbered">
+<h1 class="unlisted unnumbered">Bibliografía</h1>
+<ol type="1">
+<li><p>LLinás, H. (2006); <em><a href="https://books.google.com.pe/books?id=vXdaDwAAQBAJ&amp;printsec=frontcover#v=onepage&amp;q&amp;f=false">Estadística inferencial</a></em>. Barranquilla: Editorial Universidad del Norte.</p></li>
+<li><p>Consultar el documento <a href="https://hllinas.github.io/toc/0-Tocs/0-6-Enlace_Material/0.6.1.Enlace_Material.html">RPubs :: Enlace y materiales de ayuda</a>.</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<hr>
+<p><em>If you found any errors or have suggestions, please write to <a href="mailto:hllinas@uninorte.edu.co">hllinas@uninorte.edu.co</a>. Thank you.</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Department of Mathematics, Physics and Data Science · Universidad del Norte</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
